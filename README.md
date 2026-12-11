@@ -49,9 +49,9 @@ la session. Sauvegarder a la fin de chaque epoque.
 | Lot | Pilote |
 |---|---|
 | Donnees & EDA + baseline | Douae |
-| Fine-tuning & ameliorations | Aymen |
-| Evaluation & analyse d'erreurs | Amine |
-| Deploiement Gradio | Douae, contributions ouvertes |
+| Fine-tuning & ameliorations | Douae |
+| Evaluation & analyse d'erreurs | Aymen |
+| Deploiement Gradio | Aymen, contributions ouvertes |
 | Rapport, slides, README | commun |
 
 ## Etat des resultats
