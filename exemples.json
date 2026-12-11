@@ -1,0 +1,11 @@
+{
+  "note": "Phrases inventees pour la demonstration. Elles ne proviennent pas du corpus MultiNERD et ne servent ni a l'entrainement ni a l'evaluation.",
+  "phrases": [
+    "Youssef a acheté des dattes à Marrakech le 5 mars.",
+    "Atlas Énergies a signé un contrat avec la ville de Tétouan.",
+    "Le film a été tourné à Casablanca en 2019 par Nadia Bennani.",
+    "Le professeur El Younoussi fait cours le lundi matin à l'ENSA.",
+    "Maria a pris le tramway à Rabat pendant l'été.",
+    "La jument Arabe a couru à Fès devant 40 000 spectateurs."
+  ]
+}

@@ -1,0 +1,13 @@
+# A epingler (== numero de version) apres le premier lancement qui marche.
+# Attention : torch et transformers ne suivent pas toujours la toute derniere
+# version de Python. Si pip echoue avec Python 3.14, installer Python 3.12.
+torch
+transformers
+datasets
+sentencepiece
+scikit-learn
+seqeval
+gradio
+pyyaml
+matplotlib
+pandas

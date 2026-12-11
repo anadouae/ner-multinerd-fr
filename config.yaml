@@ -1,0 +1,10 @@
+# Le seul fichier qu'Aymen modifie. Une valeur changee = un essai different.
+modele: camembert-base
+max_len: 128
+batch: 16
+epochs: 3
+graine: 1
+learning_rate: 0.00002
+tetes:
+  - lineaire
+hub_repo: ""
