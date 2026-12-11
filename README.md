@@ -58,7 +58,7 @@ une étape n'est pas terminée.
 | Données & EDA + baseline | **commun**, poussé par Douae | Aymen et Amine relancent `eda.py` puis `baseline.py` chez eux | `figures/types.png`, `longueurs.png`, `equilibre.png`, `resultats/baseline.json` |
 | Fine-tuning & améliorations | **Douae** | Aymen relance un run et écrit une phrase sur les courbes | un fichier et une courbe par run |
 | Évaluation & analyse d'erreurs | **Aymen** | Douae et Amine, un par famille d'erreurs | `resultats/erreurs.csv`, le tableau comparatif |
-| Déploiement Gradio | **Douae et Amine** · contributions ouvertes | celui qui n'a rien produit teste la démo chez lui | `exemples.json`, `captures/` |
+| Déploiement Gradio | **Aymen** · contributions ouvertes | Amine teste la démo chez lui, Douae vérifie les couleurs par type | `exemples.json`, `captures/` |
 | Rapport, slides, README | **commun** | relecture croisée : personne ne relit sa propre section | le dossier de rendu |
 
 Aucun volume d'heures n'est affiché : on compare des fichiers déposés et des
