@@ -1,5 +1,5 @@
 # Le seul fichier qu'Aymen modifie. Une valeur changee = un essai different.
-modele: camembert-base
+modele: almanach/camembert-base
 max_len: 128
 batch: 16
 epochs: 3

@@ -12,19 +12,10 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from datasets import load_dataset
-
-from data import COLONNE_ETIQUETTES, CONFIG, JEU
+from data import COLONNE_ETIQUETTES, charger
+from labels import LABELS
 
 FIGURES = Path("figures")
-
-
-def charger():
-    return load_dataset(JEU, CONFIG)
-
-
-def noms_du_jeu(jeu):
-    return list(jeu["train"].features[COLONNE_ETIQUETTES].feature.names)
 
 
 def compter(jeu, noms):
@@ -42,7 +33,9 @@ def compter(jeu, noms):
             if nom == "O":
                 tokens_o += 1
             else:
-                types[nom[2:]] += 1
+                a_une_entite = True
+                if nom.startswith("B-"):
+                    types[nom[2:]] += 1
                 a_une_entite = True
         if not a_une_entite:
             phrases_sans_entite += 1
@@ -97,7 +90,7 @@ def principal():
         if split in jeu:
             print(split, ":", len(jeu[split]), "phrases")
 
-    noms = noms_du_jeu(jeu)
+    noms = LABELS
     types, longueurs, tokens_o, tokens_total, sans = compter(jeu, noms)
     entites = sum(types.values())
 

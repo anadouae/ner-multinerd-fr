@@ -4,26 +4,32 @@ Regle : quand le tokenizer coupe un mot en plusieurs morceaux, seul le premier
 morceau garde l'etiquette. Les suivants recoivent -100, la valeur que la
 fonction de perte ignore.
 
-Avant la premiere execution, lancer `python data.py` pour afficher les vraies
-noms de colonnes, puis ajuster COLONNE_MOTS et COLONNE_ETIQUETTES si besoin.
+Avant la premiere execution, lancer `python data.py` : le script affiche les
+tailles reelles des paquets et les colonnes (`tokens`, `ner_tags`, `lang`).
 """
 
 from functools import partial
 
 from datasets import load_dataset
 
-JEU = "Babelscape/multinerd"
-CONFIG = "fr"
+BASE = "https://huggingface.co/datasets/Babelscape/multinerd/resolve/main"
+# Le jeu HF n'expose qu'une config "default" (les 10 langues) : le fr se prend
+# par fichier, pas par nom de config.
+FICHIERS = {
+    "train": f"{BASE}/train/train_fr.jsonl",
+    "validation": f"{BASE}/val/val_fr.jsonl",
+    "test": f"{BASE}/test/test_fr.jsonl",
+}
 COLONNE_MOTS = "tokens"
 COLONNE_ETIQUETTES = "ner_tags"
-MODELE = "camembert-base"
+MODELE = "almanach/camembert-base"
 MAX_LEN = 128
 IGNORE = -100
 LIMITE = 500  # mise au point sur le PC ; passer a None pour tout le corpus
 
 
 def charger():
-    return load_dataset(JEU, CONFIG)
+    return load_dataset("json", data_files=FICHIERS)
 
 
 def inspecter():
