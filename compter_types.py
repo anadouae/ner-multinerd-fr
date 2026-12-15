@@ -1,6 +1,8 @@
-import json, collections
+import json, collections, os
 
-BASE = r"C:\Users\daurinia\.cache\huggingface\hub\datasets--Babelscape--multinerd\snapshots\2814b78e7af4b5a1f1886fe7ad49632de4d9dd25"
+REVUE = "2814b78e7af4b5a1f1886fe7ad49632de4d9dd25"
+BASE = os.path.join(os.path.expanduser("~"), ".cache", "huggingface", "hub",
+                    "datasets--Babelscape--multinerd", "snapshots", REVUE)
 TYPES = ["PER", "ORG", "LOC", "ANIM", "BIO", "CEL", "DIS", "EVE",
          "FOOD", "INST", "MEDIA", "MYTH", "PLANT", "TIME", "VEHI"]
 NOMS = ["O"] + [p + t for t in TYPES for p in ("B-", "I-")]

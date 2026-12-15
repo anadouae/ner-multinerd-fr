@@ -23,8 +23,8 @@ on ne désinstalle rien.
 ```bash
 python labels.py     # vérifie que les 31 étiquettes correspondent au jeu
 python data.py       # affiche les colonnes réelles et la taille des splits
-python eda.py        # écrit figures/types.png, longueurs.png, equilibre.png
-python baseline.py   # entraîne l'étage 1, écrit resultats/baseline.json
+python eda.py        # écrit figures/types.png, longueurs.png, equilibre.png ; affiche les longueurs en mots et en sous-mots
+python baseline.py   # entraîne le modèle de comparaison V1, écrit resultats/baseline.json
 python eval.py       # rapport seqeval + resultats/erreurs.csv à classer
 python app.py        # démo Gradio (nécessite hub_repo dans config.yaml)
 ```
@@ -57,8 +57,9 @@ une étape n'est pas terminée.
 |---|---|---|---|
 | Données & EDA + baseline | **commun**, poussé par Douae | Aymen et Amine relancent `eda.py` puis `baseline.py` chez eux | `figures/types.png`, `longueurs.png`, `equilibre.png`, `resultats/baseline.json` |
 | Fine-tuning & améliorations | **Douae** | Aymen relance un run et écrit une phrase sur les courbes | un fichier et une courbe par run |
-| Évaluation & analyse d'erreurs | **Aymen** | Douae et Amine, un par famille d'erreurs | `resultats/erreurs.csv`, le tableau comparatif |
-| Déploiement Gradio | **Aymen** · contributions ouvertes | Amine teste la démo chez lui, Douae vérifie les couleurs par type | `exemples.json`, `captures/` |
+| Évaluation des résultats | **Aymen** | Douae et Amine relisent le tableau comparatif | le tableau V1 / V2 / V3 |
+| Analyse des erreurs | **Aymen** | Douae et Amine, un par famille d'erreurs | `resultats/erreurs.csv` |
+| Déploiement de la démo | **Douae** · contributions ouvertes | Aymen et Amine testent la démo sur leur poste | `exemples.json`, `captures/` |
 | Rapport, slides, README | **commun** | relecture croisée : personne ne relit sa propre section | le dossier de rendu |
 
 Aucun volume d'heures n'est affiché : on compare des fichiers déposés et des

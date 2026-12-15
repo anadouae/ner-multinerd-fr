@@ -1,7 +1,7 @@
-"""Etage 1 de la fiche : CamemBERT gele + regression logistique.
+"""Modele de comparaison V1 : CamemBERT gele + regression logistique.
 
 Le Transformer n'apprend pas : on extrait une representation par mot, seule la
-couche logistique est entrainee. Le score obtenu est la reference a battre.
+couche logistique est entrainee. Le score obtenu est le niveau a battre.
 
 Version lisible, phrase par phrase. Sur tout le corpus, lancer sur Colab.
 """

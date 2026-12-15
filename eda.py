@@ -12,8 +12,9 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from data import COLONNE_ETIQUETTES, charger
+from data import COLONNE_ETIQUETTES, COLONNE_MOTS, MAX_LEN, MODELE, charger
 from labels import LABELS
+from transformers import AutoTokenizer
 
 FIGURES = Path("figures")
 
@@ -55,9 +56,18 @@ def controles(jeu, noms):
     return mauvais
 
 
+def sous_mots(jeu):
+    """Longueur apres decoupage CamemBERT, <s> et </s> compris.
+
+    La troncature du pipeline se decide sur cette longueur, pas sur le nombre de mots.
+    """
+    tok = AutoTokenizer.from_pretrained(MODELE, use_fast=True)
+    phrases = [" ".join(m) for m in jeu["train"][COLONNE_MOTS]]
+    return [len(v) for v in tok(phrases, add_special_tokens=True)["input_ids"]]
+
+
 def figures(types, longueurs, tokens_o, tokens_total):
     FIGURES.mkdir(exist_ok=True)
-
     classement = types.most_common()
     noms = [t for t, _ in classement]
     valeurs = [v for _, v in classement]
@@ -98,15 +108,25 @@ def principal():
     for type_, valeur in types.most_common():
         print(f"  {type_:6s} {valeur:8d}  {100 * valeur / entites:5.1f} % des entites")
     print("types presents :", len(types))
+    print("PER + LOC :", f"{100 * (types['PER'] + types['LOC']) / entites:.2f} % des entites")
 
-    print("\n-- longueurs --")
+    print("\n-- longueurs en mots --")
     triees = sorted(longueurs)
     print("moyenne :", round(statistics.mean(longueurs), 1))
     print("95 % en dessous de :", triees[int(0.95 * len(triees))])
     print("maximum :", max(longueurs))
+    print("au-dela de", MAX_LEN, ":", sum(1 for v in longueurs if v > MAX_LEN))
+
+    decoupees = sous_mots(jeu)
+    triees_sm = sorted(decoupees)
+    print("\n-- longueurs en sous-mots (camembert) --")
+    print("moyenne :", round(statistics.mean(decoupees), 1))
+    print("95 % en dessous de :", triees_sm[int(0.95 * len(triees_sm))])
+    print("maximum :", max(decoupees))
+    print("phrases rognees a", MAX_LEN, ":", sum(1 for v in decoupees if v > MAX_LEN))
 
     print("\n-- etiquettes --")
-    print("tokens sans entite :", f"{100 * tokens_o / tokens_total:.1f} %")
+    print("tokens sans entite :", f"{100 * tokens_o / tokens_total:.2f} %")
     print("phrases sans entite :", sans)
     print("I-X mal places :", controles(jeu, noms), "(0 attendu)")
 

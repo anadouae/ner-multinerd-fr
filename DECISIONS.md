@@ -3,13 +3,13 @@
 Une entree = trois lignes : quoi, pourquoi, date. Le fichier se relit au jury.
 
 ## 2026-12-10 — La baseline est CamemBERT gele + regression logistique
-Quoi : l'etage 1 ne met pas le Transformer a jour, seule la tete apprend.
-Pourquoi : la fiche definit l'etage 1 ainsi, et le cout est un seul passage.
+Quoi : le modele de comparaison (V1) ne met pas le Transformer a jour, seule la tete apprend.
+Pourquoi : la fiche definit V1 ainsi, et le cout est un seul passage.
 Effet : tout gain ulterieur est mesure contre ce chiffre, pas contre du vide.
 
 ## 2026-12-10 — max_len fixe a 128
 Quoi : les phrases sont tronquees a 128 sous-mots.
-Pourquoi : la fiche indique que 21 phrases sur 140 880 depassent cette taille.
+Pourquoi : 147 phrases sur 140 880 depassent 128 sous-mots CamemBERT (recompte du 13/12). La fiche annonce 21 : c'est le meme seuil mesure en mots entiers, pas en sous-mots.
 Effet : aucune information notable n'est perdue, et la memoire reste tenue.
 
 ## 2026-12-10 — Une graine pour la baseline, trois seulement si le temps reste

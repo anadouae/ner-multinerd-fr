@@ -12,9 +12,11 @@ from functools import partial
 
 from datasets import load_dataset
 
-BASE = "https://huggingface.co/datasets/Babelscape/multinerd/resolve/main"
+REVUE = "2814b78e7af4b5a1f1886fe7ad49632de4d9dd25"
+BASE = f"https://huggingface.co/datasets/Babelscape/multinerd/resolve/{REVUE}"
 # Le jeu HF n'expose qu'une config "default" (les 10 langues) : le fr se prend
-# par fichier, pas par nom de config.
+# par fichier, pas par nom de config. L'adresse est figee sur une revue, pas sur
+# "main" : sinon deux PC peuvent telecharger deux versions differentes du fichier.
 FICHIERS = {
     "train": f"{BASE}/train/train_fr.jsonl",
     "validation": f"{BASE}/val/val_fr.jsonl",
