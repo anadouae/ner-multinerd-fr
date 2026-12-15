@@ -1,0 +1,48 @@
+train : 140880 phrases
+validation : 17610 phrases
+test : 17695 phrases
+total : 176185 phrases
+
+-- types --
+  PER       71787   32.3 % des entites
+  LOC       70775   31.9 % des entites
+  ORG       25012   11.3 % des entites
+  TIME      19394    8.7 % des entites
+  ANIM      10325    4.7 % des entites
+  MEDIA      6867    3.1 % des entites
+  EVE        6060    2.7 % des entites
+  PLANT      3292    1.5 % des entites
+  DIS        2268    1.0 % des entites
+  FOOD       2172    1.0 % des entites
+  CEL        1786    0.8 % des entites
+  MYTH       1187    0.5 % des entites
+  INST        538    0.2 % des entites
+  VEHI        446    0.2 % des entites
+  BIO          16    0.0 % des entites
+types presents : 15
+PER + LOC : 64.24 % des entites
+
+-- longueurs en mots --
+moyenne : 24.2
+95 % en dessous de : 47
+maximum : 266
+au-dela de 128 : 21
+
+-- longueurs en sous-mots (camembert) --
+moyenne : 33.5
+95 % en dessous de : 63
+maximum : 352
+phrases rognees a 128 : 147
+
+-- etiquettes --
+tokens sans entite : 87.52 %
+phrases sans entite : 21
+I-X mal places : 0 (0 attendu)
+
+figures ecrites dans figures
+train : 140880 phrases, 221925 entites
+   BIO 16 | VEHI 446 | INST 538 | MYTH 1187 | CEL 1786 | FOOD 2172 | DIS 2268 | PLANT 3292 | EVE 6060 | MEDIA 6867 | ANIM 10325 | TIME 19394 | ORG 25012 | LOC 70775 | PER 71787
+val : 17610 phrases, 28792 entites
+   BIO 1 | VEHI 71 | INST 81 | CEL 248 | DIS 416 | MYTH 470 | FOOD 518 | MEDIA 537 | ANIM 543 | EVE 628 | PLANT 631 | ORG 1477 | TIME 4374 | PER 8633 | LOC 10164
+test : 17695 phrases, 28344 entites
+   BIO 5 | VEHI 44 | INST 98 | CEL 266 | MYTH 336 | DIS 409 | PLANT 491 | FOOD 506 | ANIM 549 | MEDIA 568 | EVE 676 | ORG 1674 | TIME 3605 | PER 9162 | LOC 9955
