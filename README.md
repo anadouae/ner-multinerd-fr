@@ -49,17 +49,17 @@ la session. Sauvegarder à la fin de chaque époque.
 ## Qui fait quoi
 
 La répartition se lit sur deux axes. Une personne **produit** le fichier et le
-pousse ; les deux autres **valident** en relançant la même commande sur leur
-propre machine. Valider compte comme du travail : sans les deux validations,
-une étape n'est pas terminée.
+pousse ; l'autre **valide** en relançant la même commande sur sa propre
+machine. Valider compte comme du travail : sans la validation, une étape n'est
+pas terminée.
 
 | Lot | Produit par | Validé par | Ce que ça donne |
 |---|---|---|---|
-| Données & EDA + baseline | **commun**, poussé par Douae | Aymen et Amine relancent `eda.py` puis `baseline.py` chez eux | `figures/types.png`, `longueurs.png`, `equilibre.png`, `resultats/baseline.json` |
+| Données & EDA + baseline | **commun**, poussé par Douae | Aymen relance `eda.py` puis `baseline.py` sur son poste | `figures/types.png`, `longueurs.png`, `equilibre.png`, `resultats/baseline.json` |
 | Fine-tuning & améliorations | **Douae** | Aymen relance un run et écrit une phrase sur les courbes | un fichier et une courbe par run |
-| Évaluation des résultats | **Aymen** | Douae et Amine relisent le tableau comparatif | le tableau V1 / V2 / V3 |
-| Analyse des erreurs | **Aymen** | Douae et Amine, un par famille d'erreurs | `resultats/erreurs.csv` |
-| Déploiement de la démo | **Douae** · contributions ouvertes | Aymen et Amine testent la démo sur leur poste | `exemples.json`, `captures/` |
+| Évaluation des résultats | **Aymen** | Douae relit le tableau comparatif | le tableau V1 / V2 / V3 |
+| Analyse des erreurs | **Aymen** | Douae reprend une famille d'erreurs sur deux | `resultats/erreurs.csv` |
+| Déploiement de la démo | **Douae** · contributions ouvertes | Aymen teste la démo sur son poste | `exemples.json`, `captures/` |
 | Rapport, slides, README | **commun** | relecture croisée : personne ne relit sa propre section | le dossier de rendu |
 
 Aucun volume d'heures n'est affiché : on compare des fichiers déposés et des
