@@ -99,6 +99,7 @@ def principal():
     for split in ("train", "validation", "test"):
         if split in jeu:
             print(split, ":", len(jeu[split]), "phrases")
+    print("total :", sum(len(jeu[s]) for s in ("train", "validation", "test") if s in jeu), "phrases")
 
     noms = LABELS
     types, longueurs, tokens_o, tokens_total, sans = compter(jeu, noms)

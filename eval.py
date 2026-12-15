@@ -1,6 +1,6 @@
 """Evaluation : seqeval + tableau d'erreurs.
 
-Amine lance ce fichier et remplit resultats/erreurs.csv. Il ne modifie pas le
+Aymen lance ce fichier et remplit resultats/erreurs.csv. Il ne modifie pas le
 code : les predictions viennent de baseline.py ou d'un essai de fine-tuning.
 
 Usage :  python eval.py            (lit resultats/baseline_preds.json)
