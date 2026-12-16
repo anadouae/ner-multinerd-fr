@@ -1,0 +1,18 @@
+# v1_baseline.py lance le 16/12/2026 a 14:12
+# MISE AU POINT : 500 phrases de validation, alpha choisi et evalue sur ce meme petit ensemble, split test jamais lu, pred_v1.json jamais ecrit
+
+# commande : python v1_baseline.py --subset 500 --graine 1 --batch 32 --passes 2
+[materiel] CPU torch=2.14.1+cpu cuda=False batch=32 graine=1
+[memoire] train          500 phrases /   12042 mots : 0.02 Go float16 sur disque, 0.03 Go float32 dans la RAM de la tete | 0.18 Go si l'on gardait 128 sous-mots par phrase au lieu des mots
+[memoire] validation     500 phrases /   13016 mots : 0.02 Go float16 sur disque, 0.04 Go float32 dans la RAM de la tete | 0.18 Go si l'on gardait 128 sous-mots par phrase au lieu des mots
+[extraction] train : 500 phrases, 12042 vecteurs float16 = 0.02 Go, 1 fichier(s) dans cache\v1, 135.7 s
+[extraction] validation : 500 phrases, 12919 vecteurs float16 = 0.02 Go, 1 fichier(s) dans cache\v1, 145.6 s
+[reglage] alpha=1e-05 : F1 micro 0.524 (P 0.541 R 0.508) F1 macro 0.168
+[reglage] alpha=3e-05 : F1 micro 0.595 (P 0.635 R 0.559) F1 macro 0.227
+[reglage] alpha=1e-04 : F1 micro 0.599 (P 0.670 R 0.541) F1 macro 0.209
+[reglage] alpha=3e-04 : F1 micro 0.602 (P 0.659 R 0.554) F1 macro 0.203
+[reglage] alpha=1e-03 : F1 micro 0.564 (P 0.660 R 0.493) F1 macro 0.133
+[reglage] alpha retenu = 3e-04, F1 micro validation 0.602
+[validation] 97 mots rognes dans 3 phrases ont recu O sans passer par le modele | detail par type : PER 0.870 | LOC 0.699 | EVE 0.467 | ORG 0.380 | TIME 0.220 | ANIM 0.000 | CEL 0.000 | DIS 0.000 | FOOD 0.000 | INST 0.000 | MEDIA 0.000 | MYTH 0.000 | PLANT 0.000
+[garde] resultats\pred_v1.json : NON ECRIT (mode mise au point) | split test : NON LU
+[avertissement] le F1 micro ci-dessus se lit sur le meme petit ensemble qui a servi a choisir alpha : c'est une mise au point du pipeline, pas le score V1 du projet, qui se regle sur les 17 610 phrases de validation
