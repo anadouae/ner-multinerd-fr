@@ -19,7 +19,7 @@ Effet : le budget GPU est garde pour les variantes comparees.
 
 ## 2026-12-10 — Le split test reste ferme jusqu'a la fin
 Quoi : aucun reglage ne se decide sur le test.
-Pourquoi : le fiche prevoit une evaluation unique du test.
+Pourquoi : la fiche prevoit une evaluation unique du test.
 Effet : le score rendu le 4 janvier n'est pas un score optimise sur la mesure.
 
 ## 2026-12-16 — Les graines vivent dans graine.py
@@ -46,6 +46,11 @@ Effet : une seule sortie nourrit les deux scripts, personne n'a a renommer le tr
 Quoi : un mot qui ne possede aucun sous-mot dans la fenetre de 128 recoit l'etiquette O, la phrase n'est pas retiree du jeu.
 Pourquoi : supprimer la phrase changerait les effectifs annonces, et la masquer sortirait du contrat qui demande une etiquette par mot.
 Effet : les 293 etiquettes detruites par la fenetre comptent comme faux negatifs, le score n'est pas gonfle.
+
+## 2026-12-16 — compter_types.py relit data.py et se compare a la reference
+Quoi : le script ne recopie plus ni les noms d'etiquettes ni un chemin Windows ; il importe `REVUE`, `FICHIERS` et `COLONNE_ETIQUETTES` de data.py, reconstruit le fichier du cache avec `os.path.join`, puis compare ses 51 nombres a `resultats/chiffres_corpus.txt`.
+Pourquoi : tant que les chiffres etaient ecrits a la main, une revue differente du corpus donnait un chiffre faux sans le dire. Le controle rend l'erreur visible.
+Effet : `python compter_types.py` termine par « les 51 nombres affiches sont identiques a la reference » (16/12, 7,8 s) ; verifie en coupant sciemment 1 a PER du train, ce qui fait sortir le script sur `ECART avec la reference : PER : reference 71786, calcul 71787`.
 
 ## 2026-12-16 — Deux chiffres de troncature, pas un
 Quoi : prepare.py separe "phrase au-dessus de 128 sous-mots" et "phrase perdant au moins un mot".

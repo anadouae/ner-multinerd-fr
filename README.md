@@ -34,6 +34,7 @@ que des versions minimales.
 python labels.py     # vérifie que les 31 étiquettes correspondent au jeu
 python data.py       # affiche les colonnes réelles et la taille des splits
 python eda.py        # écrit figures/types.png, longueurs.png, equilibre.png ; affiche les longueurs en mots et en sous-mots
+python compter_types.py   # recompte les entités par type ; sort en erreur si un nombre diffère de resultats/chiffres_corpus.txt
 python prepare.py --subset 500   # aligne les étiquettes sur les sous-mots, compte les phrases rognées par la limite de 128, écrit resultats/troncatures.txt
 python baseline.py   # entraîne le modèle de comparaison V1, écrit resultats/baseline.json
 python eval.py       # rapport seqeval + resultats/erreurs.csv à classer
