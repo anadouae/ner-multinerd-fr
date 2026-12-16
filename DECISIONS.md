@@ -10,7 +10,7 @@ Effet : tout gain ulterieur est mesure contre ce chiffre, pas contre du vide.
 ## 2026-12-10 — max_len fixe a 128
 Quoi : les phrases sont tronquees a 128 sous-mots.
 Pourquoi : 147 phrases sur 140 880 depassent 128 sous-mots CamemBERT (recompte du 13/12). La fiche annonce 21 : c'est le meme seuil mesure en mots entiers, pas en sous-mots.
-Effet : aucune information notable n'est perdue, et la memoire reste tenue.
+Effet : 140 phrases du train perdent au moins un mot (2 927 mots, dont 242 qui portaient une entité, soit 0,11 % des 221 925 entités du train) ; la mémoire reste tenue. Compte fait le 16/12 par `prepare.py`, consigné dans `resultats/troncatures.txt`.
 
 ## 2026-12-10 — Une graine pour la baseline, trois seulement si le temps reste
 Quoi : la baseline est jouee une fois.
@@ -41,3 +41,13 @@ Effet : seuls le code, les JSON de prediction et les sorties texte voyagent dans
 Quoi : `pred_v1.json`, `pred_v2.json`, `pred_v3.json` contiennent `id`, `tokens`, `mots` (liste identique), `gold`, `pred`.
 Pourquoi : le contrat de l'etape demande `tokens`, le `eval.py` d'Aymen lit `mots` ; ses fichiers ne sont pas a modifier.
 Effet : une seule sortie nourrit les deux scripts, personne n'a a renommer le travail de l'autre.
+
+## 2026-12-16 — Un mot rogne recoit O et reste dans le score
+Quoi : un mot qui ne possede aucun sous-mot dans la fenetre de 128 recoit l'etiquette O, la phrase n'est pas retiree du jeu.
+Pourquoi : supprimer la phrase changerait les effectifs annonces, et la masquer sortirait du contrat qui demande une etiquette par mot.
+Effet : les 293 etiquettes detruites par la fenetre comptent comme faux negatifs, le score n'est pas gonfle.
+
+## 2026-12-16 — Deux chiffres de troncature, pas un
+Quoi : prepare.py separe "phrase au-dessus de 128 sous-mots" et "phrase perdant au moins un mot".
+Pourquoi : une phrase peut depasser la limite et ne perdre que la queue de son dernier mot ; les confondre donnait 147 la ou le contrat perd vraiment 140 phrases.
+Effet : le journal affiche 147 et 140 (train), 26 et 26 (validation), 28 et 27 (test), et le controle croise avec eda.py tombe a l'identique.
