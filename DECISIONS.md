@@ -39,7 +39,7 @@ Effet : seuls le code, les JSON de prediction et les sorties texte voyagent dans
 
 ## 2026-12-16 — Chaque fichier de prediction porte tokens et mots
 Quoi : `pred_v1.json`, `pred_v2.json`, `pred_v3.json` contiennent `id`, `tokens`, `mots` (liste identique), `gold`, `pred`.
-Pourquoi : le contrat de l'etape demande `tokens`, le `eval.py` d'Aymen lit `mots` ; ses fichiers ne sont pas a modifier.
+Pourquoi : le contrat de l'etape demande `tokens`, le `eval.py` d'Aymane lit `mots` ; ses fichiers ne sont pas a modifier.
 Effet : une seule sortie nourrit les deux scripts, personne n'a a renommer le travail de l'autre.
 
 ## 2026-12-16 — Un mot rogne recoit O et reste dans le score
@@ -48,14 +48,14 @@ Pourquoi : supprimer la phrase changerait les effectifs annonces, et la masquer 
 Effet : les 293 etiquettes detruites par la fenetre comptent comme faux negatifs, le score n'est pas gonfle.
 
 ## 2026-12-16 — V1 regle alpha sur la validation, sans class_weight
-Quoi : la tete de V1 est un `SGDClassifier(loss="log_loss", penalty="l2")` entraine sur 20 000 phrases du train (graine 1, 482 889 mots comptes le 16/12) ; sept alpha, de 1e-7 a 1e-4, un point par demi-decade, sont compares sur le F1 micro au niveau entite de la VALIDATION ; aucun class_weight.
+Quoi : la tete de V1 est un `SGDClassifier(loss="log_loss", penalty="l2")` entraine sur 20 000 phrases du train (graine 1, 482 889 mots comptes le 16/12) ; neuf alpha, de 1e-7 a 1e-3, un point par demi-decade, sont compares sur le F1 micro au niveau entite de la VALIDATION ; aucun class_weight.
 Pourquoi : log-loss + penalite L2 est exactement la regression logistique de la fiche, mais la version stochastique lit les lots un a la fois au lieu d'empiler 1,38 Go de vecteurs en float32 dans un solveur lbfgs. Le `class_weight="balanced"` de l'ancienne baseline.py est retire : il sur-repondait les classes rares, et ni V2 ni V3 n'en emploieront, donc V1 cesserait d'etre comparable.
 Effet : le reglage se lit dans `resultats/v1_journal_mise_a_u_point.txt`, jamais dans une tete de chapitre. L'essai complet sur 20 000 phrases est NON EXECUTE sur ce poste : il se lance dans Colab.
 
 ## 2026-12-16 — Une grille d'alpha doit dire quand son optimum est un bord
-Quoi : le premier reglage local (cinq alpha de 1e-5 a 1e-3, 500 phrases) donnait 3e-4 devant 1e-4, et rien ne distinguait un vrai optimum d'un bord de grille ; le bas de la plage n'avait jamais ete regarde. `ALPHAS` couvre desormais 1e-7 a 1e-4 en sept valeurs, et `avertir_bord()` ecrit une ligne `[alerte]` quand le meilleur alpha est le premier ou le dernier cran.
+Quoi : le premier reglage local (cinq alpha de 1e-5 a 1e-3, 500 phrases) donnait 3e-4 devant 1e-4, et rien ne distinguait un vrai optimum d'un bord de grille ; le bas de la plage n'avait jamais ete regarde. `ALPHAS` couvre desormais 1e-7 a 1e-3 en neuf valeurs, et `avertir_bord()` ecrit une ligne `[alerte]` quand le meilleur alpha est le premier ou le dernier cran.
 Pourquoi : 3e-4 avait ete annonce comme « valeur retenue » alors qu'il sortait de 500 phrases de validation, un ensemble dix fois plus petit que celui de la fiche. Une grille sans temoin de bord transforme une extrapolation en resultat.
-Effet : mesure du 16/12 sur 500 phrases, vecteurs bruts — 1e-7 : 0,473 ; 3e-7 : 0,527 ; 1e-6 : 0,494 ; 3e-6 : 0,519 ; 1e-5 : 0,524 ; 3e-5 : 0,595 ; 1e-4 : 0,599 — et l'alerte part effectivement : `[alerte] alpha retenu 1e-04 est le plus GRAND de la grille`. Avec la standardisation, l'optimum tombe a 1e-5, a l'interieur de la grille, sans alerte. La valeur retenue sur la validation complete (17 610 phrases) est NON MESUREE : elle viendra de `resultats/v1_journal.txt`, apres l'essai Colab.
+Effet : mesure du 16/12 sur 500 phrases, vecteurs bruts — 1e-7 : 0,473 ; 3e-7 : 0,527 ; 1e-6 : 0,494 ; 3e-6 : 0,519 ; 1e-5 : 0,524 ; 3e-5 : 0,595 ; 1e-4 : 0,599 — et l'alerte part effectivement : `[alerte] alpha retenu 1e-04 est le plus GRAND de la grille`. Avec la standardisation, les neuf crans mesures du 16/12 a 21:10 donnent 1e-7 : 0,531 ; 3e-7 : 0,547 ; 1e-6 : 0,543 ; 3e-6 : 0,568 ; 1e-5 : 0,622 ; 3e-5 : 0,583 ; 1e-4 : 0,570 ; 3e-4 : 0,561 ; 1e-3 : 0,508 — l'optimum tombe a 1e-5, le cinquieme cran sur neuf, encadre de valeurs plus basses, donc sans alerte de bord. Monter jusqu'a 1e-3 etait necessaire : sur 500 phrases l'allure peut remonter, et un huitieme ou neuvieme cran gagnant aurait declenche l'alerte pour rien sur les 20 000 phrases de l'essai Colab. La valeur retenue sur la validation complete (17 610 phrases) est NON MESUREE : elle viendra de `resultats/v1_journal.txt`, apres l'essai Colab.
 
 ## 2026-12-16 — Les vecteurs de V1 sont standardises, calibres sur le train seul
 Quoi : un `StandardScaler` ajuste par `partial_fit` sur les lots du train uniquement est applique aux vecteurs avant la tete ; la validation et le test rejouent le meme `transform`. `--normaliser aucun` revient aux vecteurs bruts, et le cache float16 reste brut sur disque, donc changer de mode ne recalcule aucun vecteur.

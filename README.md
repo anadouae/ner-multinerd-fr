@@ -37,7 +37,7 @@ python eda.py        # écrit figures/types.png, longueurs.png, equilibre.png ; 
 python compter_types.py   # recompte les entités par type ; sort en erreur si un nombre diffère de resultats/chiffres_corpus.txt
 python prepare.py --subset 500   # aligne les étiquettes sur les sous-mots, compte les phrases rognées par la limite de 128, écrit resultats/troncatures.txt
 python v1_baseline.py --subset 500   # mise au point du pipeline V1 (CPU suffit) ; n'écrit JAMAIS resultats/pred_v1.json
-python v1_baseline.py                # essai complet V1, à lancer sur GPU (notebooks/colab_run.ipynb) : écrit resultats/pred_v1.json + v1_journal.txt
+python v1_baseline.py                # essai complet V1, à lancer sur GPU (notebooks/colab_run.ipynb, 30 cellules ; le clone lit le jeton GITHUB_TOKEN range dans les Secrets de Colab) : écrit resultats/pred_v1.json + v1_journal.txt
 python eval.py resultats/pred_v1.json   # rapport seqeval + resultats/erreurs.csv à classer
 python app.py        # démo Gradio (nécessite hub_repo dans config.yaml)
 ```

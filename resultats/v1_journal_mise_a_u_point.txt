@@ -1,4 +1,4 @@
-# v1_baseline.py lance le 16/12/2026 a 20:14
+# v1_baseline.py lance le 16/12/2026 a 21:10
 # MISE AU POINT : 500 phrases de validation, alpha choisi et evalue sur ce meme petit ensemble, split test jamais lu, pred_v1.json jamais ecrit
 
 # commande : python v1_baseline.py --subset 500 --graine 1 --batch 32 --passes 2 --normaliser standard
@@ -7,7 +7,7 @@
 [memoire] validation     500 phrases /   13016 mots : 0.02 Go float16 sur disque, 0.04 Go float32 dans la RAM de la tete | 0.18 Go si l'on gardait 128 sous-mots par phrase au lieu des mots
 [memoire] tete : 12042 vecteurs x 768 = 0.03 Go en float32 (le dtype que scikit-learn 1.8.0 conserve sur l'entree float32, verifie) | 0.07 Go en float64, le pire cas d'un solveur classique | ici rien n'est empile : la tete lit un lot de 2000 phrases a la fois
 [encodeur] almanach/camembert-base gele (110.6 M parametres)
-[phase] chargement de l'encodeur : 16.9 s
+[phase] chargement de l'encodeur : 17.4 s
 [extraction] train : 500 phrases, 12042 vecteurs float16 = 0.02 Go, 1 fichier(s) dans cache\v1, 0.0 s
 [extraction] validation : 500 phrases, 12919 vecteurs float16 = 0.02 Go, 1 fichier(s) dans cache\v1, 0.0 s
 [phase] extraction des vecteurs (train + validation) : 0.0 s
@@ -19,12 +19,16 @@
 [cache] alpha=1e-05 deja mesure avant la coupure : F1 micro 0.622, aucun recalcul
 [cache] alpha=3e-05 deja mesure avant la coupure : F1 micro 0.583, aucun recalcul
 [cache] alpha=1e-04 deja mesure avant la coupure : F1 micro 0.570, aucun recalcul
-[phase] reglage d'alpha sur validation : 7.9 s
+[tete] alpha=3e-04 : 12042 vecteurs distincts vus 2 fois (24084 echantillons), dtype reel sklearn float32 -> 0.03 Go si le split etait empile d'un coup, 35 Mo par lot au pic | n_iter_ = 1 (fige a 1 avec partial_fit), t_ = 24085 mises a jour, ConvergenceWarning = 0, tol = None donc 2 passes fixes
+[reglage] alpha=3e-04 : F1 micro 0.561 (P 0.707 R 0.465) F1 macro 0.174
+[tete] alpha=1e-03 : 12042 vecteurs distincts vus 2 fois (24084 echantillons), dtype reel sklearn float32 -> 0.03 Go si le split etait empile d'un coup, 35 Mo par lot au pic | n_iter_ = 1 (fige a 1 avec partial_fit), t_ = 24085 mises a jour, ConvergenceWarning = 0, tol = None donc 2 passes fixes
+[reglage] alpha=1e-03 : F1 micro 0.508 (P 0.685 R 0.403) F1 macro 0.143
+[phase] reglage d'alpha sur validation : 18.3 s
 [controle] tete retenue rechargee depuis v1_tete_a1.000e-05_n500_g1_standard.npz : F1 micro validation 0.6216 pour 0.6216 au premier reglage
-[phase] reprise de la tete retenue : 0.9 s
+[phase] reprise de la tete retenue : 0.4 s
 [reglage] alpha retenu = 1e-05, F1 micro validation 0.622 sur 500 phrases, normalisation standard
 [validation] 97 mots rognes dans 3 phrases ont recu O sans passer par le modele | detail par type : PER 0.888 | LOC 0.733 | EVE 0.444 | ORG 0.437 | TIME 0.281 | PLANT 0.207 | MEDIA 0.190 | DIS 0.111 | MYTH 0.095 | ANIM 0.000 | CEL 0.000 | FOOD 0.000 | INST 0.000 | VEHI 0.000
 [gel] alpha fige a 1e-05 sur la validation seule : a cette ligne le split test n'a jamais ete charge, et le scaler a ete ajuste sur le train seul
-[phase] total de la mise au point : 39.1 s
+[phase] total de la mise au point : 51.7 s
 [garde] resultats\pred_v1.json : NON ECRIT (mode mise au point) | split test : NON LU
 [avertissement] le F1 micro ci-dessus se lit sur le meme petit ensemble qui a servi a choisir alpha : c'est une mise au point du pipeline, pas le score V1 du projet, qui se regle sur les 17 610 phrases de validation

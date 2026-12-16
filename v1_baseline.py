@@ -54,18 +54,19 @@ LOT_DEFAUT = 32              # phrases par passe du Transformer, 128 sous-mots a
 PASSES_DEFAUT = 2            # la tete parcourt les lots deux fois, l'ordre changeant a chaque passe
 
 # La tete se regle par alpha, le coefficient de penalisation L2 de SGDClassifier : c'est
-# l'inverse de C dans LogisticRegression. Sept valeurs de 1e-7 a 1e-4, un point par demi-
-# decade : la grille ne s'arrete plus au 1e-4 de scikit-learn, et elle ne se flatte plus
-# d'un optimum qu'elle ne peut pas encadrer. La mise au point du 16/12 (500 phrases de
-# validation, vecteurs bruts) montait jusqu'a 1e-4 = 0,599 sans redescendre, et
-# `avertir_bord` a justement ecrit l'alerte de bord ; avec la standardisation, le meme
-# reglage donne 0,622 a 1e-5, a l'interieur de la grille. DECISIONS.md porte les deux
-# tableaux.
+# l'inverse de C dans LogisticRegression. Neuf valeurs de 1e-7 a 1e-3, un point par demi-
+# decade, donc 1e-4 (le defaut de scikit-learn) se retrouve au milieu de la grille et non a
+# son sommet. La mise au point du 16/12 (500 phrases de validation, vecteurs bruts) montait
+# jusqu'a 1e-4 = 0,599 sans redescendre, et `avertir_bord` avait justement ecrit l'alerte de
+# bord ; avec la standardisation, le meme reglage donne 0,622 a 1e-5, a l'interieur de la
+# grille. Monter jusqu'a 1e-3 sert a deux choses : laisser de la marge quand 20 000 phrases
+# demandent une penalisation plus forte que 500 phrases, et ne pas confondre un vrai optimum
+# avec un plafond de grille. DECISIONS.md porte les deux tableaux mesures.
 #
 # Valeur retenue sur la VALIDATION COMPLETE (17 610 phrases) : NON MESUREE a ce jour. Elle
 # sera recopiee ici depuis la ligne `[reglage] alpha retenu` de resultats/v1_journal.txt
 # apres l'essai Colab.
-ALPHAS = (1e-7, 3e-7, 1e-6, 3e-6, 1e-5, 3e-5, 1e-4)
+ALPHAS = (1e-7, 3e-7, 1e-6, 3e-6, 1e-5, 3e-5, 1e-4, 3e-4, 1e-3)
 
 # "standard" = StandardScaler ajuste sur le TRAIN SEUL (partial_fit lot par lot), rejoue
 # a l'identique sur la validation et sur le test. Mesure du 16/12 sur la meme mise au point :
