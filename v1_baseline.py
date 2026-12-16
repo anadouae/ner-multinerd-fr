@@ -12,8 +12,10 @@ Repartition du travail, actee avec la fiche :
 - les vecteurs sont stockes en float16, un fichier .npy par lot, dans un dossier de
   travail configurable (--workdir, sinon $PROJET_DIR, sinon cache/). Un carnet qui
   s'interrompt repart des lots deja ecrits au lieu de les recalculer ;
-- le reglage de la tete se fait sur la validation. Le split test ne sert qu'une fois :
-  predire et ecrire resultats/pred_v1.json.
+- le reglage de la tete se fait sur la validation. Le split test n'est pas charge pendant
+  ce reglage : il est lu une seule fois, apres le gel d'alpha, pour predire et ecrire
+  resultats/pred_v1.json ;
+- chaque phase est chronometree dans le journal, pour que COLAB_FAILLE se lise sans devinette.
 
 Usage :
     python v1_baseline.py --subset 500    # mise au point, n'ecrit JAMAIS pred_v1.json
@@ -25,6 +27,7 @@ import json
 import os
 import random
 import time
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -51,13 +54,27 @@ LOT_DEFAUT = 32              # phrases par passe du Transformer, 128 sous-mots a
 PASSES_DEFAUT = 2            # la tete parcourt les lots deux fois, l'ordre changeant a chaque passe
 
 # La tete se regle par alpha, le coefficient de penalisation L2 de SGDClassifier : c'est
-# l'inverse de C dans LogisticRegression. Les cinq valeurs couvrent trois ordres de grandeur
-# et 1e-4, le defaut de scikit-learn, sert de reference. Le meilleur alpha est choisi sur le
-# F1 d'entites MICRO de la VALIDATION, jamais sur le test.
+# l'inverse de C dans LogisticRegression. Sept valeurs de 1e-7 a 1e-4, un point par demi-
+# decade : la grille ne s'arrete plus au 1e-4 de scikit-learn, et elle ne se flatte plus
+# d'un optimum qu'elle ne peut pas encadrer. La mise au point du 16/12 (500 phrases de
+# validation, vecteurs bruts) montait jusqu'a 1e-4 = 0,599 sans redescendre, et
+# `avertir_bord` a justement ecrit l'alerte de bord ; avec la standardisation, le meme
+# reglage donne 0,622 a 1e-5, a l'interieur de la grille. DECISIONS.md porte les deux
+# tableaux.
+#
+# Valeur retenue sur la VALIDATION COMPLETE (17 610 phrases) : NON MESUREE a ce jour. Elle
+# sera recopiee ici depuis la ligne `[reglage] alpha retenu` de resultats/v1_journal.txt
+# apres l'essai Colab.
+ALPHAS = (1e-7, 3e-7, 1e-6, 3e-6, 1e-5, 3e-5, 1e-4)
+
+# "standard" = StandardScaler ajuste sur le TRAIN SEUL (partial_fit lot par lot), rejoue
+# a l'identique sur la validation et sur le test. Mesure du 16/12 sur la meme mise au point :
+# 0,622 avec, 0,599 sans. Le cache float16 reste brut, donc ce drapeau ne recalcule rien.
+NORMALISER = "standard"
+
 # Aucun class_weight : la tete voit les 87,52 % de O tels qu'ils sont, comme le verront V2 et
-# V3. baseline.py en employait un ; ce choix est deliberateusement retire, il est consigne
-# dans DECISIONS.md.
-ALPHAS = (1e-5, 3e-5, 1e-4, 3e-4, 1e-3)
+# V3. L'ancienne baseline en employait un ; ce retrait est delibere, il est consigne dans
+# DECISIONS.md, et rien n'est ajoute ici sans une demande explicite.
 
 ROGNE = "O"                       # etiquette d'un mot que la fenetre de 128 sous-mots a efface
 CLASSES = list(range(len(NOMS)))  # les 31 etiquettes, meme si une classe rare ne sort jamais
@@ -104,6 +121,75 @@ def afficher_memoire(nom, phrases, mots, journal):
              f"la RAM de la tete | {bourrure / 2**30:.2f} Go si l'on gardait {MAX_LEN} "
              f"sous-mots par phrase au lieu des mots")
     print(ligne)
+    journal.append(ligne)
+
+
+def phase(nom, t0, journal):
+    """Temps mesure d'une etape, inscrit au journal."""
+    ligne = f"[phase] {nom} : {time.time() - t0:.1f} s"
+    print(ligne, flush=True)
+    journal.append(ligne)
+    return time.time()
+
+
+def normalisateur(morceaux, mode, journal):
+    """StandardScaler ajuste sur le TRAIN SEUL, lot par lot ; None = vecteurs bruts.
+
+    partial_fit ne retient que mean_ et var_ (768 nombres chacun) : les 482 889 vecteurs ne
+    sont jamais empiles. La validation et le test rejouent exactement ce transform, ils n'y
+    ajoutent rien — un scaler calibre sur la validation fuiterait l'evaluation dans l'entree.
+    """
+    if mode == "aucun":
+        ligne = "[normalisation] aucune : la tete lit les vecteurs tels qu'ils sortent du cache"
+        print(ligne)
+        journal.append(ligne)
+        return None
+    from sklearn.preprocessing import StandardScaler
+
+    t0 = time.time()
+    scal = StandardScaler()
+    for chemin, _ in morceaux:
+        scal.partial_fit(np.load(chemin))
+    ligne = (f"[normalisation] {mode} : mean_/var_ ajustes sur {len(morceaux)} lot(s) de train "
+             f"en {time.time() - t0:.1f} s | ecart-type le plus petit {scal.scale_.min():.4f}, "
+             f"le plus grand {scal.scale_.max():.4f} | validation et test rejouent ce transform")
+    print(ligne, flush=True)
+    journal.append(ligne)
+    return scal
+
+
+def cle_alpha(alpha):
+    """Cle texte d'un reglage, stabile dans le JSON de reprise."""
+    return f"{alpha:.3e}"
+
+
+def lire_reglage(chemin):
+    """Les alpha deja mesures {cle -> metriques} : un carnet interrompu ne les refait pas."""
+    if not chemin.exists():
+        return {}
+    return {d["cle"]: d for d in json.loads(chemin.read_text(encoding="utf-8"))}
+
+
+def salvager_reglage(chemin, mesure):
+    """Reecrit le tableau apres CHAQUE alpha : une coupure ne coute que le reglage en cours."""
+    chemin.write_text(json.dumps(sorted(mesure.values(), key=lambda d: d["alpha"]),
+                                 ensure_ascii=False, indent=1),
+                      encoding="utf-8", newline="\n")
+
+
+def avertir_bord(alpha_retenu, journal):
+    """Un optimum place au premier ou au dernier cran laisse l'optimum reel hors grille."""
+    rang = ALPHAS.index(alpha_retenu)
+    if rang == 0:
+        texte = (f"le plus PETIT de la grille : l'optimum est sans doute sous {ALPHAS[0]:.0e}, "
+                 "la penalisation ne pese pas encore assez pour trancher")
+    elif rang == len(ALPHAS) - 1:
+        texte = (f"le plus GRAND de la grille : l'optimum est sans doute au-dessus de "
+                 f"{ALPHAS[-1]:.0e}, la tete n'a pas encore ete assez regularisee")
+    else:
+        return
+    ligne = f"[alerte] alpha retenu {alpha_retenu:.0e} est {texte}"
+    print(ligne, flush=True)
     journal.append(ligne)
 
 
@@ -182,9 +268,11 @@ def extraire(split, indices, mots, etiquettes, tok, modele, appareil, repertoire
     return morceaux
 
 
-def charger_morceau(chemin, meta, etiquettes):
+def charger_morceau(chemin, meta, etiquettes, scal):
     """(X float32, y entier) d'un lot : les mots rognes n'ont ni vecteur ni etiquette."""
     x = np.load(chemin).astype(np.float32)
+    if scal is not None:
+        x = scal.transform(x, copy=False)
     y = []
     for w in range(len(meta["phrases"])):
         y.extend(etiquettes[meta["debut"] + w][:meta["mots"][w] - meta["rognes"][w]])
@@ -193,35 +281,61 @@ def charger_morceau(chemin, meta, etiquettes):
     return x, y
 
 
-def ajuster(morceaux, etiquettes, alpha, graine, passes):
+def ajuster(morceaux, etiquettes, alpha, graine, passes, scal, journal):
     """Regle une regression logistique par descente de gradient stochastique, lot par lot.
 
-    SGDClassifier(loss="log_loss") optimise la meme fonction que LogisticRegression
-    (log-loss plus penalite L2), mais lit un lot a la fois : la RAM reste a la taille d'un
-    lot au lieu de copier 0,69 Go de vecteurs en float64 pour un solveur lbfgs.
+    SGDClassifier(loss="log_loss") optimise la meme fonction que LogisticRegression (log-loss
+    plus penalite L2), mais lit un lot a la fois : la RAM reste a la taille d'un lot.
+
+    Ce que sklearn fait vraiment, mesure le 16/12 avec scikit-learn 1.8.0 : partial_fit garde
+    le float32 envoye (coef_.dtype = float32), il ne recopie donc pas le train en float64.
+    tol=None veut dire qu'aucun arret sur convergence n'est teste : ConvergenceWarning ne peut
+    pas partir d'ici, et n_iter_ vaut 1 meme apres deux tours (seul fit() l'incrementerait). Le
+    compteur reel est t_, le nombre de mises a jour des poids. Les avertissements de toute
+    facon sont captes et comptes, pour que la ligne du journal soit verifiee et pas supposee.
     """
+    from sklearn.exceptions import ConvergenceWarning
     from sklearn.linear_model import SGDClassifier
 
     tete = SGDClassifier(loss="log_loss", penalty="l2", alpha=alpha,
                          random_state=graine, tol=None)
     desordre = random.Random(graine)
-    for num_passe in range(passes):
-        ordre = list(range(len(morceaux)))
-        desordre.shuffle(ordre)
-        t0 = time.time()
-        for k in ordre:
-            x, y = charger_morceau(morceaux[k][0], morceaux[k][1], etiquettes)
-            tete.partial_fit(x, y, classes=CLASSES)
-        print(f"[tete] alpha={alpha:.0e} : passe {num_passe + 1}/{passes} en "
-              f"{time.time() - t0:.1f} s", flush=True)
+    lignes = 0
+    pic = 0
+    with warnings.catch_warnings(record=True) as captes:
+        warnings.simplefilter("always")
+        for num_passe in range(passes):
+            ordre = list(range(len(morceaux)))
+            desordre.shuffle(ordre)
+            t0 = time.time()
+            for k in ordre:
+                x, y = charger_morceau(morceaux[k][0], morceaux[k][1], etiquettes, scal)
+                tete.partial_fit(x, y, classes=CLASSES)
+                lignes += len(y)
+                pic = max(pic, x.nbytes)
+            print(f"[tete] alpha={alpha:.0e} : passe {num_passe + 1}/{passes} en "
+                  f"{time.time() - t0:.1f} s", flush=True)
+    dtype = np.dtype(tete.coef_.dtype)
+    rappel = sum(1 for w in captes if issubclass(w.category, ConvergenceWarning))
+    lignes_unique = sum(meta["decalages"][-1] for _, meta in morceaux)
+    octets = lignes_unique * DIM * dtype.itemsize
+    ligne = (f"[tete] alpha={alpha:.0e} : {lignes_unique} vecteurs distincts vus {passes} fois "
+             f"({lignes} echantillons), dtype reel sklearn {dtype.name} -> {octets / 2**30:.2f} Go "
+             f"si le split etait empile d'un coup, {pic / 2**20:.0f} Mo par lot au pic | "
+             f"n_iter_ = {tete.n_iter_} (fige a 1 avec partial_fit), t_ = {tete.t_:.0f} mises a "
+             f"jour, ConvergenceWarning = {rappel}, tol = None donc {passes} passes fixes")
+    print(ligne, flush=True)
+    journal.append(ligne)
     return tete
 
 
-def predire(morceaux, tete):
+def predire(morceaux, tete, scal):
     """(indice de phrase, une etiquette texte par MOT) ; les mots rognes recoivent "O"."""
     sorties = []
     for chemin, meta in morceaux:
         x = np.load(chemin).astype(np.float32)
+        if scal is not None:
+            x = scal.transform(x, copy=False)
         index = tete.predict(x)
         for w, indice in enumerate(meta["phrases"]):
             gardes = index[meta["decalages"][w]:meta["decalages"][w + 1]]
@@ -268,6 +382,46 @@ def compter_rognes(morceaux):
     return mots, phrases
 
 
+def afficher_memoire_tete(mots, journal):
+    """Le dtype reellement employe par la tete, et ce que donnerait le split entier empile."""
+    fp32 = mots * DIM * 4
+    fp64 = mots * DIM * 8
+    ligne = (f"[memoire] tete : {mots} vecteurs x {DIM} = {fp32 / 2**30:.2f} Go en float32 "
+             f"(le dtype que scikit-learn 1.8.0 conserve sur l'entree float32, verifie) | "
+             f"{fp64 / 2**30:.2f} Go en float64, le pire cas d'un solveur classique | ici rien "
+             f"n'est empile : la tete lit un lot de {PHRASES_PAR_FICHIER} phrases a la fois")
+    print(ligne)
+    journal.append(ligne)
+
+
+def chemin_tete(repertoire, alpha, nb_train, graine, mode):
+    """Le mode de normalisation change les poids : deux tetes differentes, deux fichiers."""
+    return repertoire / f"v1_tete_a{cle_alpha(alpha)}_n{nb_train}_g{graine}_{mode}.npz"
+
+
+def sauvegarder_tete(chemin, tete):
+    """coef_ + intercept_ + classes_ : 31 x 768 nombres, soit l'equivalent d'une page de texte."""
+    np.savez_compressed(chemin, coef_=tete.coef_, intercept_=tete.intercept_,
+                        classes_=np.asarray(tete.classes_), n_features_in_=tete.n_features_in_)
+
+
+def charger_tete(chemin, alpha, graine):
+    """Retete une tete deja reglee, pour ne pas refaire des heures de calcul apres une coupure.
+
+    Le F1 deja journalise sert de controle : la tete rechargee doit le reproduire a l'identique,
+    sinon le cache ne correspond plus aux vecteurs et il faut le dire au lieu de predire faux.
+    """
+    from sklearn.linear_model import SGDClassifier
+
+    tete = SGDClassifier(loss="log_loss", penalty="l2", alpha=alpha,
+                         random_state=graine, tol=None)
+    charge = np.load(chemin)
+    tete.coef_, tete.intercept_, tete.classes_ = (charge["coef_"], charge["intercept_"],
+                                                  charge["classes_"])
+    tete.n_features_in_ = int(charge["n_features_in_"])
+    return tete
+
+
 def ecrire_predictions(chemin, indices, mots, etiquettes, predictions):
     """Contrat d'interface : id, tokens, mots (liste identique), gold, pred, une etiquette par MOT."""
     par_index = dict(predictions)
@@ -308,6 +462,9 @@ def principal():
                     help="phrases par passe du Transformer")
     ap.add_argument("--passes", type=int, default=PASSES_DEFAUT,
                     help="passages de la tete sur les lots")
+    ap.add_argument("--normaliser", choices=("standard", "aucun"), default=NORMALISER,
+                    help="standardiser les vecteurs avec un StandardScaler ajuste sur le "
+                         f"train seul (defaut : {NORMALISER})")
     ap.add_argument("--graine", type=int, default=GRAINE_DEFAUT)
     ap.add_argument("--forcer", action="store_true",
                     help="accepte de reecrire pred_v1.json, donc de revisiter le split test")
@@ -320,7 +477,7 @@ def principal():
     depart = time.time()
     commande = "python v1_baseline.py" + (f" --subset {args.subset}" if mise_a_u_point else "")
     journal = [f"# commande : {commande} --graine {graine} --batch {args.batch} "
-               f"--passes {args.passes}"]
+               f"--passes {args.passes} --normaliser {args.normaliser}"]
     entete = (f"MISE AU POINT : {args.subset} phrases de validation, alpha choisi et evalue "
               "sur ce meme petit ensemble, split test jamais lu, pred_v1.json jamais ecrit"
               if mise_a_u_point else
@@ -354,12 +511,16 @@ def principal():
     mots_val, etq_val = colonnes(jeu, "validation", sel_val)
 
     print()
-    afficher_memoire("train", len(sel_train), sum(len(m) for m in mots_train), journal)
+    nb_mots_train = sum(len(m) for m in mots_train)
+    afficher_memoire("train", len(sel_train), nb_mots_train, journal)
     afficher_memoire("validation", len(sel_val), sum(len(m) for m in mots_val), journal)
+    afficher_memoire_tete(nb_mots_train, journal)
     if not mise_a_u_point:
-        sel_test = list(range(len(jeu["test"])))
-        mots_test, etq_test = colonnes(jeu, "test", sel_test)
-        afficher_memoire("test", len(sel_test), sum(len(m) for m in mots_test), journal)
+        ligne = (f"[memoire] test : {len(jeu['test'])} phrases attendues, aucun contenu du "
+                 "split test n'est lu ici — les colonnes ne seront ouvertes qu'apres le gel "
+                 "d'alpha, une seule fois")
+        print(ligne)
+        journal.append(ligne)
 
     t0 = time.time()
     from transformers import AutoModel
@@ -368,31 +529,80 @@ def principal():
     for parametre in modele.parameters():
         parametre.requires_grad_(False)
     modele.eval().to(appareil)
-    print(f"[encodeur] {MODELE} gele en {time.time() - t0:.1f} s "
-          f"({sum(p.numel() for p in modele.parameters()) / 1e6:.1f} M parametres)")
+    ligne = (f"[encodeur] {MODELE} gele "
+             f"({sum(p.numel() for p in modele.parameters()) / 1e6:.1f} M parametres)")
+    print(ligne)
+    journal.append(ligne)
+    t0 = phase("chargement de l'encodeur", t0, journal)
 
     x_train = extraire("train", sel_train, mots_train, etq_train, tok, modele, appareil,
                        repertoire, args.batch, graine, journal)
     x_val = extraire("validation", sel_val, mots_val, etq_val, tok, modele, appareil,
                      repertoire, args.batch, graine, journal)
+    t0 = phase("extraction des vecteurs (train + validation)", t0, journal)
 
+    scal = normalisateur(x_train, args.normaliser, journal)
+    chemin_reglage = repertoire / (f"v1_reglage_n{len(sel_train)}_val{len(sel_val)}"
+                                   f"_g{graine}_p{args.passes}_{args.normaliser}.json")
     print(f"\n-- reglage d'alpha sur {len(sel_val)} phrases de validation, "
-          f"{sum(len(m) for m in mots_val)} mots --")
+          f"{sum(len(m) for m in mots_val)} mots, normalisation {args.normaliser} --")
     gold_val = rendre_gold(x_val, etq_val)
+    mesure = lire_reglage(chemin_reglage)
     tableau = []
     for alpha in ALPHAS:
-        tete = ajuster(x_train, etq_train, alpha, graine, args.passes)
-        s = score_entites(gold_val, dict(predire(x_val, tete)), sel_val)
+        cle = cle_alpha(alpha)
+        if cle in mesure:
+            s = mesure[cle]
+            ligne = (f"[cache] alpha={alpha:.0e} deja mesure avant la coupure : F1 micro "
+                     f"{s['micro_f1']:.3f}, aucun recalcul")
+            print(ligne, flush=True)
+            journal.append(ligne)
+            tableau.append((alpha, s["micro_f1"], s))
+            continue
+        tete = ajuster(x_train, etq_train, alpha, graine, args.passes, scal, journal)
+        s = score_entites(gold_val, dict(predire(x_val, tete, scal)), sel_val)
+        s.update(cle=cle, alpha=alpha, normalisation=args.normaliser,
+                 passes=args.passes, phrases_train=len(sel_train))
         ligne = (f"[reglage] alpha={alpha:.0e} : F1 micro {s['micro_f1']:.3f} "
                  f"(P {s['precision']:.3f} R {s['rappel']:.3f}) F1 macro {s['macro_f1']:.3f}")
         print(ligne, flush=True)
         journal.append(ligne)
-        tableau.append((alpha, s["micro_f1"], tete, s))
+        mesure[cle] = s
+        salvager_reglage(chemin_reglage, mesure)
+        sauvegarder_tete(chemin_tete(repertoire, alpha, len(sel_train), graine,
+                                     args.normaliser), tete)
+        tableau.append((alpha, s["micro_f1"], s))
 
-    alpha_retenu, f1_val, tete, detail = max(tableau, key=lambda t: t[1])
-    ligne = (f"[reglage] alpha retenu = {alpha_retenu:.0e}, F1 micro validation {f1_val:.3f}")
+    alpha_retenu, f1_val, detail = max(tableau, key=lambda t: t[1])
+    t0 = phase("reglage d'alpha sur validation", t0, journal)
+
+    fichier_tete = chemin_tete(repertoire, alpha_retenu, len(sel_train), graine,
+                               args.normaliser)
+    if fichier_tete.exists():
+        tete = charger_tete(fichier_tete, alpha_retenu, graine)
+        controle = score_entites(gold_val, dict(predire(x_val, tete, scal)), sel_val)
+        ligne = (f"[controle] tete retenue rechargee depuis {fichier_tete.name} : F1 micro "
+                 f"validation {controle['micro_f1']:.4f} pour {detail['micro_f1']:.4f} au "
+                 "premier reglage")
+        print(ligne, flush=True)
+        journal.append(ligne)
+        if abs(controle["micro_f1"] - detail["micro_f1"]) > 1e-4:
+            raise SystemExit(
+                f"ARRET : la tete rechargee ne reproduit pas son F1 journalise "
+                f"({controle['micro_f1']:.4f} contre {detail['micro_f1']:.4f}). Le cache de "
+                f"{repertoire} ne correspond plus aux vecteurs : vide-le ou change de "
+                "--workdir avant de reprendre.")
+        t0 = phase("reprise de la tete retenue", t0, journal)
+    else:
+        tete = ajuster(x_train, etq_train, alpha_retenu, graine, args.passes, scal, journal)
+        sauvegarder_tete(fichier_tete, tete)
+        t0 = phase("reglage de la tete retenue", t0, journal)
+
+    ligne = (f"[reglage] alpha retenu = {alpha_retenu:.0e}, F1 micro validation {f1_val:.3f} "
+             f"sur {len(sel_val)} phrases, normalisation {args.normaliser}")
     print(ligne)
     journal.append(ligne)
+    avertir_bord(alpha_retenu, journal)
     rogn_val, phrases_val = compter_rognes(x_val)
     ligne = (f"[validation] {rogn_val} mots rognes dans {phrases_val} phrases ont recu O sans "
              "passer par le modele | detail par type : "
@@ -401,7 +611,13 @@ def principal():
     print(ligne)
     journal.append(ligne)
 
+    ligne = (f"[gel] alpha fige a {alpha_retenu:.0e} sur la validation seule : a cette ligne le "
+             "split test n'a jamais ete charge, et le scaler a ete ajuste sur le train seul")
+    print(ligne)
+    journal.append(ligne)
+
     if mise_a_u_point:
+        phase("total de la mise au point", depart, journal)
         print(f"\n[garde] mode mise au point : {PRED} n'est ni ecrit ni modifie, le split "
               "test n'est pas charge")
         journal.append(f"[garde] {PRED} : NON ECRIT (mode mise au point) | split test : NON LU")
@@ -422,9 +638,19 @@ def principal():
             "si tu assumes de le reecrire."
         )
 
+    t0 = time.time()
+    sel_test = list(range(len(jeu["test"])))
+    mots_test, etq_test = colonnes(jeu, "test", sel_test)
+    afficher_memoire("test", len(sel_test), sum(len(m) for m in mots_test), journal)
+    ligne = ("[test] premiere et unique lecture des colonnes du split test, apres le gel "
+             "d'alpha")
+    print(ligne)
+    journal.append(ligne)
+
     x_test = extraire("test", sel_test, mots_test, etq_test, tok, modele, appareil,
-                     repertoire, args.batch, graine, journal)
-    predictions = predire(x_test, tete)
+                      repertoire, args.batch, graine, journal)
+    t0 = phase("extraction des vecteurs de test", t0, journal)
+    predictions = predire(x_test, tete, scal)
     nb, octets = ecrire_predictions(PRED, sel_test, mots_test, etq_test, predictions)
     rogn_test, phrases_test = compter_rognes(x_test)
     ligne = (f"[test] utilise UNE fois : {nb} phrases predites, {rogn_test} mots rognes passes "
@@ -433,6 +659,8 @@ def principal():
     journal.append(ligne)
     journal.append("[test] aucun F1 n'est affiche ici : la mesure du split test se fait avec "
                    "`python eval.py resultats/pred_v1.json`, dans le lot d'Aymane")
+    phase("prediction et ecriture du test", t0, journal)
+    phase("total de l'essai", depart, journal)
     journaliser(journal, JOURNAL, entete)
     print(f"\n[v1] termine en {time.time() - depart:.1f} s : alpha {alpha_retenu:.0e} retenu sur "
           f"validation, split test predit une fois, {PRED} ecrit.")
