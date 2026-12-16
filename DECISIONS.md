@@ -49,7 +49,7 @@ Effet : les 293 etiquettes detruites par la fenetre comptent comme faux negatifs
 
 ## 2026-12-16 — V1 regle alpha sur la validation, sans class_weight
 Quoi : la tete de V1 est un `SGDClassifier(loss="log_loss", penalty="l2")` entraine sur 20 000 phrases du train (graine 1, 482 889 mots comptes le 16/12) ; cinq alpha, de 1e-5 a 1e-3, sont compares sur le F1 micro au niveau entite de la VALIDATION ; aucun class_weight.
-Pourquoi : log-loss + penalite L2 est exactement la regression logistique de la fiche, mais la version stochastique lit les lots un a la fois au lieu de copier 1,38 Go de vecteurs en float64 dans un solveur lbfgs. Le `class_weight="balanced"` de baseline.py est retire : il sur-repondait les classes rares, et ni V2 ni V3 n'en emploieront, donc V1 cesserait d'etre comparable.
+Pourquoi : log-loss + penalite L2 est exactement la regression logistique de la fiche, mais la version stochastique lit les lots un a la fois au lieu de copier 1,38 Go de vecteurs en float64 dans un solveur lbfgs. Le `class_weight="balanced"` de l'ancienne baseline.py est retire : il sur-repondait les classes rares, et ni V2 ni V3 n'en emploieront, donc V1 cesserait d'etre comparable.
 Effet : la mise au point locale du 16/12 (500 phrases de validation, `resultats/v1_journal_mise_a_u_point.txt`) donne F1 micro 0,602 a alpha 3e-4, 0,599 a 1e-4, 0,524 a 1e-5 — lus sur le meme petit ensemble qui a regle alpha, donc une preuve de pipeline, pas le score V1. L'essai complet sur 20 000 phrases est NON EXECUTE sur ce poste : il se lance dans Colab.
 
 ## 2026-12-16 — Les vecteurs de V1 vivent en float16, un .npy par lot

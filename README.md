@@ -36,8 +36,9 @@ python data.py       # affiche les colonnes réelles et la taille des splits
 python eda.py        # écrit figures/types.png, longueurs.png, equilibre.png ; affiche les longueurs en mots et en sous-mots
 python compter_types.py   # recompte les entités par type ; sort en erreur si un nombre diffère de resultats/chiffres_corpus.txt
 python prepare.py --subset 500   # aligne les étiquettes sur les sous-mots, compte les phrases rognées par la limite de 128, écrit resultats/troncatures.txt
-python baseline.py   # entraîne le modèle de comparaison V1, écrit resultats/baseline.json
-python eval.py       # rapport seqeval + resultats/erreurs.csv à classer
+python v1_baseline.py --subset 500   # mise au point du pipeline V1 (CPU suffit) ; n'écrit JAMAIS resultats/pred_v1.json
+python v1_baseline.py                # essai complet V1, à lancer sur GPU (notebooks/colab_run.ipynb) : écrit resultats/pred_v1.json + v1_journal.txt
+python eval.py resultats/pred_v1.json   # rapport seqeval + resultats/erreurs.csv à classer
 python app.py        # démo Gradio (nécessite hub_repo dans config.yaml)
 ```
 
@@ -70,11 +71,11 @@ pas terminée.
 
 | Lot | Produit par | Validé par | Ce que ça donne |
 |---|---|---|---|
-| Données & EDA + baseline | **commun**, poussé par Douae | Aymen relance `eda.py` puis `baseline.py` sur son poste | `figures/types.png`, `longueurs.png`, `equilibre.png`, `resultats/baseline.json` |
-| Fine-tuning & améliorations | **Douae** | Aymen relance un run et écrit une phrase sur les courbes | un fichier et une courbe par run |
-| Évaluation des résultats | **Aymen** | Douae relit le tableau comparatif | le tableau V1 / V2 / V3 |
-| Analyse des erreurs | **Aymen** | Douae reprend une famille d'erreurs sur deux | `resultats/erreurs.csv` |
-| Déploiement de la démo | **Douae** · contributions ouvertes | Aymen teste la démo sur son poste | `exemples.json`, `captures/` |
+| Données & EDA + V1 | **commun**, poussé par Douae | Aymane relance `eda.py` puis `v1_baseline.py --subset 500` sur son poste | `figures/types.png`, `longueurs.png`, `equilibre.png`, `resultats/v1_journal_mise_a_u_point.txt` |
+| Fine-tuning & améliorations | **Douae** | Aymane relance un run et écrit une phrase sur les courbes | un fichier et une courbe par run |
+| Évaluation des résultats | **Aymane** | Douae relit le tableau comparatif | le tableau V1 / V2 / V3 |
+| Analyse des erreurs | **Aymane** | Douae reprend une famille d'erreurs sur deux | `resultats/erreurs.csv` |
+| Déploiement de la démo | **Douae** · contributions ouvertes | Aymane teste la démo sur son poste | `exemples.json`, `captures/` |
 | Rapport, slides, README | **commun** | relecture croisée : personne ne relit sa propre section | le dossier de rendu |
 
 Aucun volume d'heures n'est affiché : on compare des fichiers déposés et des
@@ -84,9 +85,12 @@ la validation du sujet du 16/12.
 ## Ce qui reste à écrire
 
 `train.py` n'existe pas encore dans le dépôt : c'est le script d'entraînement
-lui-même. Tout le reste (chargement, EDA, baseline, évaluation, démo) est déjà
-écrit. Le nom réel des colonnes du jeu `fr` doit être confirmé par la sortie de
-`python data.py` avant de corriger quoi que ce soit.
+lui-même (il arrive avec V2). Tout le reste (chargement, EDA, préparation
+alignée, V1, évaluation, démo) est déjà écrit. Les colonnes réelles du jeu `fr`
+sont `tokens` et `ner_tags`, lues dans la sortie de `python data.py` du 16/12 ;
+`baseline.py`, lui, a été supprimé du dépôt — c'est `v1_baseline.py` qui produit
+le modèle de comparaison, et `resultats/pred_v1.json` qui remplit le contrat
+d'interface.
 
 ## État des résultats
 
