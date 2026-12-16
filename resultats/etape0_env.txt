@@ -1,0 +1,19 @@
+# capture du 16/12/2026 a 13:10 - Python 3.14, CPU local, 500 phrases du train
+# commande : python verif_etape0.py (script volant, hors depot)
+# stdout seul ; stderr (barres de progression) non consigne
+[graine] reglee a 1
+[versions] python=3.14.3 torch=2.14.1+cpu transformers=5.27.1 datasets=5.2.0 numpy=2.4.3 scikit-learn=1.8.0
+[versions] seqeval=1.2.2 pytorch-crf=0.7.2 gradio=6.33.1 matplotlib=3.10.8 pandas=3.0.1 accelerate=1.16.0 pyyaml=6.0.3 sentencepiece=0.2.3
+[materiel] cuda=False fils=14
+[graine] rejouable = True  [0.6613521575927734, 0.266924113035202]
+[data] splits=['train', 'validation', 'test'] tailles=[140880, 17610, 17695] en 2.1 s
+[test] 500 phrases du train, premiere = ['Il', 'est', 'incarné', 'par', 'Austin']
+[tokenizer] rapide=CamembertTokenizer plus_long=128 (limite 128) total_sous_mots=64000
+[encodeur] CamembertModel charge en 13.1 s hidden=768 params=110.6 M
+[vecteurs] 500 phrases en 175.7 s forme=(7, 768)
+[contrat] premier mot = vecteur de 768 dimensions, 7 vecteurs pour 7 mots (phrase 0)
+[alignement] 20 phrases reconstruites mot par mot = etiquettes d'origine : 20/20 OK, 0 differentes
+[crf] perte=71.909 decodage=[23, 26, 7, 9, 18, 25, 25] tags=31 params_cr=1023
+[gradio] HighlightedText=True Tabs=True Dataframe=True Button=True cache=True
+[seqeval] micro F1 sur un exemple parfait = 1.0
+[conclusion] etape 0 : tout ce qui est liste ci-dessus a tourne sur ce PC.

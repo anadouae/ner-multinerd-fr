@@ -9,14 +9,24 @@ Validation du sujet : 16/12/2026. Rendu : 04/01/2027.
 ## Installation
 
 ```bash
+python -m pip install -r requirements.txt
+```
+
+Python **3.14.3** sur le poste de travail : les treize paquets du fichier
+s'y installent et s'y exécutent — dont cinq qui manquaient
+(`seqeval`, `pytorch-crf`, `accelerate`, `gradio`, `sentencepiece`), mesurés le
+16/12/2026, sortie consignée dans `resultats/etape0_env.txt`. Un Python 3.13 est
+aussi présent sur la machine ; on l'utilise seulement si `pip` refuse un paquet.
+
+```bash
 py -3.13 -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Python **3.13** : la toute dernière version (3.14) est trop récente, plusieurs
-bibliothèques n'ont pas encore de version compatible. On installe 3.13 à côté,
-on ne désinstalle rien.
+Sur Colab, `notebooks/colab_run.ipynb` n'installe rien de supplémentaire : il
+réutilise le Python et le `torch` déjà présents, `requirements.txt` ne donnant
+que des versions minimales.
 
 ## Ordre d'exécution
 
