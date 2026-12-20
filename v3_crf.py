@@ -109,7 +109,8 @@ class CRF(nn.Module):
             traces.append(arg)
         dernier = (masque.sum(dim=1) - 1).clamp(min=0).long()
         courant = (alpha + self.fin.unsqueeze(0)).argmax(dim=1)
-        chemin = torch.zeros(emissions.shape[0], tmax, dtype=torch.long)
+        chemin = torch.zeros(emissions.shape[0], tmax, dtype=torch.long,
+                             device=emissions.device)
         for t in range(tmax - 1, 0, -1):
             garde = t <= dernier
             chemin[:, t] = torch.where(garde, courant, chemin[:, t])
