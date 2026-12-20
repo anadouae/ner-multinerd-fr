@@ -165,11 +165,12 @@ la validation du sujet du 16/12.
 `v2_finetune.py` (422 lignes, 18 381 octets) et **il a tourné**. Les poids du
 meilleur checkpoint sont dans `modeles/v2/meilleur/`, les prédictions du test
 dans `resultats/pred_v2.json` (17 695 phrases, SHA-256 dans
-`resultats/v2_mesure_test.txt`). V3 est écrit dans `v3_crf.py` (473 lignes,
-22 092 octets) : la couche CRF est comparée à l'énumération exhaustive de 30
-chaînes — `logZ`, Viterbi, score de l'or — et la plomberie est testée sur le vrai
-tokenizer, troncature comprise. **V3 n'a jamais tourné** : il lui faut le GPU et
-il démarre des poids du meilleur V2 (`--depart modeles/v2/meilleur`). Tout le
+`resultats/v2_mesure_test.txt`). V3 est écrit dans `v3_crf.py` (523 lignes,
+24 396 octets) : la couche CRF est comparée à l'énumération exhaustive des
+chaînes **légales** sur 30 tirages — `logZ`, Viterbi, score de l'or — et la
+plomberie est testée sur le vrai tokenizer, troncature comprise. **V3 a tourné**
+le 20/12 sur le T4 de Kaggle (456,7 s, 3 époques, 20 000 phrases, effectif 32,
+graine 1) en partant du checkpoint V2 vérifié par empreinte SHA-256. Tout le
 reste (chargement, EDA, préparation alignée, V1, évaluation, démo) est déjà
 écrit. Les colonnes réelles du jeu `fr` sont `tokens` et `ner_tags`, lues dans la
 sortie de `python data.py` du 16/12 ; `baseline.py`, lui, a été supprimé du dépôt
@@ -216,17 +217,42 @@ et sur les types rares, que V1 atteignait un peu (CEL 0,540 → 0,000, FOOD 0,17
 Un troisième chiffre compte, parce que le plan en fait le critère de réussite de
 V3 : les **transitions IOB2 invalides**, c'est-à-dire un `I-X` qui suit un `O` ou
 un `B-Y` d'un autre type. `python controler_iob2.py` les compte, sur les
-17 695 phrases du test que contiennent les deux fichiers : V1 en produit
+17 695 phrases du test que contiennent les fichiers : V1 en produit
 **3 102**, réparties dans 2 514 phrases (14,21 % des phrases), V2 **559** dans
-500 phrases (2,83 %), et
+500 phrases (2,83 %), la première V3 **77** dans 74 phrases (0,42 %), et
 le gold du corpus **0** — donc toutes viennent des modèles, pas de l'annotation.
-Sortie complète dans `resultats/transitions_iob2.txt`. C'est exactement ce que la
-couche CRF de V3 doit supprimer : Viterbi ne parcourt que des transitions
-autorisées, donc le critère « aucune transition invalide » est vérifiable, pas
-seulement espéré.
+Sortie complète dans `resultats/transitions_iob2.txt`.
 
-V3 n'a aucun score : son essai reste à lancer sur GPU (Colab si le quota revient,
-sinon Kaggle). La démo, elle, est contrôlée **avec les vrais poids V2** : le 19/12,
+Ce chiffre de 77 a changé le code, et c'est la leçon de la phase V3 : les
+31×31 transitions de la CRF étaient **libres**, donc Viterbi pouvait encore
+choisir `O → I-LOC` quand les émissions du mot le réclamaient — 60 des 77 fautes
+sont ce couple-là. Depuis le 20/12 au soir, `construire_masque` ajoute une
+pénalité fixe de **-10 000** sur les 435 cases interdites de la matrice et sur
+les 15 étiquettes `I-*` en tête de chaîne, dans `score`, `logZ` et `viterbi`.
+Le critère devient une propriété du décodage et non plus une tendance mesurée :
+2 000 décodages aléatoires sur les 31 étiquettes rendent **0 chaîne invalide**,
+les émissions qui réclament `I-PER` partout obtiennent `B-PER I-PER …`, et le
+masque n'ajoute **aucun** paramètre appris — 1 023 comme avant, `crf.pt` garde
+ses 3 clés. Le journal le prouve avec sa ligne
+`[legalite] 435 transitions interdites sur 961 et 15 debuts interdits`.
+
+V3 est mesuré — essai Kaggle du 20/12, T4, pid 351, `456.7 s` d'entraînement.
+Pertes CRF 2,5892 → 1,3547 → 1,0185 ; F1 micro **validation** 0,8367 → 0,8689 →
+**0,8753** (meilleur V2 : 0,8083, soit **+0,0284**) ; 13 types distincts prédits
+en validation contre 7 pour V2. Le test n'est lu qu'après la ligne `[gel]`, une
+seule fois : `pred_v3.json` fait 13 714 810 octets, 17 695 phrases, 546 mots
+rognes passés à `O` dans 27 phrases, et `python eval.py resultats/pred_v3.json`
+donne **F1 micro 0,876** (P 0,891 R 0,861, support 28 344), **macro 0,530**,
+weighted 0,862. L'échelle devient 0,762 → 0,831 → **0,876** en micro et
+0,446 → 0,324 → **0,530** en macro : le macro remonte parce que V3 émet 13 types
+sur 15, seuls `BIO` (5 entités) et `INST` (98) restant sans prédiction — c'est
+l'avertissement `no predicted samples` de seqeval. Le 0,8753 de validation et le
+0,876 du test sont quasi identiques : le modèle ne s'est pas ajusté sur le test.
+Familles d'erreurs : entités manquées 3 047, fausses alertes 1 931, mauvais type
+1 823, frontières 1 160, soit 7 961 lignes dans `resultats/erreurs.csv`.
+**Attention de lecture** : ce F1 est celui de la V3 **sans masque de légalité**.
+L'essai avec le masque doit être relancé (8 minutes de GPU) et les deux chiffres
+seront consignés côte à côte. La démo, elle, est contrôlée **avec les vrais poids V2** : le 19/12,
 `python app.py --test` charge `modeles/v2/meilleur` sur le CPU du poste en 16,5 s
 et la phrase de validation du plan, « Marie Curie est née à Varsovie en 1867. »,
 rend **PER** « Marie Curie » (0,70) et **LOC** « Varsovie » (0,65) — 4,29 s pour la
@@ -238,7 +264,14 @@ cohérent avec le rappel TIME de 0,305 mesuré sur le test. Sortie complète dan
 serveur). Les huit phrases de `exemples.json` viennent du split **validation**
 (17 610 phrases, aucune du test, aucune inventée) avec leur annotation ; la démo
 les affiche côte à côte pour une comparaison à l'œil, pas comme un score. La voie
-V3 de la démo n'est pas testée : il n'y a pas encore de poids V3.
+V3 de la démo est testée depuis le 20/12 : `app.py` charge
+`modeles/v3/meilleur` (199 tenseurs, `sur cuda`) et rend les 8 phrases
+d'`exemples.json` — **4 identiques à l'annotation** (Hamas / bande de Gaza,
+Veni Creator Spiritus / Pentecôte, Moyen Âge / carpe commune, malaria /
+Haute-Volta) et 4 avec une entité en moins (`TIME 1972`, `FOOD baies`,
+`MYTH Isis`, `TIME 1861` et `TIME 1865`), cohérent avec le rappel TIME de 0,613.
+La chaîne rendue pour « Marie Curie est née à Varsovie. » est
+`B-PER I-PER O O O B-LOC O` : légale, donc conforme au critère du plan.
 
 La note officielle du test reste produite par Aymane avec `eval.py` sur les trois
 fichiers `pred_v*.json` (phase 5 du plan) ; les mesures ci-dessus sont les

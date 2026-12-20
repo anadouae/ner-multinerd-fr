@@ -3,6 +3,9 @@ Commande : python controler_iob2.py   (code retour 1 tant qu une transition est 
 Fichiers : resultats/pred_v1.json et resultats/pred_v2.json, 17 695 phrases chacun.
 Le gold ne contient AUCUNE transition invalide : toutes celles qui suivent viennent
 du modele, pas du corpus. V3 doit ramener ce nombre a zero, c est le role de Viterbi.
+Mesure du 20/12 : la premiere V3, dont les 31x31 transitions etaient libres, descend
+a 77 sans atteindre zero. La penalite de legalite ajoutee dans v3_crf.py le meme soir
+est ce qui ferme l ecart.
 
 === pred_v1.json : 17695 phrases ===
 predictions : 3102 transitions invalides dans 2514 phrases (14.21 %)
@@ -38,4 +41,33 @@ gold        : 0 transitions invalides
       mot 2 « Saint-Vaast » : O -> I-LOC | contexte « L' église Saint-Vaast , qui »
    CRITERE NON ATTEINT : la chaine n'est pas entierement validee par IOB2
 
-total : 3661 transitions invalides sur 2 fichier(s)
+=== pred_v3.json : 17695 phrases ===
+predictions : 77 transitions invalides dans 74 phrases (0.42 %)
+gold        : 0 transitions invalides
+   O -> I-LOC               22
+   O -> I-TIME              13
+   O -> I-PER               9
+   O -> I-ORG               9
+   O -> I-EVE               4
+   O -> I-MEDIA             3
+   B-LOC -> I-MEDIA         2
+   B-MEDIA -> I-TIME        1
+   exemples :
+      mot 7 « Chassé » : O -> I-PER | contexte « le général hollandais Chassé bombarde la »
+      mot 7 « pas » : O -> I-MEDIA | contexte « " N' oubliez pas les paroles »
+      mot 7 « J. » : O -> I-TIME | contexte « fin 49 av. J. - C. »
+   CRITERE NON ATTEINT : la chaine n'est pas entierement validee par IOB2
+
+total : 77 transitions invalides sur 1 fichier(s)
+
+--- Echelle des transitions invalides (meme script, memes 17 695 phrases) ---
+V1  regles + BiLSTM          3 102   2 514 phrases touchees   14.21 %
+V2  CamemBERT, argmax           559     500 phrases            2.83 %
+V3  V2 + CRF sans masque         77      74 phrases            0.42 %   (Kaggle T4,
+                                                                          20/12, pid 351)
+V3  V2 + CRF masquee      a remesurer : 0 attendu, le masque rend les 77
+                          transitions arithmetiquement impossibles
+
+Les trois mesures ci-dessus viennent de fichiers ecrits par des essais distincts
+(pred_v1 et pred_v2 sur Colab le 18-19/12, pred_v3 sur Kaggle le 20/12) mais
+controles par le meme script, avec le meme gold a 0.

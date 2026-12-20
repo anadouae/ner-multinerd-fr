@@ -6,9 +6,12 @@ le Transformer a 3e-5, la couche CRF a 1e-3.
 
 La CRF n'ajoute que 1 023 parametres (31x31 transitions + 31 debut + 31 fin) mais
 elle change la faison de decider : V2 choisit l'etiquette de chaque mot independamment,
-V3 choisit la MEILLEURE CHAINE d'etiquettes. Une transition interdite (I-PER apres O,
-B-X apres I-Y d'un autre type) recoit un score appris, donc une frontiere impossible
-devient peu probable au lieu d'etre simplement mal notee.
+V3 choisit la MEILLEURE CHAINE d'etiquettes. Les transitions que IOB2 definit comme
+invalides (I-PER apres O, I-X apres B-Y d'un autre type, I-X en tete de chaine) ne sont
+pas apprises : elles recoivent une penalite fixe, appliquee dans logZ, dans la perte et
+dans Viterbi. Elles deviennent impossibles a decider, pas seulement peu probables. Sans
+ce masque, l'essai Kaggle du 20/12 rendait 77 chaines invalides sur 17 695 phrases,
+contre 559 en V2 : le critere du plan est zero, et il est ecrit a l'avance.
 
 La chaine est construite au niveau MOT : seuls les premiers sous-mots des mots gardes
 dans la fenetre de 128 y entrent. Un mot rogne est absent de la chaine, il recoit "O"
@@ -60,6 +63,33 @@ LR_CRF = 1e-3
 NB = len(LABELS)
 
 
+PENALITE = -1e4
+
+
+def construire_masque(nb):
+    """(trans, debut) : 0 la ou la suite est legale en IOB2, PENALITE ailleurs.
+
+    Un I-X ne peut suivre que B-X ou I-X, et il ne peut pas ouvrir une chaine. C'est
+    la definition de IOB2, pas une regle maison. La penalite est finie (-1e4) et non
+    -inf : une ligne entierement masquee doit rester calculable dans logZ.
+    """
+    noms = LABELS[:nb]
+    trans = torch.full((nb, nb), PENALITE)
+    debut = torch.full((nb,), PENALITE)
+    for j, apres in enumerate(noms):
+        if apres == "O":
+            trans[:, j] = 0.0
+            debut[j] = 0.0
+        elif apres.startswith("B-"):
+            trans[:, j] = 0.0
+            debut[j] = 0.0
+        else:
+            avant = {f"B-{apres[2:]}", f"I-{apres[2:]}"}
+            for i, a in enumerate(noms):
+                trans[i, j] = 0.0 if a in avant else PENALITE
+    return trans, debut
+
+
 class CRF(nn.Module):
     """Transitions entre etiquettes consecutives, debut et fin de chaine."""
 
@@ -69,21 +99,32 @@ class CRF(nn.Module):
         self.trans = nn.Parameter(torch.zeros(nb, nb))
         self.debut = nn.Parameter(torch.zeros(nb))
         self.fin = nn.Parameter(torch.zeros(nb))
+        # Attribut simple, ni Parameter ni buffer : crf.pt garde ses 3 cles, et le
+        # compte de parametres appris reste 1023.
+        self.interdit, self.interdit_debut = construire_masque(nb)
+
+    def _couts(self):
+        """Matrice de transitions et vecteur de debut, avec l'interdit IOB2 ajoute."""
+        appareil = self.trans.device
+        return (self.trans + self.interdit.to(appareil),
+                self.debut + self.interdit_debut.to(appareil))
 
     def score(self, emissions, tags, masque):
         """Score des chaines imposees, en logits. Un point par phrase."""
-        inter = self.trans[tags[:, :-1], tags[:, 1:]] * masque[:, 1:]
+        trans, debut = self._couts()
+        inter = trans[tags[:, :-1], tags[:, 1:]] * masque[:, 1:]
         emis = torch.gather(emissions, 2, tags.unsqueeze(-1)).squeeze(-1) * masque
         dernier = (masque.sum(dim=1) - 1).clamp(min=0).long().unsqueeze(1)
         fin = self.fin[torch.gather(tags, 1, dernier).squeeze(1)]
-        return self.debut[tags[:, 0]] + emis.sum(dim=1) + inter.sum(dim=1) + fin
+        return debut[tags[:, 0]] + emis.sum(dim=1) + inter.sum(dim=1) + fin
 
     def logZ(self, emissions, masque):
-        """Log-sum-exp de toutes les chaines possibles, par l'algo du direct."""
+        """Log-sum-exp des seules chaines valides, par l'algo du direct."""
         tmax = emissions.shape[1]
-        alpha = self.debut.unsqueeze(0) + emissions[:, 0]
+        trans, debut = self._couts()
+        alpha = debut.unsqueeze(0) + emissions[:, 0]
         for t in range(1, tmax):
-            scores = alpha.unsqueeze(2) + self.trans.unsqueeze(0) + emissions[:, t].unsqueeze(1)
+            scores = alpha.unsqueeze(2) + trans.unsqueeze(0) + emissions[:, t].unsqueeze(1)
             nouveau = torch.logsumexp(scores, dim=1)
             alpha = torch.where(masque[:, t].unsqueeze(1) > 0, nouveau, alpha)
         return torch.logsumexp(alpha + self.fin.unsqueeze(0), dim=1)
@@ -97,12 +138,13 @@ class CRF(nn.Module):
         return nll.mean()
 
     def viterbi(self, emissions, masque):
-        """La chaine de score maximal, par l'algo de Viterbi."""
+        """La chaine valide de score maximal, par l'algo de Viterbi."""
         tmax = emissions.shape[1]
-        alpha = self.debut.unsqueeze(0) + emissions[:, 0]
+        trans, debut = self._couts()
+        alpha = debut.unsqueeze(0) + emissions[:, 0]
         traces = []
         for t in range(1, tmax):
-            scores = alpha.unsqueeze(2) + self.trans.unsqueeze(0) + emissions[:, t].unsqueeze(1)
+            scores = alpha.unsqueeze(2) + trans.unsqueeze(0) + emissions[:, t].unsqueeze(1)
             meilleur, arg = scores.max(dim=1)
             garde = masque[:, t].unsqueeze(1) > 0
             alpha = torch.where(garde, meilleur, alpha)
@@ -338,6 +380,10 @@ def principal():
     note(f"[crf] {NB}x{NB} transitions + {2 * NB} seuils = "
          f"{NB * NB + 2 * NB} parametres ajoutes aux "
          f"{sum(p.numel() for p in transformeur.parameters()) / 1e6:.1f} M du transformeur")
+    interdit = modele.crf.interdit
+    note(f"[legalite] {int((interdit == PENALITE).sum())} transitions interdites sur "
+         f"{NB * NB} et {int((modele.crf.interdit_debut == PENALITE).sum())} debuts "
+         f"interdits (penalite {PENALITE:.0f}) : Viterbi ne peut plus emettre I-X apres O")
 
     jeu = charger()
     tok = tokenizer_rapide()
@@ -389,9 +435,12 @@ def principal():
         note(f"[reprise] depuis {args.resume}, prochaine epoque {debut_epoque}, "
              f"meilleur F1 {meilleur:.4f}")
 
-    if not mise_au_point and "drive" not in str(sortie).lower():
-        note(f"[garde] les poids iraient dans {sortie}, hors Google Drive : une coupure Colab "
-             "les efface. Passe --output_dir /content/drive/MyDrive/ner-multinerd/modeles/v3.")
+    persistant = ("drive" in str(sortie).lower()) or str(sortie).startswith("/kaggle/working")
+    if not mise_au_point and not persistant:
+        note(f"[garde] les poids iraient dans {sortie} : ni un dossier Google Drive ni le "
+             "dossier de sortie Kaggle, donc une coupure de session les efface. Passe "
+             "--output_dir /content/drive/MyDrive/ner-multinerd/modeles/v3 sur Colab, ou "
+             "/kaggle/working/ner-multinerd/modeles/v3 sur Kaggle.")
 
     note(f"[memoire] {sum(p.numel() for p in modele.parameters()) / 1e6:.1f} M parametres "
          f"dont {NB * NB + 2 * NB} de CRF : 0,44 Go de poids + 0,44 Go de gradients + "
