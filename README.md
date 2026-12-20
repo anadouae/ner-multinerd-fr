@@ -75,7 +75,9 @@ la session. Sauvegarder à la fin de chaque époque.
 repli est Kaggle, qui tient un compteur hebdomadaire **séparé** (T4, 30 h).
 `notebooks/kaggle_run.ipynb` reprend le même protocole à l'identique — mêmes
 scripts, graine 1, 20 000 phrases, batch 16 accumulation 2, lr 3e-5, test lu une
-seule fois après la ligne `[gel]`. Seuls les chemins changent
+seule fois après la ligne `[gel]`. Sa Cellule 2 déclare `BRANCHE = "v3"` et la
+Cellule 3 clone cette branche : le code que Kaggle exécute est donc exactement
+celui de la branche de travail, sans aucun téléversement manuel. Seuls les chemins changent
 (`/kaggle/working/ner`, `/kaggle/working/travail`, `/kaggle/working/ner-multinerd`).
 Trois réglages avant la Cellule 1 : *Accelerator* → `Nvidia T4 GPU`,
 *Internet* → `On`, téléphone vérifié sur le compte. Enregistrer avec **Quick
@@ -90,6 +92,25 @@ l'empreinte SHA-256 des 5 fichiers avant de copier ; V3 part donc du checkpoint
 exact qui a produit `pred_v2.json`, sans dépenser de quota à réentraîner V2. Si
 aucun Dataset n'est attaché, la cellule le dit et le carnet retombe sur l'essai
 V2 complet (Cellules 13 à 16).
+
+## Les branches, une par phase
+
+La section 7 du plan donne une branche par phase. Voici l'état réel du dépôt
+`anadouae/ner-multinerd-fr`, contrôlé le 20/12 :
+
+| Branche | Rôle | État |
+|---|---|---|
+| `main` | version stable, celle qu'un lecteur ouvre | figée sur la répartition de l'équipe |
+| `data` | étape 0 : corpus, comptages, figures | poussée |
+| `v1` | CamemBERT gelé + régression logistique | poussée, résultats mesurés |
+| `v2` | fine-tuning + démo + carnet Kaggle | poussée le 20/12, V2 entraîné et mesuré |
+| `v3` | couche CRF et son essai | **branche de travail en cours**, créée le 20/12 depuis `v2` |
+| `eval`, `app` | phases 5-6 (Aymane) et 7 | ouvertes quand ces phases démarrent |
+
+`v3` part de `v2` et non de `v1`, parce que la CRF se pose sur le checkpoint V2 :
+l'histoire de la branche garde donc le commit qui a produit `pred_v2.json`. Les
+poids, `pred_*.json` et les CSV d'erreurs ne sont dans aucune branche (voir
+section suivante), ils passent par le Drive.
 
 ## Ce qui reste hors Git
 
