@@ -101,7 +101,7 @@ La section 7 du plan donne une branche par phase. Voici l'état réel du dépôt
 | Branche | Rôle | État |
 |---|---|---|
 | `main` | version stable, celle qu'un lecteur ouvre | figée sur la répartition de l'équipe |
-| `data` | étape 0 : corpus, comptages, figures | poussée |
+| `data` | étape 0 : corpus, comptages, figures | branche locale seulement : son commit `c2a8354` est déjà **dans** `v1`, donc dans tout ce qui suit |
 | `v1` | CamemBERT gelé + régression logistique | poussée, résultats mesurés |
 | `v2` | fine-tuning + démo + carnet Kaggle | poussée le 20/12, V2 entraîné et mesuré |
 | `v3` | couche CRF et son essai | **branche de travail en cours**, créée le 20/12 depuis `v2` |
