@@ -1,11 +1,117 @@
 {
-  "note": "Phrases inventees pour la demonstration. Elles ne proviennent pas du corpus MultiNERD et ne servent ni a l'entrainement ni a l'evaluation.",
-  "phrases": [
-    "Youssef a acheté des dattes à Marrakech le 5 mars.",
-    "Atlas Énergies a signé un contrat avec la ville de Tétouan.",
-    "Le film a été tourné à Casablanca en 2019 par Nadia Bennani.",
-    "Le professeur El Younoussi fait cours le lundi matin à l'ENSA.",
-    "Maria a pris le tramway à Rabat pendant l'été.",
-    "La jument Arabe a couru à Fès devant 40 000 spectateurs."
+  "note": "Huit phrases reelles du split validation de MultiNERD (fr), choisies le 18/12 parmi 17 610 phrases : 6 a 13 mots, 2 a 4 entites, types differents. Aucune phrase du test, aucune phrase inventee. Le champ or reprend l'annotation du corpus : la demo l'affiche a cote de sa prediction, ce n'est pas un score.",
+  "exemples": [
+    {
+      "phrase": "Il rencontre Richard Nixon en 1972 à la Maison-Blanche.",
+      "or": [
+        {
+          "type": "PER",
+          "texte": "Richard Nixon"
+        },
+        {
+          "type": "TIME",
+          "texte": "1972"
+        },
+        {
+          "type": "LOC",
+          "texte": "Maison-Blanche"
+        }
+      ]
+    },
+    {
+      "phrase": "C'est une plante grimpante des haies, aux baies rouges.",
+      "or": [
+        {
+          "type": "PLANT",
+          "texte": "plante grimpante"
+        },
+        {
+          "type": "FOOD",
+          "texte": "baies"
+        }
+      ]
+    },
+    {
+      "phrase": "Le Hamas prend le contrôle de la bande de Gaza.",
+      "or": [
+        {
+          "type": "ORG",
+          "texte": "Hamas"
+        },
+        {
+          "type": "LOC",
+          "texte": "bande de Gaza"
+        }
+      ]
+    },
+    {
+      "phrase": "Au, l'empereur Caligula s'intéresse au culte d'Isis.",
+      "or": [
+        {
+          "type": "PER",
+          "texte": "Caligula"
+        },
+        {
+          "type": "MYTH",
+          "texte": "Isis"
+        }
+      ]
+    },
+    {
+      "phrase": "L'hymne \"Veni Creator Spiritus\" est chanté à la Pentecôte.",
+      "or": [
+        {
+          "type": "MEDIA",
+          "texte": "Veni Creator Spiritus"
+        },
+        {
+          "type": "TIME",
+          "texte": "Pentecôte"
+        }
+      ]
+    },
+    {
+      "phrase": "Dès le Moyen Âge l'homme introduit la carpe commune.",
+      "or": [
+        {
+          "type": "TIME",
+          "texte": "Moyen Âge"
+        },
+        {
+          "type": "ANIM",
+          "texte": "carpe commune"
+        }
+      ]
+    },
+    {
+      "phrase": "De 1861 à 1865, la Guerre de Sécession est déclarée.",
+      "or": [
+        {
+          "type": "TIME",
+          "texte": "1861"
+        },
+        {
+          "type": "TIME",
+          "texte": "1865"
+        },
+        {
+          "type": "EVE",
+          "texte": "Guerre de Sécession"
+        }
+      ]
+    },
+    {
+      "phrase": "Il meurt en 1960 après avoir contracté la malaria en Haute-Volta.",
+      "or": [
+        {
+          "type": "DIS",
+          "texte": "malaria"
+        },
+        {
+          "type": "LOC",
+          "texte": "Haute-Volta"
+        }
+      ]
+    }
   ]
 }

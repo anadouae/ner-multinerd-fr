@@ -63,9 +63,12 @@ PASSES_DEFAUT = 2            # la tete parcourt les lots deux fois, l'ordre chan
 # demandent une penalisation plus forte que 500 phrases, et ne pas confondre un vrai optimum
 # avec un plafond de grille. DECISIONS.md porte les deux tableaux mesures.
 #
-# Valeur retenue sur la VALIDATION COMPLETE (17 610 phrases) : NON MESUREE a ce jour. Elle
-# sera recopiee ici depuis la ligne `[reglage] alpha retenu` de resultats/v1_journal.txt
-# apres l'essai Colab.
+# Valeur retenue sur la VALIDATION COMPLETE (17 610 phrases), mesuree le 18/12 dans Colab sur
+# T4 : alpha = 3e-07, F1 micro validation 0,749 (P 0,778 R 0,723), F1 macro 0,451. Les neuf
+# crans donnent 0,735 / 0,749 / 0,745 / 0,732 / 0,711 / 0,687 / 0,659 / 0,626 / 0,584 dans
+# l'ordre de la grille : le maximum est interieur, aucune alerte de bord n'est partie. Il
+# glisse d'un cran vers le bas par rapport a la mise au point du 16/12 (1e-5 sur 500 phrases),
+# ce que la grille etait censee prevoir en passant a 20 000 phrases.
 ALPHAS = (1e-7, 3e-7, 1e-6, 3e-6, 1e-5, 3e-5, 1e-4, 3e-4, 1e-3)
 
 # "standard" = StandardScaler ajuste sur le TRAIN SEUL (partial_fit lot par lot), rejoue
@@ -385,10 +388,12 @@ def compter_rognes(morceaux):
 
 def afficher_memoire_tete(mots, journal):
     """Le dtype reellement employe par la tete, et ce que donnerait le split entier empile."""
+    from sklearn import __version__ as version_sk
     fp32 = mots * DIM * 4
     fp64 = mots * DIM * 8
     ligne = (f"[memoire] tete : {mots} vecteurs x {DIM} = {fp32 / 2**30:.2f} Go en float32 "
-             f"(le dtype que scikit-learn 1.8.0 conserve sur l'entree float32, verifie) | "
+             f"(le dtype que scikit-learn {version_sk} conserve sur l'entree float32, verifie sur "
+             f"cette machine) | "
              f"{fp64 / 2**30:.2f} Go en float64, le pire cas d'un solveur classique | ici rien "
              f"n'est empile : la tete lit un lot de {PHRASES_PAR_FICHIER} phrases a la fois")
     print(ligne)

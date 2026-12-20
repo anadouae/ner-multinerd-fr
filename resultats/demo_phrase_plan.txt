@@ -1,0 +1,36 @@
+Demo Gradio controlee sans serveur, avec les poids reels de V2 (modeles/v2/meilleur, epoque 2), sur le CPU du poste, le 19/12.
+Commande equivalente : python app.py --test (une phrase de exemples.json).
+Ce fichier ajoute la phrase de validation de la phase 7 du plan.
+
+source chargee : v2 | dossier C:\Users\daurinia\Documents\ner-multinerd-fr\modeles\v2\meilleur | cles ['appareil', 'dossier', 'reseau', 'tete', 'tok', 'version']
+chargement des poids : 16.5 s
+
+phrase : Marie Curie est née à Varsovie en 1867.
+duree : 4.29 s
+entites : [('Marie Curie', 'PER'), ('Varsovie', 'LOC')]
+detail :
+**Modele** : v2 — `C:\Users\daurinia\Documents\ner-multinerd-fr\modeles\v2\meilleur`
+**Mots : 9 | Entites : 2**
+- **PER** (personne) « Marie Curie » — probabilite 0,70
+- **LOC** (lieu) « Varsovie » — probabilite 0,65
+
+phrase : Le Hamas prend le contrôle de la bande de Gaza.
+duree : 0.09 s
+entites : [('Hamas', 'ORG'), ('bande de Gaza', 'LOC')]
+detail :
+**Modele** : v2 — `C:\Users\daurinia\Documents\ner-multinerd-fr\modeles\v2\meilleur`
+**Mots : 11 | Entites : 2**
+- **ORG** (organisation) « Hamas » — probabilite 0,41
+- **LOC** (lieu) « bande de Gaza » — probabilite 0,56
+- Annotation du corpus (split validation) : **ORG** « Hamas », **LOC** « bande de Gaza ». Comparer a l'oeil : ce n'est pas un score.
+
+phrase : L'hymne "Veni Creator Spiritus" est chanté à la Pentecôte.
+duree : 0.08 s
+entites : [('Veni Creator Spiritus', 'MEDIA'), ('Pentecôte', 'EVE')]
+detail :
+**Modele** : v2 — `C:\Users\daurinia\Documents\ner-multinerd-fr\modeles\v2\meilleur`
+**Mots : 12 | Entites : 2**
+- **MEDIA** (media) « Veni Creator Spiritus » — probabilite 0,29
+- **EVE** (evenement) « Pentecôte » — probabilite 0,12
+- Annotation du corpus (split validation) : **MEDIA** « Veni Creator Spiritus », **TIME** « Pentecôte ». Comparer a l'oeil : ce n'est pas un score.
+

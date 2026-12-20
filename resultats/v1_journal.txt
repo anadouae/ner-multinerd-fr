@@ -1,0 +1,47 @@
+# v1_baseline.py lance le 18/12/2026 a 11:22
+# ESSAI COMPLET : alpha regle sur la validation, split test predit une seule fois
+
+# commande : python v1_baseline.py --graine 1 --batch 32 --passes 2 --normaliser standard
+[materiel] Tesla T4 torch=2.14.1+cu130 cuda=True batch=32 graine=1
+[memoire] train        20000 phrases /  482889 mots : 0.69 Go float16 sur disque, 1.38 Go float32 dans la RAM de la tete | 7.32 Go si l'on gardait 128 sous-mots par phrase au lieu des mots
+[memoire] validation   17610 phrases /  452138 mots : 0.65 Go float16 sur disque, 1.29 Go float32 dans la RAM de la tete | 6.45 Go si l'on gardait 128 sous-mots par phrase au lieu des mots
+[memoire] tete : 482889 vecteurs x 768 = 1.38 Go en float32 (le dtype que scikit-learn 1.8.0 conserve sur l'entree float32, verifie) | 2.76 Go en float64, le pire cas d'un solveur classique | ici rien n'est empile : la tete lit un lot de 2000 phrases a la fois
+[memoire] test : 17695 phrases attendues, aucun contenu du split test n'est lu ici — les colonnes ne seront ouvertes qu'apres le gel d'alpha, une seule fois
+[encodeur] almanach/camembert-base gele (110.6 M parametres)
+[phase] chargement de l'encodeur : 2.8 s
+[extraction] train : 20000 phrases, 482364 vecteurs float16 = 0.69 Go, 10 fichier(s) dans /content/travail/v1, 46.6 s
+[extraction] validation : 17610 phrases, 451714 vecteurs float16 = 0.65 Go, 9 fichier(s) dans /content/travail/v1, 44.1 s
+[phase] extraction des vecteurs (train + validation) : 90.7 s
+[normalisation] standard : mean_/var_ ajustes sur 10 lot(s) de train en 9.3 s | ecart-type le plus petit 0.0628, le plus grand 1.5773 | validation et test rejouent ce transform
+[tete] alpha=1e-07 : 482364 vecteurs distincts vus 2 fois (964728 echantillons), dtype reel sklearn float32 -> 1.38 Go si le split etait empile d'un coup, 152 Mo par lot au pic | n_iter_ = 1 (fige a 1 avec partial_fit), t_ = 964729 mises a jour, ConvergenceWarning = 0, tol = None donc 2 passes fixes
+[reglage] alpha=1e-07 : F1 micro 0.735 (P 0.750 R 0.722) F1 macro 0.431
+[tete] alpha=3e-07 : 482364 vecteurs distincts vus 2 fois (964728 echantillons), dtype reel sklearn float32 -> 1.38 Go si le split etait empile d'un coup, 152 Mo par lot au pic | n_iter_ = 1 (fige a 1 avec partial_fit), t_ = 964729 mises a jour, ConvergenceWarning = 0, tol = None donc 2 passes fixes
+[reglage] alpha=3e-07 : F1 micro 0.749 (P 0.778 R 0.723) F1 macro 0.451
+[tete] alpha=1e-06 : 482364 vecteurs distincts vus 2 fois (964728 echantillons), dtype reel sklearn float32 -> 1.38 Go si le split etait empile d'un coup, 152 Mo par lot au pic | n_iter_ = 1 (fige a 1 avec partial_fit), t_ = 964729 mises a jour, ConvergenceWarning = 0, tol = None donc 2 passes fixes
+[reglage] alpha=1e-06 : F1 micro 0.745 (P 0.776 R 0.715) F1 macro 0.422
+[tete] alpha=3e-06 : 482364 vecteurs distincts vus 2 fois (964728 echantillons), dtype reel sklearn float32 -> 1.38 Go si le split etait empile d'un coup, 152 Mo par lot au pic | n_iter_ = 1 (fige a 1 avec partial_fit), t_ = 964729 mises a jour, ConvergenceWarning = 0, tol = None donc 2 passes fixes
+[reglage] alpha=3e-06 : F1 micro 0.732 (P 0.772 R 0.696) F1 macro 0.372
+[tete] alpha=1e-05 : 482364 vecteurs distincts vus 2 fois (964728 echantillons), dtype reel sklearn float32 -> 1.38 Go si le split etait empile d'un coup, 152 Mo par lot au pic | n_iter_ = 1 (fige a 1 avec partial_fit), t_ = 964729 mises a jour, ConvergenceWarning = 0, tol = None donc 2 passes fixes
+[reglage] alpha=1e-05 : F1 micro 0.711 (P 0.777 R 0.656) F1 macro 0.317
+[tete] alpha=3e-05 : 482364 vecteurs distincts vus 2 fois (964728 echantillons), dtype reel sklearn float32 -> 1.38 Go si le split etait empile d'un coup, 152 Mo par lot au pic | n_iter_ = 1 (fige a 1 avec partial_fit), t_ = 964729 mises a jour, ConvergenceWarning = 0, tol = None donc 2 passes fixes
+[reglage] alpha=3e-05 : F1 micro 0.687 (P 0.771 R 0.619) F1 macro 0.263
+[tete] alpha=1e-04 : 482364 vecteurs distincts vus 2 fois (964728 echantillons), dtype reel sklearn float32 -> 1.38 Go si le split etait empile d'un coup, 152 Mo par lot au pic | n_iter_ = 1 (fige a 1 avec partial_fit), t_ = 964729 mises a jour, ConvergenceWarning = 0, tol = None donc 2 passes fixes
+[reglage] alpha=1e-04 : F1 micro 0.659 (P 0.771 R 0.576) F1 macro 0.219
+[tete] alpha=3e-04 : 482364 vecteurs distincts vus 2 fois (964728 echantillons), dtype reel sklearn float32 -> 1.38 Go si le split etait empile d'un coup, 152 Mo par lot au pic | n_iter_ = 1 (fige a 1 avec partial_fit), t_ = 964729 mises a jour, ConvergenceWarning = 0, tol = None donc 2 passes fixes
+[reglage] alpha=3e-04 : F1 micro 0.626 (P 0.766 R 0.529) F1 macro 0.176
+[tete] alpha=1e-03 : 482364 vecteurs distincts vus 2 fois (964728 echantillons), dtype reel sklearn float32 -> 1.38 Go si le split etait empile d'un coup, 152 Mo par lot au pic | n_iter_ = 1 (fige a 1 avec partial_fit), t_ = 964729 mises a jour, ConvergenceWarning = 0, tol = None donc 2 passes fixes
+[reglage] alpha=1e-03 : F1 micro 0.584 (P 0.758 R 0.474) F1 macro 0.150
+[phase] reglage d'alpha sur validation : 700.7 s
+[controle] tete retenue rechargee depuis v1_tete_a3.000e-07_n20000_g1_standard.npz : F1 micro validation 0.7492 pour 0.7492 au premier reglage
+[phase] reprise de la tete retenue : 5.6 s
+[reglage] alpha retenu = 3e-07, F1 micro validation 0.749 sur 17610 phrases, normalisation standard
+[validation] 424 mots rognes dans 26 phrases ont recu O sans passer par le modele | detail par type : PER 0.934 | LOC 0.857 | EVE 0.662 | ORG 0.638 | MYTH 0.635 | CEL 0.541 | MEDIA 0.487 | TIME 0.420 | DIS 0.344 | ANIM 0.289 | VEHI 0.264 | INST 0.242 | PLANT 0.240 | FOOD 0.208 | BIO 0.000
+[gel] alpha fige a 3e-07 sur la validation seule : a cette ligne le split test n'a jamais ete charge, et le scaler a ete ajuste sur le train seul
+[memoire] test         17695 phrases /  455272 mots : 0.65 Go float16 sur disque, 1.30 Go float32 dans la RAM de la tete | 6.48 Go si l'on gardait 128 sous-mots par phrase au lieu des mots
+[test] premiere et unique lecture des colonnes du split test, apres le gel d'alpha
+[extraction] test : 17695 phrases, 454726 vecteurs float16 = 0.65 Go, 9 fichier(s) dans /content/travail/v1, 44.8 s
+[phase] extraction des vecteurs de test : 45.5 s
+[test] utilise UNE fois : 17695 phrases predites, 546 mots rognes passes a O dans 27 phrases, resultats/pred_v1.json ecrit en 13705530 octets
+[test] aucun F1 n'est affiche ici : la mesure du split test se fait avec `python eval.py resultats/pred_v1.json`, dans le lot d'Aymane
+[phase] prediction et ecriture du test : 12.9 s
+[phase] total de l'essai : 862.6 s

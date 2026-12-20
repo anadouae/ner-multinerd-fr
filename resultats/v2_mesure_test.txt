@@ -1,0 +1,39 @@
+﻿Mesure locale de V2, hors du depot, avec eval.py de la branche v2.
+Commande : python eval.py resultats/pred_v2.json
+Fichier : pred_v2.json 13694173 octets, SHA-256 455620b7221f2dd172701bdbd3173c734b76c0938b457dec7d6350252746a117.
+Phrases : 17695 (le split test entier, lu une fois).
+Poids : modeles/v2/meilleur, epoque 2, F1 micro validation 0.8083,
+        model.safetensors 440244732 octets, SHA-256 befac0cc5149b748a97be8ee8b2d5940d65b106572cb4af2a8a6ed094cb43a90.
+Reglages : lr 3e-05, batch 16, accumulation 2.
+
+precision    recall  f1-score   support
+
+        ANIM      0.181     0.071     0.102       549
+         BIO      0.000     0.000     0.000         5
+         CEL      0.000     0.000     0.000       266
+         DIS      0.000     0.000     0.000       409
+         EVE      0.812     0.907     0.857       676
+        FOOD      0.000     0.000     0.000       506
+        INST      0.000     0.000     0.000        98
+         LOC      0.929     0.951     0.940      9955
+       MEDIA      0.719     0.720     0.719       568
+        MYTH      0.000     0.000     0.000       336
+         ORG      0.858     0.907     0.882      1674
+         PER      0.945     0.980     0.963      9162
+       PLANT      0.000     0.000     0.000       491
+        TIME      0.582     0.305     0.400      3605
+        VEHI      0.000     0.000     0.000        44
+
+   micro avg      0.889     0.781     0.831     28344
+   macro avg      0.335     0.323     0.324     28344
+weighted avg      0.794     0.781     0.781     28344
+
+familles d'erreurs : [('entite manquee', 5672), ('mauvais type', 2129), ('frontiere', 1904), ('fausse alerte', 654)]
+resultats\erreurs.csv : 10359 lignes a classer a la main
+
+Lecture : 7 types sur 15 sont predits (ANIM, EVE, LOC, MEDIA, ORG, PER, TIME).
+Les 8 autres (BIO, CEL, DIS, FOOD, INST, MYTH, PLANT, VEHI) ont un F1 a 0.000 parce que
+le modele n'en predit aucun : c'est ce qui ecarte le macro (0.324) du micro (0.831).
+Fichier d'erreurs : resultats/erreurs_v2_mesure.csv (renomme, eval.py ecrit erreurs.csv).
+La note officielle du test reste produite par Aymane (phase 5 du plan) ; ceci est la mesure
+de controle de Douae, obtenue avec le meme script et le meme fichier.

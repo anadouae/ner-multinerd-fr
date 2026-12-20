@@ -1,0 +1,41 @@
+Controle IOB2 des predictions, le critere du plan pour V3.
+Commande : python controler_iob2.py   (code retour 1 tant qu une transition est invalide)
+Fichiers : resultats/pred_v1.json et resultats/pred_v2.json, 17 695 phrases chacun.
+Le gold ne contient AUCUNE transition invalide : toutes celles qui suivent viennent
+du modele, pas du corpus. V3 doit ramener ce nombre a zero, c est le role de Viterbi.
+
+=== pred_v1.json : 17695 phrases ===
+predictions : 3102 transitions invalides dans 2514 phrases (14.21 %)
+gold        : 0 transitions invalides
+   O -> I-LOC               876
+   O -> I-ORG               337
+   O -> I-MEDIA             305
+   O -> I-EVE               264
+   O -> I-PER               244
+   O -> I-TIME              134
+   O -> I-ANIM              61
+   O -> I-FOOD              53
+   exemples :
+      mot 3 « 1996 » : O -> I-TIME | contexte « Sortie en mars 1996 . »
+      mot 4 « Vincennes » : O -> I-EVE | contexte « conserve ensuite à Vincennes le titre »
+      mot 11 « 1980 » : O -> I-EVE | contexte « championnats du monde 1980 se déroulant »
+   CRITERE NON ATTEINT : la chaine n'est pas entierement validee par IOB2
+
+=== pred_v2.json : 17695 phrases ===
+predictions : 559 transitions invalides dans 500 phrases (2.83 %)
+gold        : 0 transitions invalides
+   O -> I-LOC               188
+   O -> I-EVE               57
+   B-TIME -> I-LOC          42
+   O -> I-MEDIA             34
+   O -> I-PER               25
+   B-ANIM -> I-LOC          23
+   B-ANIM -> I-EVE          21
+   B-TIME -> I-EVE          19
+   exemples :
+      mot 3 « Empire » : B-TIME -> I-EVE | contexte « Sous le premier Empire , une »
+      mot 12 « bleue » : O -> I-EVE | contexte « , la mésange bleue a un »
+      mot 2 « Saint-Vaast » : O -> I-LOC | contexte « L' église Saint-Vaast , qui »
+   CRITERE NON ATTEINT : la chaine n'est pas entierement validee par IOB2
+
+total : 3661 transitions invalides sur 2 fichier(s)

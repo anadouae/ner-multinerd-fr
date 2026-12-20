@@ -12,3 +12,11 @@ __pycache__/
 wandb/
 modeles/
 cache/
+
+# echanges avec le binome et dossiers de depot : jamais dans Git (plan, section 7)
+a_envoyer_github/
+a_envoyer_github_2/
+a_partager_drive/
+resultats/pred_v*.json
+resultats/erreurs_*.csv
+Fiche_taches_Membre2_Aymane.*

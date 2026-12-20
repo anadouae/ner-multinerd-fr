@@ -37,25 +37,81 @@ python eda.py        # écrit figures/types.png, longueurs.png, equilibre.png ; 
 python compter_types.py   # recompte les entités par type ; sort en erreur si un nombre diffère de resultats/chiffres_corpus.txt
 python prepare.py --subset 500   # aligne les étiquettes sur les sous-mots, compte les phrases rognées par la limite de 128, écrit resultats/troncatures.txt
 python v1_baseline.py --subset 500   # mise au point du pipeline V1 (CPU suffit) ; n'écrit JAMAIS resultats/pred_v1.json
-python v1_baseline.py                # essai complet V1, à lancer sur GPU (notebooks/colab_run.ipynb, 30 cellules ; le clone lit le jeton GITHUB_TOKEN range dans les Secrets de Colab) : écrit resultats/pred_v1.json + v1_journal.txt
+python v1_baseline.py                # essai complet V1, à lancer sur GPU (notebooks/colab_run.ipynb, 50 cellules) : écrit resultats/pred_v1.json + v1_journal.txt
 python eval.py resultats/pred_v1.json   # rapport seqeval + resultats/erreurs.csv à classer
-python app.py        # démo Gradio (nécessite hub_repo dans config.yaml)
+python controler_iob2.py                # critère du plan pour V3 : aucune transition IOB2 invalide ; code retour 1 sinon
+python v2_finetune.py --subset 200 --epochs 1   # mise au point V2 (Colab uniquement, le PC refuse sans GPU) : ne lit jamais le test, n'écrit jamais pred_v2.json
+python v2_finetune.py --phrases 20000 --epochs 3 --output_dir /content/drive/MyDrive/ner-multinerd/modeles/v2   # essai complet V2 : GPU obligatoire (section 7 du carnet, cellules 31 à 38)
+python v3_crf.py --subset 200 --epochs 1   # mise au point V3 (Colab uniquement) : ne lit jamais le test, n'écrit jamais pred_v3.json
+python v3_crf.py --phrases 20000 --epochs 3 --depart /content/drive/MyDrive/ner-multinerd/modeles/v2/meilleur --output_dir /content/drive/MyDrive/ner-multinerd/modeles/v3   # essai complet V3 : GPU obligatoire, part du meilleur V2 (section 8 du carnet, cellules 39 à 47)
+python app.py        # démo Gradio : lit modeles/v3/meilleur, puis modeles/v2/meilleur, puis hub_repo — 391 lignes, 16 215 octets, vérifiée le 18/12 (voir DECISIONS.md)
+python app.py --test # une phrase de exemples.json affichée dans le terminal, sans serveur
+python app.py --modeles /content/drive/MyDrive/ner-multinerd   # poids lus depuis Drive (Colab)
 ```
 
 `graine.py` n'est pas lancé à la main : les scripts d'entraînement l'importent pour
 régler Python, NumPy, PyTorch et les ouvriers du DataLoader sur la même graine.
+
+Sur Kaggle, les mêmes commandes s'écrivent avec les chemins du notebook :
+`/kaggle/working/travail` pour les vecteurs et `/kaggle/working/ner-multinerd` à
+la place de `/content/drive/MyDrive/ner-multinerd`. Rien d'autre ne change.
 
 ## Où travailler
 
 | Travail | Machine |
 |---|---|
 | code, EDA, mise au point sur 500 phrases | PC local, Jupyter |
-| fine-tuning sur 140 880 phrases | Colab, GPU T4 prêté |
-| poids du modèle entraîné | Hugging Face Hub |
+| V1 complet (20 000 phrases, vectors gelés) | Colab, GPU T4 — mesuré le 18/12, 862,6 s |
+| fine-tuning V2 / V3 (mêmes 20 000 phrases, graine 1) | GPU **obligatoire** : Colab T4, sinon Kaggle T4 |
+| essai V2 sur le PC | **impossible** : 1,77 Go réservés par AdamW pour 3 Go libres mesurés le 18/12 |
+| poids du modèle entraîné | Google Drive (session éphémère), puis Hugging Face Hub |
 | démo, rapport, slides | PC local |
 
 Une session Colab s'efface à la fermeture : rien ne doit rester seulement dans
 la session. Sauvegarder à la fin de chaque époque.
+
+**Le quota GPU Colab est épuisé** : le 19/12 à 13:58, Colab a refusé la carte
+(« You cannot currently connect to a GPU due to usage limits in Colab »). Le
+repli est Kaggle, qui tient un compteur hebdomadaire **séparé** (T4, 30 h).
+`notebooks/kaggle_run.ipynb` reprend le même protocole à l'identique — mêmes
+scripts, graine 1, 20 000 phrases, batch 16 accumulation 2, lr 3e-5, test lu une
+seule fois après la ligne `[gel]`. Seuls les chemins changent
+(`/kaggle/working/ner`, `/kaggle/working/travail`, `/kaggle/working/ner-multinerd`).
+Trois réglages avant la Cellule 1 : *Accelerator* → `Nvidia T4 GPU`,
+*Internet* → `On`, téléphone vérifié sur le compte. Enregistrer avec **Quick
+Save**, jamais *Save and Commit* (cela publierait une copie du carnet).
+
+Le carnet se suffit à lui-même : ses 25 cellules portent leur numéro dans leur
+titre (Cellule 1 = la carte GPU, Cellule 25 = la comparaison pour le rapport) et
+chaque renvoi du texte pointe vers un de ces titres, jamais vers les numéros du
+carnet Colab. Sa Cellule 5 importe les poids V2 déjà entraînés depuis un
+**Dataset Kaggle privé** (4 clics, recette écrite dans la cellule) et contrôle
+l'empreinte SHA-256 des 5 fichiers avant de copier ; V3 part donc du checkpoint
+exact qui a produit `pred_v2.json`, sans dépenser de quota à réentraîner V2. Si
+aucun Dataset n'est attaché, la cellule le dit et le carnet retombe sur l'essai
+V2 complet (Cellules 13 à 16).
+
+## Ce qui reste hors Git
+
+Git ne porte que le code et les petits fichiers de preuve. Trois familles restent
+dehors et passent par le Google Drive du projet :
+
+| Famille | Taille | Pourquoi hors Git |
+|---|---|---|
+| `modeles/**` (poids) | 0,41 Go par checkpoint | section 7 du plan : les poids ne sont jamais poussés |
+| `resultats/pred_v1.json`, `pred_v2.json` | 13,7 Mo chacun | fichiers d'échange avec Aymane, régénérables par le script |
+| `resultats/erreurs_v1_mesure.csv`, `erreurs_v2_mesure.csv` | 517 Ko et 322 Ko | livrables de la phase 6, produits par `eval.py` |
+
+Le dossier `a_partager_drive/` du poste regroupe ces fichiers plus la fiche de
+tâches d'Aymane, prêts à glisser dans le Drive partagé.
+
+| Modèle | Dossier | Fichier | Taille | SHA-256 |
+|---|---|---|---|---|
+| V2 (meilleur, époque 2) | `modeles/v2/meilleur/` | `model.safetensors` | 440 244 732 o | `befac0cc5149b748a97be8ee8b2d5940d65b106572cb4af2a8a6ed094cb43a90` |
+
+`etat.json` garde l'historique : époque 1 perte 0,9371 / F1 val 0,7487, époque 2
+perte 0,2622 / F1 val 0,8083. Le lien de partage Drive sera ajouté ici dès que le
+dossier sera partagé avec Aymane.
 
 ## Où sont les réglages
 
@@ -84,19 +140,89 @@ la validation du sujet du 16/12.
 
 ## Ce qui reste à écrire
 
-`train.py` n'existe pas encore dans le dépôt : c'est le script d'entraînement
-lui-même (il arrive avec V2). Tout le reste (chargement, EDA, préparation
-alignée, V1, évaluation, démo) est déjà écrit. Les colonnes réelles du jeu `fr`
-sont `tokens` et `ner_tags`, lues dans la sortie de `python data.py` du 16/12 ;
-`baseline.py`, lui, a été supprimé du dépôt — c'est `v1_baseline.py` qui produit
-le modèle de comparaison, et `resultats/pred_v1.json` qui remplit le contrat
-d'interface.
+`train.py` n'existe pas sous ce nom : l'entraînement V2 est écrit dans
+`v2_finetune.py` (422 lignes, 18 381 octets) et **il a tourné**. Les poids du
+meilleur checkpoint sont dans `modeles/v2/meilleur/`, les prédictions du test
+dans `resultats/pred_v2.json` (17 695 phrases, SHA-256 dans
+`resultats/v2_mesure_test.txt`). V3 est écrit dans `v3_crf.py` (473 lignes,
+22 092 octets) : la couche CRF est comparée à l'énumération exhaustive de 30
+chaînes — `logZ`, Viterbi, score de l'or — et la plomberie est testée sur le vrai
+tokenizer, troncature comprise. **V3 n'a jamais tourné** : il lui faut le GPU et
+il démarre des poids du meilleur V2 (`--depart modeles/v2/meilleur`). Tout le
+reste (chargement, EDA, préparation alignée, V1, évaluation, démo) est déjà
+écrit. Les colonnes réelles du jeu `fr` sont `tokens` et `ner_tags`, lues dans la
+sortie de `python data.py` du 16/12 ; `baseline.py`, lui, a été supprimé du dépôt
+— c'est `v1_baseline.py` qui produit le modèle de comparaison, et
+`resultats/pred_v1.json` qui remplit le contrat d'interface.
+
+Le 19/12, un défaut a été corrigé dans `v3_crf.py` avant tout lancement : la
+perte CRF était calculée **sous** `torch.autocast`, donc en fp16 sur GPU, alors
+que `logsumexp` déborde en demi-précision. Elle est maintenant calculée hors du
+bloc, en float32, les émissions restant en fp16 (une ligne déplacée, une ligne de
+commentaire). Sans ce correctif, l'essai V3 risquait une perte `nan` dès les
+premiers pas.
 
 ## État des résultats
 
-Aucun score n'est publié pour l'instant : l'entraînement démarre après la
-validation du sujet. Les phrases de `exemples.json` sont inventées, elles ne
-viennent pas du corpus.
+V1 est mesuré. Sur la validation (17 610 phrases, alpha réglé sur 9 valeurs) :
+**F1 micro 0,749** avec `alpha = 3e-07` (P 0,778 R 0,723), consigné dans
+`resultats/v1_journal.txt`. Sur le test, `python eval.py resultats/pred_v1.json`
+donne **F1 micro 0,762** (P 0,776 R 0,748, support 28 344) et macro 0,446,
+mesure reprise dans `resultats/v1_mesure_test.txt`.
+
+V2 est mesuré. Les poids ont été écrits sur le Drive de la session GPU puis
+téléchargés le 19/12 à 15:37 (archive de 403 Mo contenant les 5 fichiers du
+checkpoint). `etat.json` garde **2 époques** : perte 0,9371 puis 0,2622, F1 micro
+validation 0,7487 puis **0,8083** (retenu), avec lr 3e-5, batch 16, accumulation
+2. Le plan et la commande annoncée en prévoient 3 : la troisième n'est pas dans
+l'historique. Le journal complet de cet essai n'a pas été rapporté de la session,
+donc la cause exacte de cet arrêt n'est pas tracée — c'est le premier point à
+vérifier au prochain lancement (le quota GPU Colab a été coupé le 19/12 à 13:58).
+Sur le test, `python eval.py resultats/pred_v2.json`
+donne **F1 micro 0,831** (P 0,889 R 0,781, support 28 344), macro 0,324,
+weighted 0,781 — mesure du 19/12 dans `resultats/v2_mesure_test.txt`, avec
+`resultats/erreurs_v2_mesure.csv` (10 359 lignes). L'écart micro/macro vient de
+ce que **7 types sur 15** sont prédits (ANIM, EVE, LOC, MEDIA, ORG, PER, TIME) :
+les 8 autres n'ont aucune prédiction, donc un F1 à 0,000. V2 gagne sur presque
+tous les types fréquents (PER 0,940 → 0,963, LOC 0,852 → 0,940, ORG 0,627 →
+0,882, EVE 0,678 → 0,857, MEDIA 0,457 → 0,719) et perd sur TIME (0,481 → 0,400)
+et sur les types rares, que V1 atteignait un peu (CEL 0,540 → 0,000, FOOD 0,173
+→ 0,000, DIS 0,365 → 0,000, MYTH 0,516 → 0,000, PLANT 0,289 → 0,000, INST 0,250
+→ 0,000, VEHI 0,241 → 0,000, ANIM 0,276 → 0,102). Les familles d'erreurs suivent
+: entités manquées 7 210 → 5 672, frontières 4 647 → 1 904, fausses alertes
+3 283 → 654, mauvais type 1 878 → 2 129.
+
+Un troisième chiffre compte, parce que le plan en fait le critère de réussite de
+V3 : les **transitions IOB2 invalides**, c'est-à-dire un `I-X` qui suit un `O` ou
+un `B-Y` d'un autre type. `python controler_iob2.py` les compte, sur les
+17 695 phrases du test que contiennent les deux fichiers : V1 en produit
+**3 102**, réparties dans 2 514 phrases (14,21 % des phrases), V2 **559** dans
+500 phrases (2,83 %), et
+le gold du corpus **0** — donc toutes viennent des modèles, pas de l'annotation.
+Sortie complète dans `resultats/transitions_iob2.txt`. C'est exactement ce que la
+couche CRF de V3 doit supprimer : Viterbi ne parcourt que des transitions
+autorisées, donc le critère « aucune transition invalide » est vérifiable, pas
+seulement espéré.
+
+V3 n'a aucun score : son essai reste à lancer sur GPU (Colab si le quota revient,
+sinon Kaggle). La démo, elle, est contrôlée **avec les vrais poids V2** : le 19/12,
+`python app.py --test` charge `modeles/v2/meilleur` sur le CPU du poste en 16,5 s
+et la phrase de validation du plan, « Marie Curie est née à Varsovie en 1867. »,
+rend **PER** « Marie Curie » (0,70) et **LOC** « Varsovie » (0,65) — 4,29 s pour la
+première phrase, 0,09 s ensuite. « en 1867 » n'est pas détecté, ce qui est
+cohérent avec le rappel TIME de 0,305 mesuré sur le test. Sortie complète dans
+`resultats/demo_phrase_plan.txt`. Un contrôle antérieur, le 18/12 avec des poids
+**fictices**, avait mesuré le serveur : aller-retour HTTP sur les 8 phrases,
+2 461 ms par phrase en médiane et 1,00 Go de RAM pour le processus (0,96 Go sans
+serveur). Les huit phrases de `exemples.json` viennent du split **validation**
+(17 610 phrases, aucune du test, aucune inventée) avec leur annotation ; la démo
+les affiche côte à côte pour une comparaison à l'œil, pas comme un score. La voie
+V3 de la démo n'est pas testée : il n'y a pas encore de poids V3.
+
+La note officielle du test reste produite par Aymane avec `eval.py` sur les trois
+fichiers `pred_v*.json` (phase 5 du plan) ; les mesures ci-dessus sont les
+mesures de contrôle de Douae, obtenues avec le même script et les mêmes fichiers.
+
 
 ## Licence des données
 
