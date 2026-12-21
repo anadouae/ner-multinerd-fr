@@ -425,13 +425,26 @@ Ce que cet essai dit, et ce qu'il ne dit pas :
 - Validation 0,9161 et test 0,911 restent proches : la validation a choisi
   l'époque, le test n'a servi qu'à la note finale.
 
-Deux réserves de traçabilité, à dire telles quelles. La session Kaggle a été
+Une réserve de traçabilité, à dire telle quelle, puis l'endroit où sont les
+fichiers. La session Kaggle a été
 coupée pour inactivité après la fin de l'entraînement (« Are you still there? ») ;
 les fichiers, gardés par la persistance *Files only*, ont été relus dans une
 session neuve, où `seqeval` a dû être réinstallé avant que `eval.py` ne tourne.
-Et, à la date de cette ligne, `pred_v3.json` et `erreurs.csv` de cet essai ne
-sont que sur le disque Kaggle (`/kaggle/working/ner_complet/resultats/`) : seuls
-les poids sont déposés (voir « Ce qui reste hors Git »).
+Et les fichiers de cet essai portent un autre nom sur le poste, pour ne pas
+écraser ceux de l'essai retenu : `pred_v3.json` et `erreurs.csv` du dossier
+Kaggle `/kaggle/working/ner_complet/resultats/` sont descendus le 21/12 au soir
+dans l'archive `v3_complet_resultats.zip` (1 846 744 octets, SHA-256
+`0bdbe8699e8ab099c9576029107c0e08b8a155fb0a77e21a1d69a46f7a5f7612`) et rangés
+sous `resultats/pred_v3_complet.json` (13 720 152 octets) et
+`resultats/erreurs_v3_complet.csv` (185 121 octets), hors Git comme les autres
+`pred_v*.json`. Leurs empreintes sont celles relevées sur Kaggle, et les deux
+contrôles sont rejoués sur le poste, hors connexion :
+`python controler_iob2.py resultats/pred_v3_complet.json` rend
+`0 transitions invalides dans 0 phrases (0.00 %)`, `CRITERE ATTEINT`,
+`code retour : 0`, et le recalcul par type (même règle d'entités que `eval.py`)
+rend 28 344 entités attendues, 27 962 prédites, 25 645 justes, soit micro
+**0,911** (P 0,917 R 0,905) et macro **0,736**. `eval.py` lui-même n'a pas été
+relancé sur le poste pour ce fichier : sa mesure est celle de la session Kaggle.
 
 La démo, elle, est contrôlée **avec les vrais poids V2** : le 19/12,
 `python app.py --test` charge `modeles/v2/meilleur` sur le CPU du poste en 16,5 s
