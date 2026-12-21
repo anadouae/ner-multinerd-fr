@@ -130,6 +130,7 @@ tâches d'Aymane, prêts à glisser dans le Drive partagé.
 |---|---|---|---|---|
 | V2 (meilleur, époque 2) | `modeles/v2/meilleur/` | `model.safetensors` | 440 244 732 o | `befac0cc5149b748a97be8ee8b2d5940d65b106572cb4af2a8a6ed094cb43a90` |
 | V3 (meilleur, époque 3, CRF masquée) | `modeles/v3/meilleur/` | `model.safetensors` | 440 244 732 o | `83273624c0b031dc29511fa929fe3d9d1e14786490d0e64ba969d18fb89d5c3f` |
+| V3 sur tout le train (essai à part, époque 3, 140 880 phrases) | `modeles/v3_complet/meilleur/` | `model.safetensors` | 440 244 732 o | `770061b026726b6e90e1402e71cdbd72d9d81abf434286f8d4d04d742bc25b74` |
 
 **Dépôt des poids V3 (section 7 du plan : poids hors Git, lien ici).** Depuis le
 21/12, le checkpoint V3 est déposé dans le Dataset Kaggle
@@ -140,6 +141,20 @@ tâches d'Aymane, prêts à glisser dans le Drive partagé.
 retéléchargés depuis le Dataset ont la même empreinte que ceux du disque. Le
 Dataset a été créé sans option de publication, donc **privé** : le lien ne
 s'ouvre que connecté au compte `douaeelassal` tant qu'il n'est pas rendu public.
+
+**Dépôt des poids de l'essai sur tout le train.** Le 21/12 au soir, le checkpoint
+de l'essai à 140 880 phrases (voir « État des résultats ») est déposé à part,
+dans le Dataset Kaggle
+[`douaeelassal/ner-poids-v3-complet`](https://www.kaggle.com/datasets/douaeelassal/ner-poids-v3-complet) :
+`model.safetensors` (440 244 732 o), `crf.pt` (6 013 o,
+`efda1fcbfd8e85498550f66989b49420961cb6b1008527e86e386a9a5ca3f082`),
+`etat.json` (511 o), `config.json` (1 882 o), `tokenizer.json` (2 421 183 o) et
+`tokenizer_config.json` (431 o). `reprise.pt` (880 618 179 o, l'état de
+l'optimiseur) n'y est pas : il ne sert qu'à reprendre un entraînement coupé. Le
+dépôt a été relu dans la session qui l'a créé, avec `force_download=True` : les
+six fichiers retéléchargés ont la même empreinte que ceux du disque. Créé sans
+option de publication, comme le précédent : **privé** tant qu'il n'est pas rendu
+public, réglage non contrôlé sur la page du Dataset.
 
 `etat.json` garde l'historique : époque 1 perte 0,9371 / F1 val 0,7487, époque 2
 perte 0,2622 / F1 val 0,8083. Le lien de partage Drive sera ajouté ici dès que le
@@ -346,6 +361,77 @@ La contrainte ne coûte rien, elle rapporte : le modèle ne dépense plus de gra
 0,870. Ce qu'elle change en revanche : 314 entités manquées de moins (3 047 →
 2 733) pour 302 fausses alertes de plus (1 931 → 2 233), donc un modèle un peu
 plus audacieux — à dire tel quel, pas à cacher.
+
+**V3 sur tout le train : un essai à part, hors de l'échelle.** Le 21/12 au soir,
+le même `v3_crf.py` est relancé sur Kaggle (T4, pid 352) avec **toutes** les
+phrases d'entraînement au lieu de 20 000 :
+`python -u v3_crf.py --phrases 140880 --epochs 3 --batch 16 --accum 2 --graine 1 --depart …/modeles/v2/meilleur --output_dir …/modeles/v3_complet`,
+depuis une copie du code (`/kaggle/working/ner_complet`) pour ne rien écraser de
+l'essai retenu. Départ : le même dossier V2 que l'essai du soir, donc un V2
+appris sur 20 000 phrases. Le journal donne
+`[donnees] train 140880 phrases, validation 17610 phrases, test non lu`, puis
+pertes CRF 0,8937 → 0,4687 → 0,3639 et F1 micro **validation** 0,9089 → 0,9132 →
+**0,9161** (époque 3 retenue), `[phase] entrainement : 2606.2 s`. Le test est lu
+une seule fois, après le gel : 17 695 phrases, 546 mots rognés passés à `O` dans
+27 phrases, `pred_v3.json` de 13 720 152 octets (SHA-256
+`ef4473b1e5c8bdfc469eb4b7622e80326afd3c69192dbd1c1023bea98ef3f309`).
+`controler_iob2.py` rend `0 transitions invalides dans 0 phrases (0.00 %)`,
+`CRITERE ATTEINT`, `code retour 0`, et `eval.py` rend **F1 micro 0,911**
+(P 0,917 R 0,905, support 28 344), **macro 0,736** (P 0,737 R 0,737), weighted
+0,909, avec **5 923** lignes d'erreurs — 2 281 entités manquées, 2 026 fausses
+alertes, 888 mauvais types, 728 frontières (`erreurs.csv`, 185 121 octets,
+`9022b42378b5e1063de3c04a024c70fe6a2b60b38ee97be26bf0c8b7f8a1bf19`).
+
+Par type, dans l'ordre de `eval.py` (précision / rappel / F1 / support) :
+
+| Type | P | R | F1 | Support | F1 à 20 000 phrases |
+|---|---|---|---|---|---|
+| ANIM | 0,629 | 0,672 | 0,650 | 549 | 0,566 |
+| BIO | 0,000 | 0,000 | 0,000 | 5 | 0,000 |
+| CEL | 0,845 | 0,797 | 0,820 | 266 | 0,631 |
+| DIS | 0,703 | 0,746 | 0,724 | 409 | 0,650 |
+| EVE | 0,945 | 0,963 | 0,954 | 676 | 0,912 |
+| FOOD | 0,553 | 0,528 | 0,540 | 506 | 0,231 |
+| INST | 0,787 | 0,714 | 0,749 | 98 | 0,000 |
+| LOC | 0,968 | 0,969 | 0,969 | 9 955 | 0,954 |
+| MEDIA | 0,880 | 0,891 | 0,885 | 568 | 0,785 |
+| MYTH | 0,795 | 0,810 | 0,802 | 336 | 0,382 |
+| ORG | 0,934 | 0,970 | 0,952 | 1 674 | 0,904 |
+| PER | 0,985 | 0,984 | 0,985 | 9 162 | 0,975 |
+| PLANT | 0,572 | 0,713 | 0,635 | 491 | 0,469 |
+| TIME | 0,773 | 0,644 | 0,703 | 3 605 | 0,671 |
+| VEHI | 0,690 | 0,659 | 0,674 | 44 | 0,541 |
+
+La dernière colonne est la V3 à 20 000 phrases, recalculée type par type sur
+`resultats/pred_v3_2112.json` avec la même règle d'entités que `eval.py`.
+
+Ce que cet essai dit, et ce qu'il ne dit pas :
+
+- **Il ne remplace pas l'échelle 0,762 → 0,831 → 0,880.** V1 et V2 ont vu 20 000
+  phrases ; comparer leur note à 0,911 mélangerait deux causes, le modèle et le
+  volume de données. L'échelle à protocole constant reste la comparaison du
+  projet ; 0,911 se cite à côté, avec son volume.
+- **Ce que sept fois plus de données rapporte à la même V3** : micro 0,880 →
+  0,911 (+0,031), macro 0,578 → 0,736 (+0,158), 7 824 → 5 923 lignes d'erreurs
+  (−1 901, dont −833 mauvais types et −452 entités manquées). Le gain est surtout
+  sur les types rares : `INST` 0,000 → 0,749, `MYTH` 0,382 → 0,802, `FOOD`
+  0,231 → 0,540. 14 types sur 15 sont prédits ; `BIO` reste à 0,000 avec 5
+  entités dans le test.
+- **Le critère du plan tient au même prix** : 0 transition invalide, comme à
+  20 000 phrases — c'est le masque qui le garantit, pas le volume.
+- **Ce qui n'est pas isolé** : aucune V2 n'a été entraînée sur 140 880 phrases,
+  donc la part de la CRF à ce volume n'est pas mesurée ; et c'est **un** essai,
+  une seule graine.
+- Validation 0,9161 et test 0,911 restent proches : la validation a choisi
+  l'époque, le test n'a servi qu'à la note finale.
+
+Deux réserves de traçabilité, à dire telles quelles. La session Kaggle a été
+coupée pour inactivité après la fin de l'entraînement (« Are you still there? ») ;
+les fichiers, gardés par la persistance *Files only*, ont été relus dans une
+session neuve, où `seqeval` a dû être réinstallé avant que `eval.py` ne tourne.
+Et, à la date de cette ligne, `pred_v3.json` et `erreurs.csv` de cet essai ne
+sont que sur le disque Kaggle (`/kaggle/working/ner_complet/resultats/`) : seuls
+les poids sont déposés (voir « Ce qui reste hors Git »).
 
 La démo, elle, est contrôlée **avec les vrais poids V2** : le 19/12,
 `python app.py --test` charge `modeles/v2/meilleur` sur le CPU du poste en 16,5 s
