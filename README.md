@@ -129,6 +129,17 @@ tâches d'Aymane, prêts à glisser dans le Drive partagé.
 | Modèle | Dossier | Fichier | Taille | SHA-256 |
 |---|---|---|---|---|
 | V2 (meilleur, époque 2) | `modeles/v2/meilleur/` | `model.safetensors` | 440 244 732 o | `befac0cc5149b748a97be8ee8b2d5940d65b106572cb4af2a8a6ed094cb43a90` |
+| V3 (meilleur, époque 3, CRF masquée) | `modeles/v3/meilleur/` | `model.safetensors` | 440 244 732 o | `83273624c0b031dc29511fa929fe3d9d1e14786490d0e64ba969d18fb89d5c3f` |
+
+**Dépôt des poids V3 (section 7 du plan : poids hors Git, lien ici).** Depuis le
+21/12, le checkpoint V3 est déposé dans le Dataset Kaggle
+[`douaeelassal/ner-poids-v3`](https://www.kaggle.com/datasets/douaeelassal/ner-poids-v3) :
+`model.safetensors` (440 244 732 o), `crf.pt` (6 013 o), `etat.json` (509 o),
+`config.json` (1 882 o), `tokenizer.json` (2 421 183 o) et `tokenizer_config.json`
+(431 o). Le dépôt a été relu dans la session qui l'a créé : les six fichiers
+retéléchargés depuis le Dataset ont la même empreinte que ceux du disque. Le
+Dataset a été créé sans option de publication, donc **privé** : le lien ne
+s'ouvre que connecté au compte `douaeelassal` tant qu'il n'est pas rendu public.
 
 `etat.json` garde l'historique : époque 1 perte 0,9371 / F1 val 0,7487, époque 2
 perte 0,2622 / F1 val 0,8083. Le lien de partage Drive sera ajouté ici dès que le
@@ -305,6 +316,26 @@ les deux mesures y sont relues hors connexion, sans GPU et sans réseau :
 20/12. La copie est conservée dans `resultats/erreurs_v3_2112.csv`, 242 863 octets,
 SHA-256 `2e24218d6ac152b4f1d0b9414972cc9b4d18ed3bcfbd03952ad91e30ccb931ed`.
 
+**Le 21/12 au soir, le corps est refait et mis à l'abri.** Troisième essai, même
+commande, même graine, poids V2 pris en Input (`ner-poids-v2`, empreinte
+`befac0cc…` contrôlée avant le départ) : pid 246, 466,2 s, validation 0,8535 →
+0,8754 → **0,8810**. Le corps rendu a l'empreinte
+`83273624c0b031dc29511fa929fe3d9d1e14786490d0e64ba969d18fb89d5c3f`, **celle de
+l'essai du 20/12, octet pour octet** ; `pred_v3.json` (13 718 371 o, SHA-256
+`521f9482fc91ccd2a1bb2bfb79bbdfcdf107d4354507f2a5b26de9007ca2b0aa`) et
+`erreurs.csv` (242 931 o,
+`567f848aaa60632984a9adbb04733dd62d288edc6977b201d1aeb34294c1e782`) sont eux
+aussi identiques aux fichiers du 20/12 gardés sur le poste. Dans la session,
+`controler_iob2.py` rend `0 transitions invalides`, `CRITERE ATTEINT`, et
+`eval.py` rend micro **0,880** (P 0,890 R 0,870, support 28 344), macro
+**0,578**, weighted 0,870 et 7 824 lignes (2 733 / 2 233 / 1 721 / 1 137). Deux
+essais sur trois sont donc identiques à l'octet : la sortie ne change pas à
+chaque lancement, et la cause de l'écart du 21/12 après-midi n'est pas
+établie. **Les poids déposés sont ceux de l'essai du 20/12** (`pred_v3.json`,
+7 824 lignes) ; `pred_v3_2112.json` (7 822 lignes) vient de l'essai du 21/12
+après-midi, dont le corps (`7e890d93…299a`) n'existe plus. Les deux fichiers
+rendent les mêmes notes arrondies : micro 0,880, macro 0,578.
+
 **L'ablation qui prouve le masque.** Même script, même graine, même départ V2,
 **sans** la pénalité de légalité (pid 351, 456,7 s) : validation 0,8367 → 0,8689 →
 0,8753, test **micro 0,876** (P 0,891 R 0,861) et **macro 0,530**, 7 961 lignes
@@ -335,10 +366,20 @@ Veni Creator Spiritus / Pentecôte, Moyen Âge / carpe commune, malaria /
 Haute-Volta) et 4 avec une entité en moins (`TIME 1972`, `FOOD baies`,
 `MYTH Isis`, `TIME 1861` et `TIME 1865`), cohérent avec le rappel TIME mesuré sur
 le test. La chaîne rendue pour « Marie Curie est née à Varsovie. » est
-`B-PER I-PER O O O B-LOC O` : légale, donc conforme au critère du plan. **Ces
-huit phrases ont été rendues par le checkpoint sans masque** : l'essai masqué a
-écrit par-dessus `modeles/v3/meilleur`, donc la démo est à revalider sur les
-poids retenus avant de citer ses 4/8 dans le rapport.
+`B-PER I-PER O O O B-LOC O` : légale, donc conforme au critère du plan. Ces
+huit phrases avaient été rendues le 20/12 par le checkpoint **sans masque**.
+
+**Le 21/12, la démo est revalidée sur les poids masqués déposés.** Dans la
+session Kaggle, les fonctions d'`app.py` (`charger`, `decouper`, `predire_mots`,
+`entites`) chargent `modeles/v3/meilleur` — 199 tenseurs, `sur cuda`, empreinte
+`83273624c0b031dc29511fa929fe3d9d1e14786490d0e64ba969d18fb89d5c3f` relue sur le
+fichier chargé — et rendent de nouveau **4 phrases identiques à l'annotation sur
+8** : les quatre mêmes, avec les mêmes entités en moins dans les quatre autres
+(`TIME 1972`, `FOOD baies`, `MYTH Isis`, `TIME 1861` et `TIME 1865`).
+« Marie Curie est née à Varsovie en 1867. » rend `B-PER I-PER O O O B-LOC O O O` :
+chaîne légale, « 1867 » non détecté. Ce contrôle passe par le chargement et la
+prédiction d'`app.py`, sans serveur : l'interface Gradio elle-même n'a pas été
+relancée sur ces poids.
 
 La note officielle du test reste produite par Aymane avec `eval.py` sur les trois
 fichiers `pred_v*.json` (phase 5 du plan) ; les mesures ci-dessus sont les
