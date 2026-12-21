@@ -1,0 +1,41 @@
+# v3_crf.py lance le 20/12/2026 sur le T4 de Kaggle (pid 438, branche v3)
+# ESSAI RETENU : masque de legalite IOB2 actif, 3 epoques x 20 000 phrases,
+# depart du checkpoint V2 verifie par empreinte SHA-256 (`EGALE`).
+#
+# Provenance : ces lignes sont la recopie de la sortie de la Cellule 23 du
+# notebooks/kaggle_run.ipynb, collee le 20/12 dans la conversation. Le fichier
+# original (resultats/v3_journal.txt, 1 712 octets) vit dans /kaggle/working et
+# a ete efface quand la session Draft a redemarre, quelques minutes apres la
+# mesure. Rien n'a ete reecrit ni complete ici : ce qui manque (les lignes
+# [diagnostic]) n'etait pas dans le journal, seulement dans la sortie d'ecran.
+
+[materiel] cuda fp16=True batch=16 accum=2 effectif=32 lr=3e-05 lr_crf=0.001 graine=1
+[depart] transformeur repris depuis /kaggle/working/ner-multinerd/modeles/v2/meilleur
+[crf] 31x31 transitions + 62 seuils = 1023 parametres ajoutes aux 110.1 M du transformeur
+[legalite] 435 transitions interdites sur 961 et 15 debuts interdits (penalite -10000) : Viterbi ne peut plus emettre I-X apres O
+[donnees] train 20000 phrases, validation 17610 phrases, test non lu
+[memoire] 110.1 M parametres dont 1023 de CRF : 0,44 Go de poids + 0,44 Go de gradients + 0,89 Go d'etat AdamW, plus les activations de 16 phrases x 128 sous-mots
+[epoque] 1/3 perte CRF 1.6977 F1 micro validation 0.8535
+[meilleur] epoque 1 F1 micro validation 0.8535 sauve dans /kaggle/working/ner-multinerd/modeles/v3/meilleur
+[epoque] 2/3 perte CRF 0.9552 F1 micro validation 0.8754
+[meilleur] epoque 2 F1 micro validation 0.8754 sauve dans /kaggle/working/ner-multinerd/modeles/v3/meilleur
+[epoque] 3/3 perte CRF 0.7268 F1 micro validation 0.8810
+[meilleur] epoque 3 F1 micro validation 0.8810 sauve dans /kaggle/working/ner-multinerd/modeles/v3/meilleur
+[phase] entrainement : 478.1 s
+[reglage] meilleur F1 micro validation 0.8810, choisi sans lire le test
+[gel] meilleur modele choisi sur la validation seule : le split test n'a pas encore ete lu
+[tokenizer] CamembertTokenizer is_fast=True pad_id=1 limite=128
+[test] premiere et unique lecture des colonnes du split test, apres le gel
+[test] utilise UNE fois : 17695 phrases predites, 546 mots rognes passes a O dans 27 phrases, resultats/pred_v3.json ecrit en 13718371 octets
+[test] aucun F1 n'est affiche ici : la mesure se fait avec python eval.py resultats/pred_v3.json
+[v3] termine, meilleur modele dans /kaggle/working/ner-multinerd/modeles/v3/meilleur
+
+# Mesures faites sur les fichiers de cet essai, le 20/12, dans la meme session :
+#   python controler_iob2.py resultats/pred_v3.json
+#     -> 0 transitions invalides dans 0 phrases (0.00 %), CRITERE ATTEINT, code retour 0
+#   python eval.py resultats/pred_v3.json
+#     -> micro 0,880 (P 0,890 R 0,870, support 28 344), macro 0,578, weighted 0,870
+#     -> familles : entite manquee 2 733, fausse alerte 2 233, mauvais type 1 721,
+#        frontiere 1 137 ; resultats/erreurs.csv 7 824 lignes, 242 931 octets
+# Ces chiffres sont conserves ici parce que pred_v3.json et erreurs.csv ont ete
+# perdus au redemarrage : ils ne sont plus recalculables sans relancer l'essai.

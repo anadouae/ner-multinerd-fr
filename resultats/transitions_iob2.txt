@@ -1,6 +1,6 @@
 Controle IOB2 des predictions, le critere du plan pour V3.
 Commande : python controler_iob2.py   (code retour 1 tant qu une transition est invalide)
-Fichiers : resultats/pred_v1.json et resultats/pred_v2.json, 17 695 phrases chacun.
+Fichiers : les resultats/pred_*.json, 17 695 phrases chacun (17 610 en validation).
 Le gold ne contient AUCUNE transition invalide : toutes celles qui suivent viennent
 du modele, pas du corpus. V3 doit ramener ce nombre a zero, c est le role de Viterbi.
 Mesure du 20/12 : la premiere V3, dont les 31x31 transitions etaient libres, descend
@@ -60,14 +60,80 @@ gold        : 0 transitions invalides
 
 total : 77 transitions invalides sur 1 fichier(s)
 
+=== pred_v3.json (V3 masquee) : 17695 phrases ===
+predictions : 0 transitions invalides dans 0 phrases (0.00 %)
+gold        : 0 transitions invalides
+   aucune paire interdite signalee : les 435 cases masquees de la table 31x31
+   ne peuvent plus sortir de Viterbi, ce n'est pas un seuil mais une structure
+   CRITERE ATTEINT : aucune transition invalide
+
+total : 0 transitions invalides sur 1 fichier(s)
+code retour : 0
+
+L'essai masque ecrit par-dessus resultats/pred_v3.json : le releve de 77 ci-
+dessus vient du fichier garde sous pred_v3_sans_masque.json sur le disque Kaggle.
+
 --- Echelle des transitions invalides (meme script, memes 17 695 phrases) ---
 V1  regles + BiLSTM          3 102   2 514 phrases touchees   14.21 %
 V2  CamemBERT, argmax           559     500 phrases            2.83 %
 V3  V2 + CRF sans masque         77      74 phrases            0.42 %   (Kaggle T4,
                                                                           20/12, pid 351)
-V3  V2 + CRF masquee      a remesurer : 0 attendu, le masque rend les 77
-                          transitions arithmetiquement impossibles
+V3  V2 + CRF masquee              0       0 phrases            0.00 %   (Kaggle T4,
+                                                                          20/12, pid 438)
+V3  idem, relance et rapatrie     0       0 phrases            0.00 %   (Kaggle T4,
+                                                                          20/12, pid 199,
+                                                                          fichier local)
+V3  idem, relance du 21/12         0       0 phrases            0.00 %   (Kaggle T4,
+                                                                          21/12, deux
+                                                                          lancements,
+                                                                          fichier local)
 
-Les trois mesures ci-dessus viennent de fichiers ecrits par des essais distincts
-(pred_v1 et pred_v2 sur Colab le 18-19/12, pred_v3 sur Kaggle le 20/12) mais
-controles par le meme script, avec le meme gold a 0.
+Les six releves ci-dessus viennent de fichiers ecrits par des essais distincts
+(pred_v1 et pred_v2 sur Colab le 18-19/12, les V3 sur Kaggle le 20/12 - pid 351,
+pid 438 puis pid 199 - et le 21/12) mais controles par le meme script, avec le
+meme or a 0. Les essais V3 portent le meme nom de fichier : chaque relance ecrit
+par-dessus, le premier est garde sous pred_v3_sans_masque.json.
+
+--- Le cinquieme releve est rejoue hors Kaggle (20/12, 23:37) ---
+Le run pid 199 est une relance complete du run pid 438 : meme graine, meme
+commande, meme checkpoint V2 de depart, dans une session neuve. Il rend les memes
+nombres (pertes 1,6977 / 0,9552 / 0,7268, F1 de validation 0,8535 / 0,8754 /
+0,8810, pred_v3.json de 13 718 371 octets), seul le temps mural change :
+473,4 s contre 478,1 s.
+
+=== pred_v3.json rapatrie sur le poste : 17695 phrases ===
+predictions : 0 transitions invalides dans 0 phrases (0.00 %)
+gold        : 0 transitions invalides
+   CRITERE ATTEINT : aucune transition invalide
+
+total : 0 transitions invalides sur 1 fichier(s)
+code retour : 0
+
+Le fichier telecharge depuis le volet Output de /edit porte le SHA-256
+521f9482fc91ccd2a1bb2bfb79bbdfcdf107d4354507f2a5b26de9007ca2b0aa ; il contient
+17 695 phrases et 88 475 mots. Le critere du plan ne depend donc plus d'un ecran
+de notebook : il est verifie sur le fichier garde dans le depot, hors connexion.
+
+--- Le sixieme releve est rejoue hors Kaggle (21/12, 16:48) ---
+Le bloc de lancement a ete execute deux fois dans la session du 21/12 : deux
+entrainements ont tourne en parallele sur le meme T4, 823,6 s puis 823,1 s, F1 de
+validation 0,8810 puis 0,8809. Le fichier rendu fait 13 718 432 octets, 61 de
+plus que celui du 20/12, pour les memes 17 695 phrases et les memes 88 475 mots.
+Les scores se reproduisent, les octets non, parce que le GPU n'est pas
+deterministe : c'est pourquoi la preuve est un controle rejoue, pas une taille.
+
+=== pred_v3_2112.json rapatrie sur le poste : 17695 phrases ===
+predictions : 0 transitions invalides dans 0 phrases (0.00 %)
+gold        : 0 transitions invalides
+   CRITERE ATTEINT : aucune transition invalide
+
+total : 0 transitions invalides sur 1 fichier(s)
+code retour : 0
+
+Le fichier porte le SHA-256
+67cec900f18ad44313f2bbbced123bb7ffc0647c43d4ba7ba86b74d4ed9d785a ; il est descendu
+de /kaggle/working/a_sortir par le volet Output de /edit, puis copie dans
+resultats/pred_v3_2112.json. Le controle ci-dessus a ete lance sur le poste, sans
+reseau et sans GPU, avec le script du depot : le critere du plan est donc verifie
+sur le fichier que le binome et le jury peuvent rouvrir, deux fois de suite et
+cette fois hors de Kaggle.

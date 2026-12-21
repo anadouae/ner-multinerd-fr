@@ -168,9 +168,16 @@ dans `resultats/pred_v2.json` (17 695 phrases, SHA-256 dans
 `resultats/v2_mesure_test.txt`). V3 est écrit dans `v3_crf.py` (523 lignes,
 24 396 octets) : la couche CRF est comparée à l'énumération exhaustive des
 chaînes **légales** sur 30 tirages — `logZ`, Viterbi, score de l'or — et la
-plomberie est testée sur le vrai tokenizer, troncature comprise. **V3 a tourné**
-le 20/12 sur le T4 de Kaggle (456,7 s, 3 époques, 20 000 phrases, effectif 32,
-graine 1) en partant du checkpoint V2 vérifié par empreinte SHA-256. Tout le
+plomberie est testée sur le vrai tokenizer, troncature comprise. **V3 a tourné
+quatre fois** le 20 et le 21/12 sur le T4 de Kaggle (3 époques, 20 000 phrases,
+effectif 32, graine 1) en partant du checkpoint V2 vérifié par empreinte SHA-256 :
+456,7 s sans le masque de légalité, **478,1 s avec**, puis le même essai masqué
+relancé dans une session neuve — **473,4 s, pid 199** — et c'est celui-là qui est
+retenu, parce que ses fichiers ont quitté Kaggle. Une troisième exécution masquée
+a eu lieu le 21/12 : son bloc de lancement a été exécuté deux fois par mégarde,
+deux entraînements ont donc tourné en parallèle sur le même T4 (823,6 s et
+823,1 s) et rendu 0,8810 puis **0,8809** en validation. Les quatre entraînements
+masqués rendent les mêmes nombres. Tout le
 reste (chargement, EDA, préparation alignée, V1, évaluation, démo) est déjà
 écrit. Les colonnes réelles du jeu `fr` sont `tokens` et `ner_tags`, lues dans la
 sortie de `python data.py` du 16/12 ; `baseline.py`, lui, a été supprimé du dépôt
@@ -219,9 +226,10 @@ V3 : les **transitions IOB2 invalides**, c'est-à-dire un `I-X` qui suit un `O` 
 un `B-Y` d'un autre type. `python controler_iob2.py` les compte, sur les
 17 695 phrases du test que contiennent les fichiers : V1 en produit
 **3 102**, réparties dans 2 514 phrases (14,21 % des phrases), V2 **559** dans
-500 phrases (2,83 %), la première V3 **77** dans 74 phrases (0,42 %), et
-le gold du corpus **0** — donc toutes viennent des modèles, pas de l'annotation.
-Sortie complète dans `resultats/transitions_iob2.txt`.
+500 phrases (2,83 %), la V3 sans masque **77** dans 74 phrases (0,42 %), la V3
+masquée **0** dans 0 phrase, et le gold du corpus **0** — donc toutes viennent des
+modèles, pas de l'annotation. Sortie complète dans
+`resultats/transitions_iob2.txt`.
 
 Ce chiffre de 77 a changé le code, et c'est la leçon de la phase V3 : les
 31×31 transitions de la CRF étaient **libres**, donc Viterbi pouvait encore
@@ -234,25 +242,81 @@ Le critère devient une propriété du décodage et non plus une tendance mesur�
 les émissions qui réclament `I-PER` partout obtiennent `B-PER I-PER …`, et le
 masque n'ajoute **aucun** paramètre appris — 1 023 comme avant, `crf.pt` garde
 ses 3 clés. Le journal le prouve avec sa ligne
-`[legalite] 435 transitions interdites sur 961 et 15 debuts interdits`.
+`[legalite] 435 transitions interdites sur 961 et 15 debuts interdits`, et le
+script avec `0 transitions invalides dans 0 phrases (0.00 %)`,
+`CRITERE ATTEINT : aucune transition invalide`, `code retour : 0` sur l'essai
+masqué du 20/12.
 
-V3 est mesuré — essai Kaggle du 20/12, T4, pid 351, `456.7 s` d'entraînement.
-Pertes CRF 2,5892 → 1,3547 → 1,0185 ; F1 micro **validation** 0,8367 → 0,8689 →
-**0,8753** (meilleur V2 : 0,8083, soit **+0,0284**) ; 13 types distincts prédits
-en validation contre 7 pour V2. Le test n'est lu qu'après la ligne `[gel]`, une
-seule fois : `pred_v3.json` fait 13 714 810 octets, 17 695 phrases, 546 mots
-rognes passés à `O` dans 27 phrases, et `python eval.py resultats/pred_v3.json`
-donne **F1 micro 0,876** (P 0,891 R 0,861, support 28 344), **macro 0,530**,
-weighted 0,862. L'échelle devient 0,762 → 0,831 → **0,876** en micro et
-0,446 → 0,324 → **0,530** en macro : le macro remonte parce que V3 émet 13 types
-sur 15, seuls `BIO` (5 entités) et `INST` (98) restant sans prédiction — c'est
-l'avertissement `no predicted samples` de seqeval. Le 0,8753 de validation et le
-0,876 du test sont quasi identiques : le modèle ne s'est pas ajusté sur le test.
-Familles d'erreurs : entités manquées 3 047, fausses alertes 1 931, mauvais type
-1 823, frontières 1 160, soit 7 961 lignes dans `resultats/erreurs.csv`.
-**Attention de lecture** : ce F1 est celui de la V3 **sans masque de légalité**.
-L'essai avec le masque doit être relancé (8 minutes de GPU) et les deux chiffres
-seront consignés côte à côte. La démo, elle, est contrôlée **avec les vrais poids V2** : le 19/12,
+V3 est mesuré — essai Kaggle du 20/12, T4, pid 438, `478.1 s` d'entraînement,
+**avec le masque de légalité**. Pertes CRF 1,6977 → 0,9552 → 0,7268 ; F1 micro
+**validation** 0,8535 → 0,8754 → **0,8810** (meilleur V2 : 0,8083, soit
+**+0,0727**) ; 13 types distincts prédits en validation contre 7 pour V2. Le test
+n'est lu qu'après la ligne `[gel]`, une seule fois : `pred_v3.json` fait
+13 718 371 octets, 17 695 phrases, 546 mots rognés passés à `O` dans 27 phrases,
+et `python eval.py resultats/pred_v3.json` donne **F1 micro 0,880** (P 0,890
+R 0,870, support 28 344), **macro 0,578**, weighted 0,870. L'échelle devient
+0,762 → 0,831 → **0,880** en micro et 0,446 → 0,324 → **0,578** en macro : le
+macro remonte parce que V3 émet 13 types sur 15, seuls `BIO` (5 entités) et
+`INST` (98) restant sans prédiction — c'est l'avertissement `no predicted samples`
+de seqeval. Le 0,8810 de validation et le 0,880 du test sont quasi identiques : le
+modèle ne s'est pas ajusté sur le test. Familles d'erreurs : entités manquées
+2 733, fausses alertes 2 233, mauvais type 1 721, frontières 1 137, soit 7 824
+lignes dans `resultats/erreurs.csv`.
+
+**La mesure ne tient plus à un écran.** Le run retenu (pid 199) a rendu
+`pred_v3.json` **13 718 371 octets** (SHA-256 `521f9482…ca2b0aa`, 17 695 phrases,
+88 475 mots), `v3_journal.txt` 1 712 octets, `crf.pt` 6 013, `etat.json` 509 et
+`courbes_v3.png` 45 860, téléchargés depuis le volet **Output** de l'éditeur
+`/edit`, puis `erreurs.csv` 242 931 octets régénéré dans la même session. Le
+contrôle est **rejoué sur le fichier rapatrié**, hors connexion :
+`python controler_iob2.py resultats/pred_v3.json` rend à nouveau
+`0 transitions invalides dans 0 phrases (0.00 %)`, `CRITERE ATTEINT`,
+`code retour : 0`. `etat.json` confirme les trois époques sans passer par le
+journal : pertes 1,6977 / 0,9552 / 0,7268, F1 de validation 0,8535 / 0,8754 /
+**0,8810**, départ `/kaggle/working/ner-multinerd/modeles/v2/meilleur`. Les
+poids complets (~440 Mo de `model.safetensors`) restent hors Git, comme le veut
+la section 7 du plan, et ils ne sont toujours **pas** entiers sur le poste : le
+fichier refusait de sortir, entier comme en morceaux de 100 Mo. Le 21/12, un
+découpage en pièces de 26 214 400 octets a fonctionné — quatre pièces descendues
+en deux minutes chacune — et **335 387 132 octets sur 440 244 732 (76,2 %)** sont
+sur le disque. Les 104 857 600 octets du milieu manquent : la cellule qui devait
+les redécouper est restée sans sortie ni fichier pendant trente minutes, le noyau
+Kaggle étant mort. Le corps est donc inutilisable en l'état, et la revalidation de
+la démo sur les poids V3 se fera sur Kaggle. Les deux empreintes du corps sont
+consignées pour qu'une copie future soit contrôlable :
+`83273624c0b031dc29511fa929fe3d9d1e14786490d0e64ba969d18fb89d5c3f` (essai du 20/12)
+et `7e890d938bf4838809139190f1ba65e6b3afbeb2795a302ab942b30e5c4f299a` (essai du
+21/12), 440 244 732 octets chacune — et le checkpoint se reconstruit avec la même
+graine en 473 s.
+
+**Le 21/12, les deux contrôles sont rejoués sur le second fichier.** La relance a
+rendu `pred_v3.json` **13 718 432 octets**, soit 61 de plus que la veille pour les
+mêmes 17 695 phrases et les mêmes 88 475 mots : les scores se reproduisent, les
+octets non, parce que le GPU n'est pas déterministe — c'est pourquoi la preuve est
+un contrôle rejoué et non une taille. Le fichier est descendu sur le poste
+(SHA-256 `67cec900f18ad44313f2bbbced123bb7ffc0647c43d4ba7ba86b74d4ed9d785a`) et
+les deux mesures y sont relues hors connexion, sans GPU et sans réseau :
+`python controler_iob2.py resultats/pred_v3_2112.json` rend
+`0 transitions invalides dans 0 phrases (0.00 %)`, `CRITERE ATTEINT`,
+`code retour : 0` ; `python eval.py resultats/pred_v3_2112.json` rend micro
+**0,880** (P 0,890 R 0,870, support 28 344), macro **0,578**, weighted 0,870 et
+**7 822** lignes d'erreurs — 2 725 entités manquées, 2 242 fausses alertes,
+1 715 mauvais types, 1 140 frontières — soit deux lignes de moins que l'essai du
+20/12. La copie est conservée dans `resultats/erreurs_v3_2112.csv`, 242 863 octets,
+SHA-256 `2e24218d6ac152b4f1d0b9414972cc9b4d18ed3bcfbd03952ad91e30ccb931ed`.
+
+**L'ablation qui prouve le masque.** Même script, même graine, même départ V2,
+**sans** la pénalité de légalité (pid 351, 456,7 s) : validation 0,8367 → 0,8689 →
+0,8753, test **micro 0,876** (P 0,891 R 0,861) et **macro 0,530**, 7 961 lignes
+d'erreurs, et **77 transitions invalides**. Avec le masque : 0 transition,
++0,004 de micro, +0,048 de macro, +0,0057 en validation, 21,4 s de GPU de plus.
+La contrainte ne coûte rien, elle rapporte : le modèle ne dépense plus de gradient
+à apprendre ce que la grammaire interdit déjà, et son rappel passe de 0,861 à
+0,870. Ce qu'elle change en revanche : 314 entités manquées de moins (3 047 →
+2 733) pour 302 fausses alertes de plus (1 931 → 2 233), donc un modèle un peu
+plus audacieux — à dire tel quel, pas à cacher.
+
+La démo, elle, est contrôlée **avec les vrais poids V2** : le 19/12,
 `python app.py --test` charge `modeles/v2/meilleur` sur le CPU du poste en 16,5 s
 et la phrase de validation du plan, « Marie Curie est née à Varsovie en 1867. »,
 rend **PER** « Marie Curie » (0,70) et **LOC** « Varsovie » (0,65) — 4,29 s pour la
@@ -269,9 +333,12 @@ V3 de la démo est testée depuis le 20/12 : `app.py` charge
 d'`exemples.json` — **4 identiques à l'annotation** (Hamas / bande de Gaza,
 Veni Creator Spiritus / Pentecôte, Moyen Âge / carpe commune, malaria /
 Haute-Volta) et 4 avec une entité en moins (`TIME 1972`, `FOOD baies`,
-`MYTH Isis`, `TIME 1861` et `TIME 1865`), cohérent avec le rappel TIME de 0,613.
-La chaîne rendue pour « Marie Curie est née à Varsovie. » est
-`B-PER I-PER O O O B-LOC O` : légale, donc conforme au critère du plan.
+`MYTH Isis`, `TIME 1861` et `TIME 1865`), cohérent avec le rappel TIME mesuré sur
+le test. La chaîne rendue pour « Marie Curie est née à Varsovie. » est
+`B-PER I-PER O O O B-LOC O` : légale, donc conforme au critère du plan. **Ces
+huit phrases ont été rendues par le checkpoint sans masque** : l'essai masqué a
+écrit par-dessus `modeles/v3/meilleur`, donc la démo est à revalider sur les
+poids retenus avant de citer ses 4/8 dans le rapport.
 
 La note officielle du test reste produite par Aymane avec `eval.py` sur les trois
 fichiers `pred_v*.json` (phase 5 du plan) ; les mesures ci-dessus sont les
