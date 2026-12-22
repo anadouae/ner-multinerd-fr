@@ -22,8 +22,8 @@ Le split test n'est lu qu'apres le choix du meilleur modele sur la validation.
 
 Usage :
     python v3_crf.py --subset 200 --epochs 1
-    python v3_crf.py --phrases 20000 --epochs 3 ^
-        --output_dir /content/drive/MyDrive/ner-multinerd/modeles/v3
+    python v3_crf.py --epochs 3 --depart modeles/v2_complet/meilleur --output_dir modeles/v3_complet
+        # defaut : tout le train (140 880) ; test lu une seule fois apres le gel
     python v3_crf.py --resume .../v3/dernier --output_dir ...
 
 L'essai complet exige un GPU : les etats d'AdamW du Transformer font 1,77 Go, mesure
@@ -58,7 +58,8 @@ JOURNAL_MISE_AU_POINT = Path("resultats") / "v3_journal_mise_au_point.txt"
 COURBES = Path("figures") / "courbes_v3.png"
 DEPART = Path("modeles") / "v2" / "meilleur"
 
-PHRASES_ENTRAINEMENT = 20000
+# Defaut : TOUT le train (140 880). Pour un essai reduit : --phrases 20000.
+PHRASES_ENTRAINEMENT = None
 LR_CRF = 1e-3
 NB = len(LABELS)
 
@@ -318,7 +319,8 @@ def principal():
     parser = argparse.ArgumentParser(description="V3 : V2 affine + couche CRF.")
     parser.add_argument("--subset", type=int, default=None)
     parser.add_argument("--phrases", type=int, default=PHRASES_ENTRAINEMENT,
-                        help="phrases du train gardees pour l'essai complet, comme V1 et V2")
+                        help="phrases du train ; defaut = tout le train (140 880). "
+                             "Exemple reduit : --phrases 20000")
     parser.add_argument("--epochs", type=int, default=EPOCHS)
     parser.add_argument("--batch", type=int, default=BATCH)
     parser.add_argument("--accum", type=int, default=ACCUM)
@@ -390,7 +392,8 @@ def principal():
     if mise_au_point:
         n_train = n_val = args.subset
     else:
-        n_train = min(args.phrases, len(jeu["train"]))
+        n_train = (len(jeu["train"]) if args.phrases is None
+                   else min(args.phrases, len(jeu["train"])))
         n_val = len(jeu["validation"])
     sel_train = selectionner(len(jeu["train"]), n_train, args.graine)
     sel_val = selectionner(len(jeu["validation"]), n_val, args.graine)

@@ -19,6 +19,7 @@ Repartition du travail, actee avec la fiche :
 
 Usage :
     python v1_baseline.py --subset 500    # mise au point, n'ecrit JAMAIS pred_v1.json
+    python v1_baseline.py                 # essai complet : tout le train, test lu une seule fois
     python v1_baseline.py                 # essai complet sur GPU, ecrit resultats/pred_v1.json
 """
 
@@ -39,14 +40,11 @@ from labels import NOMS
 from prepare import (aligner, collation_batch, encoder, tokenizer_rapide,
                      tri_par_longueur, verifier_effectifs)
 
-# Pourquoi 20 000 phrases et pas tout le train : le train compte 140 880 phrases et
-# 3 404 593 mots, chaque mot devant devenir un vecteur de 768 nombres. En float32 cela
-# ferait 9,79 Go pour tout le train, qu'un solveur lbfgs recopierait en float64 (19,6 Go)
-# avant meme son espace de travail. 20 000 phrases (14,2 % du train, 482 889 mots comptes
-# le 16/12) tiennent en 0,69 Go sur disque et se relisent par morceaux : la tete voit quand
-# meme pres de 480 000 etiquettes, assez pour un niveau de comparaison credible, et le mur
-# GPU tombe a quelques minutes au lieu de plusieurs heures.
-PHRASES_ENTRAINEMENT = 20_000
+# Defaut : TOUT le train (140 880 phrases). Les vecteurs restent en float16 sur disque,
+# lus par lots de PHRASES_PAR_FICHIER : la tete SGD ne charge jamais tout en RAM d'un coup.
+# Pour un essai reduit (protocole historique a 20 000) : --phrases 20000.
+# None = len(jeu["train"]) a l'execution.
+PHRASES_ENTRAINEMENT = None
 
 DIM = 768                    # taille de sortie de almanach/camembert-base, mesuree le 16/12
 PHRASES_PAR_FICHIER = 2000   # un lot .npy = 0,07 Go : recalculable isolement apres une coupure
@@ -461,7 +459,8 @@ def principal():
                     help="mode mise au point : N phrases de validation + N du train, "
                          "sans lire le split test ni ecrire pred_v1.json")
     ap.add_argument("--phrases", type=int, default=PHRASES_ENTRAINEMENT,
-                    help="phrases du train utilisees pour regler la tete (essai complet)")
+                    help="phrases du train pour regler la tete ; defaut = tout le train "
+                         "(140 880). Exemple reduit : --phrases 20000")
     ap.add_argument("--workdir", type=Path, default=None,
                     help="dossier des lots .npy (sinon $PROJET_DIR/v1, sinon cache/v1)")
     ap.add_argument("--batch", type=int, default=LOT_DEFAUT,
@@ -509,7 +508,12 @@ def principal():
     repertoire = dossier_travail(args.workdir)
     print(f"[cache] lots .npy ranges dans {repertoire.resolve()}")
 
-    n = args.subset if mise_a_u_point else args.phrases
+    if mise_a_u_point:
+        n = args.subset
+    elif args.phrases is None:
+        n = len(jeu["train"])
+    else:
+        n = args.phrases
     n_val = args.subset if mise_a_u_point else len(jeu["validation"])
     sel_train = selectionner(jeu, "train", n, graine)
     sel_val = selectionner(jeu, "validation", n_val, graine)

@@ -11,8 +11,8 @@ le test.
 
 Usage :
     python v2_finetune.py --subset 200 --epochs 1
-    python v2_finetune.py --phrases 20000 --epochs 3 ^
-        --output_dir /content/drive/MyDrive/ner-multinerd/modeles/v2
+    python v2_finetune.py --epochs 3 --output_dir modeles/v2_complet
+        # defaut : tout le train (140 880) ; test lu une seule fois apres le gel
     python v2_finetune.py --resume .../dernier --output_dir ...
 
 L'essai complet exige un GPU : 0,44 Go de poids + 0,44 Go de gradients + 0,89 Go
@@ -49,10 +49,9 @@ WEIGHT_DECAY = 0.01
 BATCH = 16
 ACCUM = 2
 EPOCHS = 3
-# 20 000 phrases : le meme echantillon que V1, pour que les deux versions apprennent
-# sur un volume comparable. Le 18/12, la machine locale (15,6 Go de RAM, 3 Go libres) a
-# echoue d'allouer les etats d'AdamW : ce script exige un GPU, il ne se lance pas sur CPU.
-PHRASES_ENTRAINEMENT = 20000
+# Defaut : TOUT le train (140 880). Pour un essai reduit : --phrases 20000.
+# Le 18/12, la machine locale (15,6 Go de RAM) a refuse AdamW : GPU obligatoire (Kaggle T4).
+PHRASES_ENTRAINEMENT = None
 
 
 def selectionner(total, nb, graine):
@@ -253,7 +252,8 @@ def principal():
     parser = argparse.ArgumentParser(description="V2 : fine-tuning CamemBERT pour la NER.")
     parser.add_argument("--subset", type=int, default=None)
     parser.add_argument("--phrases", type=int, default=PHRASES_ENTRAINEMENT,
-                        help="phrases du train utilisees par l'essai complet")
+                        help="phrases du train ; defaut = tout le train (140 880). "
+                             "Exemple reduit : --phrases 20000")
     parser.add_argument("--epochs", type=int, default=EPOCHS)
     parser.add_argument("--batch", type=int, default=BATCH)
     parser.add_argument("--accum", type=int, default=ACCUM)
@@ -307,7 +307,8 @@ def principal():
     if mise_au_point:
         n_train = n_val = args.subset
     else:
-        n_train = min(args.phrases, len(jeu["train"]))
+        n_train = (len(jeu["train"]) if args.phrases is None
+                   else min(args.phrases, len(jeu["train"])))
         n_val = len(jeu["validation"])
     sel_train = selectionner(len(jeu["train"]), n_train, args.graine)
     sel_val = selectionner(len(jeu["validation"]), n_val, args.graine)
