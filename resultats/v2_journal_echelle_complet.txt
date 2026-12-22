@@ -1,0 +1,17 @@
+[materiel] cuda fp16=True batch=16 accum=2 effectif=32 lr=3e-05 graine=1
+[memoire] 110.6 M parametres : 0.44 Go de poids + 0.44 Go de gradients + 0.89 Go d'etat AdamW = 1.77 Go, plus les activations de 16 phrases x 128 sous-mots
+[donnees] train 140880 phrases, validation 17610 phrases, test non lu
+[garde] les poids iraient dans modeles/v2_complet, hors Google Drive : une coupure Colab efface /content et les trois epoques sont perdues. Relance avec --output_dir /content/drive/MyDrive/ner-multinerd/modeles/v2.
+[epoque] 1/3 perte 0.2080 F1 micro validation 0.8913
+[meilleur] epoque 1 F1 micro validation 0.8913 sauve dans modeles/v2_complet/meilleur
+[epoque] 2/3 perte 0.0348 F1 micro validation 0.9084
+[meilleur] epoque 2 F1 micro validation 0.9084 sauve dans modeles/v2_complet/meilleur
+[epoque] 3/3 perte 0.0250 F1 micro validation 0.9115
+[meilleur] epoque 3 F1 micro validation 0.9115 sauve dans modeles/v2_complet/meilleur
+[phase] entrainement : 2143.6 s
+[reglage] meilleur F1 micro validation 0.9115, choisi sans lire le test
+[gel] meilleur modele choisi sur la validation seule : le split test n'a pas encore ete lu
+[test] premiere et unique lecture des colonnes du split test, apres le gel
+[test] utilise UNE fois : 17695 phrases predites, 546 mots rognes passes a O dans 27 phrases, resultats/pred_v2.json ecrit en 13717403 octets
+[test] aucun F1 n'est affiche ici : la mesure se fait avec python eval.py resultats/pred_v2.json
+[v2] termine, meilleur modele dans modeles/v2_complet/meilleur
