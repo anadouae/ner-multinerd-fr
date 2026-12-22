@@ -96,17 +96,16 @@ Le quota GPU Colab a été refusé le 19/12. Le repli utilisé ensuite est Kaggl
 
 ## Les branches
 
-Dépôt `anadouae/ner-multinerd-fr`. Branche de travail : `v3`, commit
-`1051473` (« Defaut train : tout le corpus (140 880), plus le raccourci 20 000 »),
-aligné sur `origin/v3` le 22/12.
+Dépôt `anadouae/ner-multinerd-fr`. Branche de travail : `v3`.
+Elle contient le code de V1, V2 et V3. Les branches `v1` et `v2` gardent
+l'état de ces étapes. La branche à cloner pour le travail actuel est `v3`.
 
 | Branche | Rôle |
 |---|---|
 | `main` | version stable |
 | `v1` | CamemBERT gelé + régression logistique |
 | `v2` | fine-tuning |
-| `v3` | couche CRF, et l'échelle sur tout le train |
-| `eval`, `app` | phases d'Aymane, puis la démo |
+| `v3` | couche CRF, évaluation, et l'échelle sur tout le train |
 
 Les poids, les `pred_*.json` et les CSV d'erreurs nommés `erreurs_*.csv` ne
 sont dans aucune branche.
@@ -168,8 +167,7 @@ Sur le poste, `modeles/v2/meilleur` contient encore le V2 à 20 000 phrases
 json, sans `model.safetensors`. Les poids de l'échelle sur tout le train ne
 sont pas sur le poste.
 
-Le lien de partage Drive pour Aymane n'est pas encore écrit ici : le dossier
-n'a pas été confirmé comme partagé.
+Aymane reçoit le zip `A_DONNER_A_AYMANE.zip`. Il n'a pas besoin du Drive.
 
 ## Où sont les réglages
 
