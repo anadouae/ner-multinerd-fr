@@ -246,3 +246,23 @@ Effet : README aligné sur ces mesures. Les notes 0,762 / 0,831 / 0,880 et 0,911
 Quoi : quatre limites sont écrites dans `README.md` et `PASSATION.md`. (1) Dates : le type TIME reconnaît parfois une année seule — « Elle est née en 1867. » a donné `1867` = `B-TIME`, « La réunion aura lieu en mars 2024. » a donné `2024` = `B-TIME` et `mars` = `O` — mais pas la date complète « 14 juillet 1789 », restée toute en `O`. Dans le train, mots de 4 chiffres entre 1000 et 2099 : 32 047 années sur 49 801 sont O et 16 557 TIME ; 1 738 dates complètes sur 2 055 sont entièrement O. Dans la validation : 3 632 années sur 6 275 sont O et 2 594 TIME ; 102 dates complètes sur 124 sont entièrement O. (2) Majuscules : exemple isolé, pas un résultat — « emmanuel macron » et « lyon » ne sont pas reconnus, « Emmanuel Macron » et « Lyon » le sont. (3) Domaine : entraînement sur Wikipédia et Wikinews, textes familiers ou avec fautes moins bien traités. (4) Troncature à 128 sous-mots : un mot rogné reçoit O ; chiffres de `resultats/troncatures.txt`, train 2 927 mots perdus dont 242 étiquettes d’entité, validation 424 mots perdus dont 13 étiquettes.
 Pourquoi : la démo du 22/12 a montré ces manques sur des phrases tapées. Les comptes du corpus disent que beaucoup d’années et de dates complètes sont annotées O : le modèle a appris ces annotations. Ces comptes portent sur le train et la validation, jamais sur le test.
 Effet : la page de démo demande d’écrire les noms propres avec une majuscule. Aucun score nouveau n’est tiré de ces exemples isolés.
+
+## 2026-12-22 — La recherche normalise la casse et les espaces
+Quoi : la recherche et le regroupement de la veille comparent une forme normalisée : minuscules, espaces multiples réduits à un seul. La forme d'origine reste affichée.
+Pourquoi : « Varsovie » et « varsovie » doivent se retrouver sans changer le texte montré.
+Effet : la fonction `normaliser` de `app.py` est la seule règle de comparaison.
+
+## 2026-12-22 — Le cache de prédiction a pour clé le texte de la phrase
+Quoi : une phrase déjà prédite est relue dans un cache en mémoire. La console écrit `cache : N succès / M appels`.
+Pourquoi : la recherche et la veille relisent les mêmes phrases. Sans cache, le modèle serait rappelé pour rien.
+Effet : le cache vit seulement pendant l'exécution de la démo. Il n'est pas écrit sur disque.
+
+## 2026-12-22 — Les couleurs des types sont un seul dictionnaire
+Quoi : `COULEURS` dans `app.py` sert au surlignage de l'extraction et aux barres de la veille.
+Pourquoi : un type doit avoir la même couleur dans les deux onglets.
+Effet : changer une couleur se fait à un seul endroit.
+
+## 2026-12-22 — Les poids V3 de la démo restent sur E:
+Quoi : la démo du 22/12 au soir charge `E:\poids_v3_echelle_complet`. Les caches Gradio, Hugging Face et les fichiers temporaires vont aussi sur E:.
+Pourquoi : le disque C: n'avait pas la place pour `model.safetensors` (440 244 732 o) et ses caches. Les poids restent hors Git.
+Effet : le lancement passe `--poids`. La copie Drive n'est pas confirmée. Hugging Face n'a pas reçu le modèle : la phase D n'est pas faite.

@@ -57,8 +57,8 @@ python v2_finetune.py --subset 200 --epochs 1   # mise au point V2, GPU ; ne lit
 python v2_finetune.py --epochs 3 --output_dir modeles/v2_complet
 python v3_crf.py --subset 200 --epochs 1   # mise au point V3, GPU ; ne lit jamais le test
 python v3_crf.py --epochs 3 --depart modeles/v2_complet/meilleur --output_dir modeles/v3_echelle_complet
-python app.py --test # une phrase de exemples.json, sans serveur
-python app.py        # démo Gradio
+python app.py --poids CHEMIN --modele v3 --test   # une phrase de contrôle, sans serveur
+python app.py --poids CHEMIN --modele v3         # démo Gradio, port 7860
 ```
 
 V3 doit partir du V2 entraîné sur le **même** volume. Le départ par défaut de
@@ -96,16 +96,19 @@ Le quota GPU Colab a été refusé le 19/12. Le repli utilisé ensuite est Kaggl
 
 ## Les branches
 
-Dépôt `anadouae/ner-multinerd-fr`. Branche de travail : `v3`.
-Elle contient le code de V1, V2 et V3. Les branches `v1` et `v2` gardent
-l'état de ces étapes. La branche à cloner pour le travail actuel est `v3`.
+Dépôt `anadouae/ner-multinerd-fr`. La démo et les livrables de passation
+sont sur la branche locale `app`. Les branches `v1`, `v2` et `v3` gardent
+l'état de ces étapes. Au 22/12 au soir, `app` et `data` ne sont pas encore
+sur GitHub : le push reste à faire à la main.
 
 | Branche | Rôle |
 |---|---|
 | `main` | version stable |
+| `data` | branche locale ancienne ; dernier commit : `compter_types.py` |
 | `v1` | CamemBERT gelé + régression logistique |
 | `v2` | fine-tuning |
 | `v3` | couche CRF, évaluation, et l'échelle sur tout le train |
+| `app` | démo Gradio, limites, design, passation |
 
 Les poids, les `pred_*.json` et les CSV d'erreurs nommés `erreurs_*.csv` ne
 sont dans aucune branche.
@@ -163,9 +166,19 @@ toujours privé, non remplacé. L'essai V3 à 20 000 phrases reste dans
 [`douaeelassal/ner-poids-v3`](https://www.kaggle.com/datasets/douaeelassal/ner-poids-v3).
 
 Sur le poste, `modeles/v2/meilleur` contient encore le V2 à 20 000 phrases
-(`model.safetensors` présent). `modeles/v3/meilleur` contient `crf.pt` et les
-json, sans `model.safetensors`. Les poids de l'échelle sur tout le train ne
-sont pas sur le poste.
+(`model.safetensors` présent). Ce n'est pas le V2 du 22/12. `modeles/v3/meilleur`
+contient `crf.pt` et les json, sans `model.safetensors`.
+
+## Où sont les poids de la démo
+
+| Endroit | État constaté le 22/12 au soir |
+|---|---|
+| `E:\poids_v3_echelle_complet` | poids V3 du 22/12 utilisés par la démo : `model.safetensors` 440 244 732 o, `config.json`, `tokenizer.json`, `tokenizer_config.json`, `crf.pt` 6 013 o, `etat.json` |
+| Google Drive | copie des poids du 22/12 non confirmée |
+| Kaggle | Datasets privés `ner-poids-v1-echelle-complet`, `ner-poids-v2-echelle-complet`, `ner-poids-v3-echelle-complet` |
+| Hugging Face | modèle et Space non publiés : la phase D n'est pas faite |
+
+Les poids V2 du 22/12 ne sont pas sur le poste. La démo locale tourne sur le V3.
 
 Aymane reçoit le zip `A_DONNER_A_AYMANE.zip`. Il n'a pas besoin du Drive.
 
@@ -323,17 +336,31 @@ n'est pas recopié ici : il décrit l'essai du 21/12, pas l'échelle retenue.
 
 ## Démo
 
-Dernier contrôle écrit : 21/12, poids V3 masqués à 20 000 phrases, empreinte
-`83273624c0b031dc29511fa929fe3d9d1e14786490d0e64ba969d18fb89d5c3f`,
-4 phrases sur 8 identiques à l'annotation. Ce contrôle ne porte pas sur les
-poids du 22/12.
+Lancement sur le poste, poids V3 hors Git :
 
-La démo sur les poids de l'échelle retenue n'a pas été rejouée sur le poste :
-`modeles/v3/meilleur` n'a pas de `model.safetensors`, et ces poids sont dans
-le Dataset privé `ner-poids-v3-echelle-complet`. `app.py` déclare la voie V3
-chargeable dès que `config.json` et `crf.pt` sont là ; sur ce poste, ce
-dossier est incomplet. Ne pas citer un nouveau 4/8 avant un contrôle sur les
-poids du 22/12.
+```bash
+python app.py --poids E:\poids_v3_echelle_complet --modele v3 --port 7860
+```
+
+La page s'ouvre sur `http://127.0.0.1:7860`. Quatre onglets :
+
+- Extraction : une phrase, surlignage, tableau `entite`, `type`, `debut`, `fin`, export CSV, anonymisation.
+- Recherche : plusieurs fichiers `.txt`, une entité, tableau `document`, `phrase`, `type`.
+- Veille : comptage des entités et graphique des 10 plus citées.
+- Export JSON : texte et entités, accents conservés.
+
+Contrôle rejoué le 22/12 au soir sur la démo V3, après le design. Ce ne sont
+pas des scores. « Marie Curie est née à Varsovie en 1867. » a donné
+`Marie Curie` = PER aux positions 0–11 et `Varsovie` = LOC aux positions 22–30.
+`1867` n'est pas sorti. « Elle est née en 1867. » a donné `1867` = TIME.
+« C'est Pierre qui parle. » a donné `Pierre` = MYTH.
+
+Le bouton Analyser écrit déjà le fichier CSV. Le bouton Exporter CSV le
+réécrit. Les positions sont des indices de caractères, fin exclue.
+
+L'ancien contrôle 4 phrases sur 8 du 21/12 portait sur les poids V3 à
+20 000 phrases. Il ne décrit pas les poids du 22/12. Aucun nouveau 4/8 n'a
+été mesuré.
 
 `resultats/demo_phrase_plan.txt` reste la sortie du 19/12 sur les poids V2.
 
