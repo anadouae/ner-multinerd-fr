@@ -293,7 +293,8 @@ def construire(poids, modele):
         title="NER MultiNERD fr",
         description=(
             "Le modele lit le texte phrase par phrase. Les positions sont des indices "
-            "de caracteres, fin exclue. Un mot au-dela de 128 sous-mots recoit O."
+            "de caracteres, fin exclue. Un mot au-dela de 128 sous-mots recoit O. "
+            "Écris les noms propres avec une majuscule."
         ),
     )
 
