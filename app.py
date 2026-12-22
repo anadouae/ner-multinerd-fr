@@ -1,8 +1,9 @@
-"""Demo Gradio : un texte entre, les entites sortent avec leur position.
+"""Demo Gradio : extraction, recherche, veille et export JSON.
 
 Le texte est coupe en phrases, chaque phrase en mots, puis le modele predit
 une etiquette BIO par mot. Les mots au-dela de 128 sous-mots recoivent O.
 Les positions sont des indices de caracteres dans le texte d'origine, fin exclue.
+Les couleurs des types sont dans COULEURS, partagees par le surlignage et la veille.
 
 Usage :
     python app.py --poids CHEMIN --modele v3
@@ -11,9 +12,12 @@ Usage :
 """
 
 import argparse
+import csv
+import json
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 RACINE = Path(os.environ.get("PROJET_DIR", Path(__file__).resolve().parent))
@@ -22,6 +26,34 @@ if str(RACINE) not in sys.path:
 
 MOT = re.compile(r"[\w]+(?:[-'’,.][\w]+)*['’]?|[-'’]|[^\w\s]")
 SRC = None
+CACHE = {}
+CACHE_SUCCES = 0
+CACHE_APPELS = 0
+
+# Un seul dictionnaire : surlignage de l'onglet 1 et barres de l'onglet 3.
+COULEURS = {
+    "PER": "#4e79a7",
+    "ORG": "#f28e2b",
+    "LOC": "#59a14f",
+    "ANIM": "#e15759",
+    "BIO": "#76b7b2",
+    "CEL": "#edc948",
+    "DIS": "#b07aa1",
+    "EVE": "#ff9da7",
+    "FOOD": "#9c755f",
+    "INST": "#bab0ac",
+    "MEDIA": "#86bcb6",
+    "MYTH": "#8cd17d",
+    "PLANT": "#b6992d",
+    "TIME": "#499894",
+    "VEHI": "#d37295",
+}
+
+NOTE = (
+    "Écris les noms propres avec une majuscule. "
+    "Les dates complètes, comme 14 juillet 1789, sont souvent non reconnues. "
+    "Le modèle a été entraîné sur Wikipédia et Wikinews."
+)
 
 
 def phrases(texte):
@@ -152,6 +184,20 @@ def predire_mots(src, mots):
     return etiquettes, int(lot["rognes"][0])
 
 
+def predire_phrase(src, phrase, mots):
+    """Predit une phrase. La cle du cache est le texte de la phrase."""
+    global CACHE_SUCCES, CACHE_APPELS
+    CACHE_APPELS += 1
+    if phrase in CACHE:
+        CACHE_SUCCES += 1
+        etiquettes, rognes = CACHE[phrase]
+    else:
+        etiquettes, rognes = predire_mots(src, mots)
+        CACHE[phrase] = (list(etiquettes), rognes)
+    print(f"cache : {CACHE_SUCCES} succès / {CACHE_APPELS} appels")
+    return etiquettes, rognes
+
+
 def entites_phrase(texte, mots, spans, etiquettes):
     """Regroupe B-/I- . debut et fin sont des indices du texte d'origine, fin exclue."""
     trouvees, alertes = [], []
@@ -190,18 +236,23 @@ def analyser(texte, poids, modele):
             "rognes": 0,
             "alertes": [],
             "lignes": [],
+            "phrases": [],
         }
     src = charger(poids, modele)
-    entites, alertes, lignes, rognes = [], [], [], 0
+    entites, alertes, lignes, rognes, phrases_lues = [], [], [], 0, []
     for decalage, phrase in phrases(texte):
         mots, spans = mots_positions(phrase, decalage)
-        etiquettes, n_rognes = predire_mots(src, mots)
+        etiquettes, n_rognes = predire_phrase(src, phrase, mots)
         rognes += n_rognes
         for mot, (debut, fin), etiquette in zip(mots, spans, etiquettes):
             lignes.append((mot, etiquette, debut, fin))
         trouvees, alertes_phrase = entites_phrase(texte, mots, spans, etiquettes)
+        for entite in trouvees:
+            entite["phrase"] = phrase.strip()
         entites.extend(trouvees)
         alertes.extend(alertes_phrase)
+        phrases_lues.append(phrase)
+    controler_positions(texte, entites)
     return {
         "vide": False,
         "message": "",
@@ -209,6 +260,7 @@ def analyser(texte, poids, modele):
         "rognes": rognes,
         "alertes": alertes,
         "lignes": lignes,
+        "phrases": phrases_lues,
     }
 
 
@@ -242,12 +294,210 @@ def controler_positions(texte, entites):
             )
 
 
-def reponse(texte, poids, modele):
-    resultat = analyser(texte, poids, modele)
+def normaliser(texte):
+    """Minuscules et espaces nettoyes. La forme d'origine reste affichee ailleurs."""
+    return " ".join((texte or "").lower().split())
+
+
+def dossier_temporaire():
+    return Path(tempfile.gettempdir())
+
+
+def ecrire_csv(entites):
+    chemin = dossier_temporaire() / "extraction_entites.csv"
+    with chemin.open("w", encoding="utf-8-sig", newline="") as fichier:
+        plume = csv.writer(fichier)
+        plume.writerow(["entite", "type", "debut", "fin"])
+        for entite in entites:
+            plume.writerow([entite["texte"], entite["type"], entite["debut"], entite["fin"]])
+    return str(chemin)
+
+
+def export_json(texte, entites):
+    paquet = {
+        "texte": texte,
+        "entites": [
+            {
+                "texte": entite["texte"],
+                "type": entite["type"],
+                "debut": entite["debut"],
+                "fin": entite["fin"],
+            }
+            for entite in entites
+        ],
+    }
+    return json.dumps(paquet, ensure_ascii=False, indent=2)
+
+
+def ecrire_json(texte, entites):
+    chemin = dossier_temporaire() / "extraction_entites.json"
+    chemin.write_text(export_json(texte, entites), encoding="utf-8")
+    return str(chemin)
+
+
+def anonymiser(texte, entites):
+    """Remplace chaque entite par [TYPE], en partant de la fin."""
+    sortie = texte
+    for entite in sorted(entites, key=lambda e: e["debut"], reverse=True):
+        sortie = sortie[:entite["debut"]] + "[" + entite["type"] + "]" + sortie[entite["fin"]:]
+    return sortie
+
+
+def chemin_fichier(fichier):
+    if fichier is None:
+        return None
+    if isinstance(fichier, (str, Path)):
+        return Path(fichier)
+    nom = getattr(fichier, "name", None)
+    return Path(nom) if nom else None
+
+
+def lire_texte_fichier(chemin):
+    brut = chemin.read_bytes()
+    try:
+        return brut.decode("utf-8"), "utf-8"
+    except UnicodeDecodeError:
+        return brut.decode("latin-1"), "latin-1"
+
+
+def noms_documents(chemins):
+    """Garde le nom du fichier. Si deux fichiers ont le meme nom, ajoute un numero."""
+    vus = {}
+    noms = []
+    for chemin in chemins:
+        base = chemin.name
+        vus[base] = vus.get(base, 0) + 1
+        noms.append(base if vus[base] == 1 else f"{base} ({vus[base]})")
+    return noms
+
+
+def lire_documents(fichiers):
+    """Lit plusieurs .txt. Retourne (documents, messages)."""
+    if not fichiers:
+        return [], ["Aucun fichier n'est chargé."]
+    chemins = []
+    for fichier in fichiers:
+        chemin = chemin_fichier(fichier)
+        if chemin is not None and chemin.exists():
+            chemins.append(chemin)
+    if not chemins:
+        return [], ["Aucun fichier n'est chargé."]
+    messages = []
+    if len(chemins) >= 5:
+        messages.append(f"Analyse de {len(chemins)} fichiers en cours. Cela peut prendre un moment.")
+        print(messages[-1])
+    documents = []
+    for nom, chemin in zip(noms_documents(chemins), chemins):
+        texte, encodage = lire_texte_fichier(chemin)
+        if encodage != "utf-8":
+            messages.append(f"{nom} n'est pas en UTF-8. Lecture faite en latin-1.")
+        if not texte.strip():
+            messages.append(f"{nom} est vide.")
+            continue
+        documents.append({"nom": nom, "texte": texte, "encodage": encodage})
+    return documents, messages
+
+
+def indexer(documents, poids, modele):
+    """Index {entite normalisee: [(document, phrase, type, forme d'origine)]}."""
+    index = {}
+    for document in documents:
+        resultat = analyser(document["texte"], poids, modele)
+        for entite in resultat["entites"]:
+            cle = normaliser(entite["texte"])
+            index.setdefault(cle, []).append((
+                document["nom"],
+                entite["phrase"],
+                entite["type"],
+                entite["texte"],
+            ))
+    return index
+
+
+def chercher(index, requete, contient):
+    cle = normaliser(requete)
+    if not cle:
+        return [], "Ecris une entité à chercher."
+    lignes = []
+    formes = []
+    for nom, entrees in index.items():
+        if (contient and cle in nom) or ((not contient) and cle == nom):
+            for document, phrase, type_, forme in entrees:
+                lignes.append([document, phrase, type_])
+                formes.append(forme)
+    if not lignes:
+        return [], "Aucune phrase ne contient cette entité."
+    return lignes, "Forme trouvée : " + ", ".join(dict.fromkeys(formes))
+
+
+def compter_veille(documents, poids, modele):
+    """Compte les entites. Le regroupement utilise la forme normalisee."""
+    comptes = {}
+    for document in documents:
+        resultat = analyser(document["texte"], poids, modele)
+        vus_ici = set()
+        for entite in resultat["entites"]:
+            cle = (normaliser(entite["texte"]), entite["type"])
+            if cle not in comptes:
+                comptes[cle] = {
+                    "forme": entite["texte"],
+                    "type": entite["type"],
+                    "occurrences": 0,
+                    "documents": set(),
+                }
+            comptes[cle]["occurrences"] += 1
+            comptes[cle]["documents"].add(document["nom"])
+            vus_ici.add(cle)
+    lignes = []
+    for item in comptes.values():
+        lignes.append([
+            item["forme"],
+            item["type"],
+            item["occurrences"],
+            len(item["documents"]),
+        ])
+    lignes.sort(key=lambda ligne: (-ligne[2], ligne[0]))
+    return lignes
+
+
+def graphique_veille(lignes):
+    """Barres des 10 entites les plus citees, une couleur par type, avec legende."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
+
+    top = lignes[:10]
+    figure, ax = plt.subplots(figsize=(8, 4.2))
+    if not top:
+        ax.set_axis_off()
+        ax.set_title("Aucune entité à afficher")
+        figure.tight_layout()
+        return figure
+    noms = [ligne[0] for ligne in top][::-1]
+    valeurs = [ligne[2] for ligne in top][::-1]
+    couleurs = [COULEURS.get(ligne[1], "#bab0ac") for ligne in top][::-1]
+    ax.barh(noms, valeurs, color=couleurs)
+    ax.set_xlabel("Occurrences")
+    presents = []
+    for ligne in top:
+        if ligne[1] not in presents:
+            presents.append(ligne[1])
+    ax.legend(
+        handles=[Patch(facecolor=COULEURS.get(type_, "#bab0ac"), label=type_) for type_ in presents],
+        title="Type",
+    )
+    figure.tight_layout()
+    return figure
+
+
+def note_analyse(resultat):
     if resultat["vide"]:
-        return [("", None)], [], resultat["message"]
-    controler_positions(texte or "", resultat["entites"])
-    note = f"{len(resultat['entites'])} entite(s)."
+        return resultat["message"]
+    if not resultat["entites"]:
+        note = "Aucune entite dans ce texte."
+    else:
+        note = f"{len(resultat['entites'])} entite(s)."
     if resultat["rognes"]:
         note += (
             f" Fenetre de 128 sous-mots : {resultat['rognes']} mot(s) "
@@ -255,14 +505,7 @@ def reponse(texte, poids, modele):
         )
     if resultat["alertes"]:
         note += " " + " ".join(resultat["alertes"])
-    if not resultat["entites"]:
-        note = "Aucune entite dans ce texte."
-        if resultat["rognes"]:
-            note += (
-                f" Fenetre de 128 sous-mots : {resultat['rognes']} mot(s) "
-                "hors fenetre, etiquetes O."
-            )
-    return surligner(texte, resultat["entites"]), tableau(resultat["entites"]), note
+    return note
 
 
 def construire(poids, modele):
@@ -275,28 +518,114 @@ def construire(poids, modele):
             '  PowerShell : $env:NO_PROXY="localhost,127.0.0.1"; python app.py --poids CHEMIN --modele v3'
         ) from exc
 
-    def predire(texte):
-        return reponse(texte, poids, modele)
+    def extraire(texte):
+        resultat = analyser(texte, poids, modele)
+        if resultat["vide"]:
+            return [("", None)], [], resultat["message"], None, ""
+        return (
+            surligner(texte, resultat["entites"]),
+            tableau(resultat["entites"]),
+            note_analyse(resultat),
+            ecrire_csv(resultat["entites"]),
+            "",
+        )
 
-    return gr.Interface(
-        fn=predire,
-        inputs=gr.Textbox(lines=4, label="Texte", placeholder="Ecris un texte en francais..."),
-        outputs=[
-            gr.HighlightedText(show_legend=True, label="Entites detectees"),
-            gr.Dataframe(
-                headers=["entite", "type", "debut", "fin"],
-                label="Entites et positions",
-                interactive=False,
-            ),
-            gr.Markdown(label="Detail"),
-        ],
-        title="NER MultiNERD fr",
-        description=(
-            "Le modele lit le texte phrase par phrase. Les positions sont des indices "
-            "de caracteres, fin exclue. Un mot au-dela de 128 sous-mots recoit O. "
-            "Écris les noms propres avec une majuscule."
-        ),
-    )
+    def faire_csv(texte):
+        resultat = analyser(texte or "", poids, modele)
+        if resultat["vide"]:
+            return None
+        return ecrire_csv(resultat["entites"])
+
+    def faire_anonyme(texte):
+        resultat = analyser(texte or "", poids, modele)
+        if resultat["vide"]:
+            return resultat["message"]
+        return anonymiser(texte, resultat["entites"])
+
+    def faire_recherche(fichiers, requete, contient):
+        documents, messages = lire_documents(fichiers)
+        if not documents and messages == ["Aucun fichier n'est chargé."]:
+            return [], messages[0]
+        if not documents:
+            return [], " ".join(messages) if messages else "Aucun fichier n'est chargé."
+        index = indexer(documents, poids, modele)
+        lignes, message = chercher(index, requete, bool(contient))
+        if messages:
+            message = " ".join(messages) + " " + message
+        return lignes, message
+
+    def faire_veille(fichiers):
+        documents, messages = lire_documents(fichiers)
+        if not documents:
+            vide = graphique_veille([])
+            return vide, [], " ".join(messages) if messages else "Aucun fichier n'est chargé."
+        lignes = compter_veille(documents, poids, modele)
+        message = " ".join(messages) if messages else f"{len(lignes)} entité(s) comptée(s)."
+        if not lignes:
+            message = (message + " Aucune entité trouvée.").strip()
+        return graphique_veille(lignes), lignes, message
+
+    def faire_json(texte):
+        resultat = analyser(texte or "", poids, modele)
+        if resultat["vide"]:
+            return resultat["message"], None
+        brut = export_json(texte, resultat["entites"])
+        return brut, ecrire_json(texte, resultat["entites"])
+
+    with gr.Blocks(title="NER MultiNERD fr") as page:
+        gr.Markdown("# NER MultiNERD fr")
+        gr.Markdown(NOTE)
+        with gr.Tabs():
+            with gr.Tab("Extraction"):
+                texte1 = gr.Textbox(lines=5, label="Texte")
+                analyser1 = gr.Button("Analyser")
+                surlignage = gr.HighlightedText(
+                    show_legend=True,
+                    label="Entites detectees",
+                    color_map=COULEURS,
+                )
+                table1 = gr.Dataframe(
+                    headers=["entite", "type", "debut", "fin"],
+                    label="Entites et positions",
+                    interactive=False,
+                )
+                detail1 = gr.Markdown()
+                csv_btn = gr.Button("Exporter CSV")
+                csv_fichier = gr.File(label="CSV")
+                anonyme_btn = gr.Button("Anonymiser")
+                anonyme_sortie = gr.Textbox(label="Texte anonymisé", lines=4)
+                analyser1.click(extraire, texte1, [surlignage, table1, detail1, csv_fichier, anonyme_sortie])
+                csv_btn.click(faire_csv, texte1, csv_fichier)
+                anonyme_btn.click(faire_anonyme, texte1, anonyme_sortie)
+            with gr.Tab("Recherche"):
+                fichiers2 = gr.File(label="Fichiers .txt", file_count="multiple", file_types=[".txt"])
+                requete = gr.Textbox(label="Entité")
+                contient = gr.Checkbox(label="contient", value=False)
+                chercher_btn = gr.Button("Chercher")
+                table2 = gr.Dataframe(
+                    headers=["document", "phrase", "type"],
+                    interactive=False,
+                )
+                detail2 = gr.Markdown()
+                chercher_btn.click(faire_recherche, [fichiers2, requete, contient], [table2, detail2])
+            with gr.Tab("Veille"):
+                fichiers3 = gr.File(label="Fichiers .txt", file_count="multiple", file_types=[".txt"])
+                veille_btn = gr.Button("Compter")
+                graphique = gr.Plot(label="10 entités les plus citées")
+                table3 = gr.Dataframe(
+                    headers=["entite", "type", "occurrences", "nombre de documents"],
+                    interactive=False,
+                )
+                detail3 = gr.Markdown()
+                veille_btn.click(faire_veille, fichiers3, [graphique, table3, detail3])
+            with gr.Tab("Export JSON"):
+                texte4 = gr.Textbox(lines=5, label="Texte")
+                json_btn = gr.Button("Exporter JSON")
+                json_sortie = gr.Textbox(label="JSON", lines=12)
+                json_fichier = gr.File(label="Fichier JSON")
+                json_btn.click(faire_json, texte4, [json_sortie, json_fichier])
+        gr.Markdown(f"Modèle chargé : {modele.upper()}  \nPoids : `{poids}`")
+    return page
 
 
 def principal():
@@ -319,11 +648,7 @@ def principal():
         print("[vide]", vide["message"])
         phrase = "Marie Curie est née à Varsovie en 1867."
         resultat = analyser(phrase, opt.poids, opt.modele)
-        controler_positions(phrase, resultat["entites"])
         print("[test] phrase :", phrase)
-        print("[test] source :", opt.modele, opt.poids)
-        for mot, etiquette, debut, fin in resultat["lignes"]:
-            print(f"  {mot}\t{etiquette}\t{debut}:{fin}")
         print("[test] entites :")
         for entite in resultat["entites"]:
             print(
@@ -331,10 +656,8 @@ def principal():
                 f"{entite['debut']}:{entite['fin']}\t"
                 f"extrait={phrase[entite['debut']:entite['fin']]}"
             )
-        print("[test] positions : OK")
-        long = "mot " * 200
-        resultat_long = analyser(long, opt.poids, opt.modele)
-        print("[test] texte long mots rognes :", resultat_long["rognes"])
+        print("[test] json :")
+        print(export_json(phrase, resultat["entites"]))
         return
 
     charger(opt.poids, opt.modele)
