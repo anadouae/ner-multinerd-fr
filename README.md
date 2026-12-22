@@ -96,22 +96,25 @@ Le quota GPU Colab a été refusé le 19/12. Le repli utilisé ensuite est Kaggl
 
 ## Les branches
 
-Dépôt `anadouae/ner-multinerd-fr`. La démo et les livrables de passation
-sont sur la branche locale `app`. Les branches `v1`, `v2` et `v3` gardent
-l'état de ces étapes. Au 22/12 au soir, `app` et `data` ne sont pas encore
-sur GitHub : le push reste à faire à la main.
+Dépôt `anadouae/ner-multinerd-fr`. La branche par défaut est `main`.
+`main` et `app` contiennent le projet complet au 22/12/2026.
+Aymane clone `main` :
+
+```bash
+git clone https://github.com/anadouae/ner-multinerd-fr.git
+```
 
 | Branche | Rôle |
 |---|---|
-| `main` | version stable |
-| `data` | branche locale ancienne ; dernier commit : `compter_types.py` |
+| `main` | projet complet, branche par défaut |
+| `data` | ancien état des données ; dernier commit : `compter_types.py : plus de chemin Windows, plus de chiffre recopie` |
 | `v1` | CamemBERT gelé + régression logistique |
 | `v2` | fine-tuning |
 | `v3` | couche CRF, évaluation, et l'échelle sur tout le train |
-| `app` | démo Gradio, limites, design, passation |
+| `app` | même contenu que `main` au 22/12/2026 |
 
 Les poids, les `pred_*.json` et les CSV d'erreurs nommés `erreurs_*.csv` ne
-sont dans aucune branche.
+sont dans aucune branche. Aymane reçoit aussi le zip des prédictions.
 
 ## Ce qui reste hors Git
 
