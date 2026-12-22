@@ -572,8 +572,9 @@ def construire(poids, modele):
         brut = export_json(texte, resultat["entites"])
         return brut, ecrire_json(texte, resultat["entites"])
 
-    with gr.Blocks(title="NER MultiNERD fr") as page:
-        gr.Markdown("# NER MultiNERD fr")
+    with gr.Blocks(title="Reconnaissance d'entités nommées en français") as page:
+        gr.Markdown("# Reconnaissance d'entités nommées en français")
+        gr.Markdown("Douae El Assal · Aymane El Ouazzani Touhami · ENSA Tétouan")
         gr.Markdown(NOTE)
         with gr.Tabs():
             with gr.Tab("Extraction"):
@@ -581,12 +582,12 @@ def construire(poids, modele):
                 analyser1 = gr.Button("Analyser")
                 surlignage = gr.HighlightedText(
                     show_legend=True,
-                    label="Entites detectees",
+                    label="Entités détectées",
                     color_map=COULEURS,
                 )
                 table1 = gr.Dataframe(
                     headers=["entite", "type", "debut", "fin"],
-                    label="Entites et positions",
+                    label="Entités et positions",
                     interactive=False,
                 )
                 detail1 = gr.Markdown()
@@ -662,7 +663,19 @@ def principal():
 
     charger(opt.poids, opt.modele)
     print(f"[demo] ouvrir http://127.0.0.1:{opt.port}")
-    construire(opt.poids, opt.modele).launch(server_name="127.0.0.1", server_port=opt.port)
+    import gradio as gr
+
+    theme = gr.themes.Soft(primary_hue="blue", neutral_hue="slate")
+    css = (
+        "body, .gradio-container { background: #f4f8fc !important; color: #16324f !important; }"
+        ".dark, .dark body, .dark .gradio-container { background: #f4f8fc !important; color: #16324f !important; }"
+    )
+    construire(opt.poids, opt.modele).launch(
+        server_name="127.0.0.1",
+        server_port=opt.port,
+        theme=theme,
+        css=css,
+    )
 
 
 if __name__ == "__main__":
