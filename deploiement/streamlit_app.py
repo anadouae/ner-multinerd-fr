@@ -6,12 +6,10 @@ Les positions sont des indices de caracteres, fin exclue.
 Le journal des requetes garde la longueur du texte, pas la phrase.
 """
 
-import json
 import os
 import sys
 import tempfile
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 
 import streamlit as st
@@ -42,22 +40,7 @@ from app import (  # noqa: E402
     tableau_colore,
     telecharger_poids,
 )
-
-
-def journaliser(action, longueur, n_entites, duree_ms, vide):
-    """Ecrit une ligne de journal. La phrase saisie n'est pas conservee."""
-    ligne = {
-        "quand": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "action": action,
-        "longueur": longueur,
-        "entites": n_entites,
-        "duree_ms": duree_ms,
-        "vide": vide,
-    }
-    print("[journal]", json.dumps(ligne, ensure_ascii=False), flush=True)
-    chemin = Path(tempfile.gettempdir()) / "journal_requetes.jsonl"
-    with chemin.open("a", encoding="utf-8") as fichier:
-        fichier.write(json.dumps(ligne, ensure_ascii=False) + "\n")
+from deploiement.journal import journaliser  # noqa: E402
 
 
 def dossier_poids():

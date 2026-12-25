@@ -68,6 +68,8 @@ python eval.py resultats/pred_v2_corrige.json
 python eval.py resultats/pred_v3_corrige.json
 python app.py --poids CHEMIN --modele v3 --test   # une phrase de contrôle, sans serveur
 python app.py --poids CHEMIN --modele v3         # démo Gradio, port 7860
+python deploiement/api.py                        # API REST, port 8000, NER_POIDS requis
+python -m pytest tests/test_api.py               # tests de l'API
 ```
 
 V3 doit partir du V2 entraîné sur le **même** volume. Le départ par défaut de
@@ -371,6 +373,36 @@ streamlit run deploiement/streamlit_app.py
 ```
 
 La page Streamlit s'ouvre sur `http://127.0.0.1:8501`. Sans `NER_POIDS`, elle tente le dépôt Hugging Face `douaeelassal/ner-multinerd-fr-v3`. Ce dépôt public n'est pas encore le V3 corrigé du 25/12.
+
+## API REST
+
+L'API charge le même V3. Elle refuse un texte vide, un texte de plus de 4 000 caractères, et les caractères de contrôle hors tabulation et retour à la ligne. Chaque requête écrit une ligne dans le journal : date, action, longueur, nombre d'entités, durée, statut. La phrase saisie n'est pas conservée.
+
+```powershell
+$env:NER_POIDS = "E:\ner_test_kaggle\modeles\meilleur_V3"
+$env:NER_JOURNAL = "E:\tmp\journal_requetes.jsonl"
+python deploiement/api.py
+```
+
+La page simple s'ouvre sur `http://127.0.0.1:8000`. L'analyse se fait par `POST /predire` avec `{"texte": "..."}`. L'état du service se lit sur `GET /sante`.
+
+Tests automatisés :
+
+```powershell
+$env:NER_POIDS = "E:\ner_test_kaggle\modeles\meilleur_V3"
+python -m pytest tests/test_api.py
+```
+
+## Docker
+
+Une seule commande, après avoir indiqué le dossier des poids :
+
+```powershell
+$env:NER_POIDS = "E:\ner_test_kaggle\modeles\meilleur_V3"
+docker compose up --build
+```
+
+L'API du conteneur s'ouvre sur `http://127.0.0.1:8000`. Les poids restent hors de l'image : le dossier `NER_POIDS` est monté en lecture seule dans `/poids`.
 
 Quatre onglets :
 
