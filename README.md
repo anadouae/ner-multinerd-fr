@@ -199,9 +199,9 @@ Aymane reçoit le zip `A_DONNER_A_AYMANE.zip`. Il n'a pas besoin du Drive.
 `config.yaml`. Une valeur changée = un essai différent. Le fichier
 `DECISIONS.md` explique chaque choix.
 
-Réglages de l'échelle du 22/12, lus dans les journaux : graine 1 ; V1 batch 32,
-2 passes, normalisation standard ; V2 et V3 batch 16, accumulation 2, 3 époques,
-lr 3e-5 ; V3 lr CRF 1e-3.
+Réglages retenus du 25/12 pour V2 et V3, lus dans `meilleur_V2/etat.json` et
+`meilleur_V3/etat.json` : batch 16, accumulation 2, lr 3e-5 ; V3 lr CRF 1e-3.
+V1 n'a pas été réentraîné : batch 32, 2 passes, normalisation standard. Graine 1.
 
 ## Qui fait quoi
 
