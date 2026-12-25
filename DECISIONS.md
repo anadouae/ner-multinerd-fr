@@ -281,3 +281,8 @@ Effet : V3 retenu reste l'epoque 5, pas l'epoque 7. V1 n'a pas ete reentraine. `
 Quoi : `deploiement/api.py` expose `POST /predire` et une page simple. L'API refuse un texte vide, plus de 4 000 caractères, ou un caractère de contrôle. Le journal garde la longueur, pas la phrase. `tests/test_api.py` rejoue ces refus et, si les poids sont là, la phrase Marie Curie. `docker compose up` lance l'API ; les poids sont montés, pas copiés dans l'image.
 Pourquoi : le sujet valorise Docker, la journalisation et un petit jeu de tests d'API. Gradio et Streamlit restent les démos locales.
 Effet : le lancement Docker demande `NER_POIDS`. Le dépôt Hugging Face public n'est toujours pas le V3 corrigé du 25/12.
+
+## 2026-12-25 — Le protocole d'Aymane nomme pred_v1_complet.json
+Quoi : `resultats/protocole_evaluation.txt` citait `pred_v1.json` pour V1, alors que la note du 25/12 a été rejouée sur `pred_v1_complet.json` (13 701 313 o, micro 0,774). Le README disait aussi que V1 n'avait pas été recalculé le 25/12.
+Pourquoi : l'audit des tâches d'Aymane exige le nom du fichier réellement noté. `pred_v1.json` est l'ancien fichier à 20 000 phrases, micro 0,762.
+Effet : le protocole, le README et cette page nomment `pred_v1_complet.json`. Les scores V2 0,913 et V3 0,912 ne changent pas.

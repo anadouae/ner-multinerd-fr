@@ -441,7 +441,7 @@ Preuves : `resultats/eval_v2_corrige.txt`, `resultats/eval_v3_corrige.txt`,
 | V2 | 7 | 0,9167 | 0,916 | 0,910 | **0,913** | 0,748 |
 | V3 | 5 | 0,9187 | 0,914 | 0,909 | **0,912** | 0,741 |
 
-V1 reste à 0,774 en F1 micro de test. Ce chiffre n'a pas été recalculé le 25/12.
+V1 reste à 0,774 en F1 micro de test. Ce chiffre a été rejoué le 25/12 sur `pred_v1_complet.json`.
 
 | Fichier | Transitions IOB2 invalides | Verdict |
 |---|---|---|
@@ -464,9 +464,9 @@ prédiction : `predire_test_corrige.py`, puis `eval.py`. Les anciens
 ## Ce qu'Aymane mesure
 
 La note du test corrigé se recalcule avec `eval.py` sur
-`pred_v2_corrige.json` et `pred_v3_corrige.json`. Les nombres ci-dessus
-viennent de cette mesure du 25/12/2026. Les notes du 22/12 restent plus bas,
-comme ancien essai non retenu.
+`pred_v1_complet.json`, `pred_v2_corrige.json` et `pred_v3_corrige.json`.
+Les nombres ci-dessus viennent de cette mesure du 25/12/2026. Les notes
+du 22/12 restent plus bas, comme ancien essai non retenu.
 
 ## Limites connues
 
