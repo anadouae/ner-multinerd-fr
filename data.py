@@ -34,6 +34,14 @@ def charger():
     return load_dataset("json", data_files=FICHIERS)
 
 
+def charger_sans_test():
+    """Charge seulement le train et la validation. Le fichier de test n'est pas ouvert."""
+    return load_dataset("json", data_files={
+        "train": FICHIERS["train"],
+        "validation": FICHIERS["validation"],
+    })
+
+
 def inspecter():
     jeu = charger()
     for nom in ("train", "validation", "test"):
