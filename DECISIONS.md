@@ -272,6 +272,11 @@ Quoi : V2 et V3 ont été réentraînés sur le train seul, avec arrêt sur le F
 Pourquoi : l'essai du 22/12 fixait 3 époques. Ce n'était pas un choix prouvé par la validation. Le résultat retenu doit venir du modèle choisi sur la validation.
 Effet : README, courbes et fichiers `resultats/*_corrige*` portent ces mesures. Les notes V2 0,906 et V3 0,914 du 22/12 restent l'ancien essai, non retenu. V1 n'a pas été réentraîné. Les poids restent hors Git.
 
+## 2026-12-25 — Evaluation d'Aymane rejouee sur les modeles corriges
+Quoi : `resultats/erreurs.csv` du 21/12 est remplace par la sortie de `eval.py` sur `pred_v3_corrige.json` : 6006 lignes. `aymane.py` et `Guide_Aymane_tout_le_train.docx` notent V1 inchange, V2 epoque 7 et V3 epoque 5. `resultats/comparaison_categories.txt` porte V2 micro 0,913 et V3 micro 0,912.
+Pourquoi : le fichier d'erreurs du 21/12 et le guide du 22/12 decrivaient l'ancien essai. La note retenue est celle du 25/12.
+Effet : V3 retenu reste l'epoque 5, pas l'epoque 7. V1 n'a pas ete reentraine. `eval.py` n'a pas ete modifie.
+
 ## 2026-12-25 — API REST, journal sans la phrase, tests et Docker
 Quoi : `deploiement/api.py` expose `POST /predire` et une page simple. L'API refuse un texte vide, plus de 4 000 caractères, ou un caractère de contrôle. Le journal garde la longueur, pas la phrase. `tests/test_api.py` rejoue ces refus et, si les poids sont là, la phrase Marie Curie. `docker compose up` lance l'API ; les poids sont montés, pas copiés dans l'image.
 Pourquoi : le sujet valorise Docker, la journalisation et un petit jeu de tests d'API. Gradio et Streamlit restent les démos locales.

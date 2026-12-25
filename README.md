@@ -135,24 +135,23 @@ sont dans aucune branche. Aymane reçoit aussi le zip des prédictions.
 | `resultats/pred_v*.json` | environ 13,7 Mo chacun ; échange avec Aymane |
 | `resultats/erreurs_*.csv` | livrables de la phase 6 |
 
-Le fichier à donner à Aymane est un seul zip :
-`A_DONNER_A_AYMANE.zip`, posé sur le Bureau. Il contient `Guide_Aymane.docx`,
-`LISEZMOI.txt`, `aymane.py`, `eval.py`, `controler_iob2.py`, `v1_baseline.py`,
-`v2_finetune.py`, `v3_crf.py`, les trois prédictions de l'échelle sur tout le
-train, et le dossier `data` (`train_fr.jsonl`, `val_fr.jsonl`, `test_fr.jsonl`).
+Le guide d'évaluation du 25/12 est `Guide_Aymane_tout_le_train.docx`.
+Le script d'Aymane est `aymane.py`. Il note V1 inchangé, V2 époque 7 et
+V3 époque 5, avec `pred_v1_complet.json`, `pred_v2_corrige.json` et
+`pred_v3_corrige.json`.
 Aymane envoie ses livrables à Douae par WhatsApp. Douae relit, puis pousse les
 petits fichiers sur GitHub. Les anciens fichiers du dossier `a_partager_drive/`
 sont rangés dans `ancien_ne_pas_envoyer/`. Ils ne s'envoient pas.
 
-### Fichiers de prédiction de l'échelle retenue
+### Fichiers de prédiction retenus
 
-Mesurés sur le poste le 22/12. Ces fichiers ne sont pas dans Git.
+Ces fichiers ne sont pas dans Git.
 
-| Modèle | Fichier d'origine sur Kaggle | Octets | SHA-256 |
+| Modèle | Fichier | Octets | SHA-256 |
 |---|---|---|---|
-| V1 | `pred_v1.json`, recopié `pred_v1_complet.json` | 13 701 313 | `ee4e29ec662378d2f09d6eb0aaabdbf379e724e44754e32cb7e0e7f897e4626e` |
-| V2 | `pred_v2.json`, recopié `pred_v2_complet.json` | 13 717 403 | `0a3eee6650f3607a1cdcc4ad74acd47d783d46892bb95a5793cd6f3e0fe1c5be` |
-| V3 | `pred_v3.json`, recopié `pred_v3_echelle_complet.json` | 13 721 101 | `136ee059759b497fbe153a7ad835cce44a95868496bf5f7949a3e59105f976d3` |
+| V1 | `pred_v1_complet.json` | 13 701 313 | `ee4e29ec662378d2f09d6eb0aaabdbf379e724e44754e32cb7e0e7f897e4626e` |
+| V2 | `pred_v2_corrige.json` | 13 720 031 | `e759eed5c6db24b260a198da382c5e94aa50e91d834e95c2447fa2e8b9f4733e` |
+| V3 | `pred_v3_corrige.json` | 13 719 736 | `60edeeff848d21a3c9092452112aeb354a8fad99768c3e316e5683b54503372b` |
 
 Chacun contient 17 695 phrases. Les journaux sont dans
 `resultats/v1_journal_echelle_complet.txt`,
