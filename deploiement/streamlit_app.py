@@ -1,7 +1,9 @@
 """Page Streamlit de la demonstration NER francaise.
 
-Le modele charge est V3. Les poids viennent de NER_POIDS s'il est defini,
-sinon du depot public douaeelassal/ner-multinerd-fr-v3.
+Le modele charge est V3, avec la CRF de v3_crf.py.
+Au demarrage, les poids sont telecharges depuis le depot Hugging Face public
+douaeelassal/ner-multinerd-fr-v3, comme la demo Gradio sur un Space.
+Si NER_POIDS est defini, ce dossier local est utilise a la place.
 Les positions sont des indices de caracteres, fin exclue.
 Le journal des requetes garde la longueur du texte, pas la phrase.
 """
@@ -21,6 +23,7 @@ if str(RACINE) not in sys.path:
 from labels import TYPES  # noqa: E402
 from app import (  # noqa: E402
     DEPOT_V3,
+    FICHIERS_V3,
     PIED,
     TEXTE_COMPTAGE,
     TEXTE_JSON,
@@ -38,16 +41,26 @@ from app import (  # noqa: E402
     note_analyse,
     tableau,
     tableau_colore,
-    telecharger_poids,
 )
 from deploiement.journal import journaliser  # noqa: E402
 
+DEPOT_HF_V3 = "douaeelassal/ner-multinerd-fr-v3"
+
 
 def dossier_poids():
+    """Telecharge le V3 public au demarrage. NER_POIDS reste un dossier local optionnel."""
     local = os.environ.get("NER_POIDS")
     if local:
         return local
-    return telecharger_poids(os.environ.get("NER_HF_DEPOT") or DEPOT_V3)
+    from huggingface_hub import snapshot_download
+
+    depot = os.environ.get("NER_HF_DEPOT") or DEPOT_HF_V3 or DEPOT_V3
+    jeton = os.environ.get("HF_TOKEN") or None
+    return snapshot_download(
+        repo_id=depot,
+        allow_patterns=list(FICHIERS_V3),
+        token=jeton,
+    )
 
 
 @st.cache_resource(show_spinner="Chargement du modele V3...")

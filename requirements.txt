@@ -24,6 +24,9 @@ pytorch-crf>=0.2
 
 # --- application et figures ---
 gradio>=5.0
+streamlit>=1.40
+huggingface_hub
+safetensors
 pandas>=2.0
 matplotlib>=3.8
 pypdf
