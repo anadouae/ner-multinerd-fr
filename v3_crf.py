@@ -19,11 +19,14 @@ a la prediction, comme en V2.
 
 Le split test n'est lu qu'apres le choix du meilleur modele sur la validation.
 --subset n'ecrit jamais resultats/pred_v3.json et ne lit jamais le test.
+--courbes charge seulement le train et la validation, sauve chaque epoque,
+et s'arrete sans lire le test.
 
 Usage :
     python v3_crf.py --subset 200 --epochs 1
     python v3_crf.py --epochs 3 --depart modeles/v2_complet/meilleur --output_dir modeles/v3_complet
         # defaut : tout le train (140 880) ; test lu une seule fois apres le gel
+    python v3_crf.py --courbes --depart modeles/v2_courbes/meilleur --output_dir modeles/v3_courbes
     python v3_crf.py --resume .../v3/dernier --output_dir ...
 
 L'essai complet exige un GPU : les etats d'AdamW du Transformer font 1,77 Go, mesure
@@ -32,6 +35,7 @@ du 18/12 sur le poste local (15,6 Go de RAM, 3 Go libres).
 
 import argparse
 import json
+import shutil
 import time
 from pathlib import Path
 
@@ -44,18 +48,20 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 from transformers import AutoModelForTokenClassification, get_linear_schedule_with_warmup
 
-from data import COLONNE_ETIQUETTES, COLONNE_MOTS, MAX_LEN, MODELE, charger
+from data import COLONNE_ETIQUETTES, COLONNE_MOTS, MAX_LEN, MODELE, charger, charger_sans_test
 from graine import GRAINE_DEFAUT, egrainer, ouvriers
 from labels import INDEX, LABELS, NOMS
 from prepare import tokenizer_rapide
-from v2_finetune import (ACCUM, BATCH, EPOCHS, LR, WEIGHT_DECAY, AvecGold, Phrases,
-                         charger_reprise, coller, controler_fichier, ecrire_predictions,
-                         selectionner)
+from v2_finetune import (ACCUM, BATCH, EPOCHS, LR, MAX_EPOCHES_COURBES, MIN_EPOCHES_COURBES,
+                         WEIGHT_DECAY, AvecGold, Phrases, arret_validation, charger_reprise,
+                         coller, controler_fichier, ecrire_predictions, selectionner)
 
 PRED = Path("resultats") / "pred_v3.json"
 JOURNAL = Path("resultats") / "v3_journal.txt"
 JOURNAL_MISE_AU_POINT = Path("resultats") / "v3_journal_mise_au_point.txt"
+JOURNAL_COURBES = Path("resultats") / "v3_journal_courbes.txt"
 COURBES = Path("figures") / "courbes_v3.png"
+COURBES_COMPLETES = Path("figures") / "courbes_v3_completes.png"
 DEPART = Path("modeles") / "v2" / "meilleur"
 
 # Defaut : TOUT le train (140 880). Pour un essai reduit : --phrases 20000.
@@ -250,6 +256,39 @@ def score_validation(modele, loader, device, fp16):
     return float(f1_score(gold, pred, mode="strict", scheme=IOB2))
 
 
+def perte_moyenne_crf(modele, loader, device, fp16):
+    """Perte CRF moyenne en mode evaluation. N'ecrit aucune prediction."""
+    modele.eval()
+    somme = 0.0
+    n = 0
+    with torch.no_grad():
+        for batch in loader:
+            ids = batch["input_ids"].to(device)
+            masque = batch["attention_mask"].to(device)
+            idx = batch["idx"].to(device)
+            tags = batch["tags"].to(device)
+            masque_chaine = batch["masque_chaine"].to(device)
+            with torch.autocast(device_type=device.type, enabled=fp16):
+                emissions = modele.emissions(ids, masque, idx)
+            perte = modele.crf.perte(emissions.float(), tags, masque_chaine)
+            somme += float(perte.detach())
+            n += 1
+    modele.train()
+    return somme / max(n, 1)
+
+
+def sauver_poids_v3(dossier, modele, tok, etat):
+    """Poids d'une epoque, CRF comprise. Un dossier deja present n'est pas ecrase."""
+    dossier = Path(dossier)
+    if dossier.exists():
+        raise SystemExit(f"ARRET : {dossier} existe deja. Les poids d'epoque ne s'ecrasent pas.")
+    dossier.mkdir(parents=True, exist_ok=False)
+    modele.transformeur.save_pretrained(dossier)
+    tok.save_pretrained(dossier)
+    torch.save(modele.crf.state_dict(), dossier / "crf.pt")
+    (dossier / "etat.json").write_text(json.dumps(etat, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def predire_split(modele, tok, mots, device, fp16, lot):
     """Prediction d'un split entier : la chaine vient du modele, pas des etiquettes."""
     modele.eval()
@@ -303,13 +342,26 @@ def dessiner(historique, chemin):
     chemin = Path(chemin)
     chemin.parent.mkdir(parents=True, exist_ok=True)
     epoques = [h["epoque"] for h in historique]
-    fig, ax = plt.subplots(1, 2, figsize=(9, 3.6))
-    ax[0].plot(epoques, [h["perte"] for h in historique], marker="o")
-    ax[0].set_title("Perte CRF (negative log-likelihood)")
-    ax[0].set_xlabel("epoque")
-    ax[1].plot(epoques, [h["f1_val"] for h in historique], marker="o")
-    ax[1].set_title("F1 micro validation")
-    ax[1].set_xlabel("epoque")
+    if historique and "perte_val" in historique[0]:
+        fig, ax = plt.subplots(2, 2, figsize=(9, 6.4))
+        ax[0, 0].plot(epoques, [h["perte"] for h in historique], marker="o")
+        ax[0, 0].set_title("Perte CRF entrainement")
+        ax[0, 1].plot(epoques, [h["perte_val"] for h in historique], marker="o")
+        ax[0, 1].set_title("Perte CRF validation")
+        ax[1, 0].plot(epoques, [h["f1_train"] for h in historique], marker="o")
+        ax[1, 0].set_title("F1 micro entrainement")
+        ax[1, 1].plot(epoques, [h["f1_val"] for h in historique], marker="o")
+        ax[1, 1].set_title("F1 micro validation")
+        for case in ax.ravel():
+            case.set_xlabel("epoque")
+    else:
+        fig, ax = plt.subplots(1, 2, figsize=(9, 3.6))
+        ax[0].plot(epoques, [h["perte"] for h in historique], marker="o")
+        ax[0].set_title("Perte CRF (negative log-likelihood)")
+        ax[0].set_xlabel("epoque")
+        ax[1].plot(epoques, [h["f1_val"] for h in historique], marker="o")
+        ax[1].set_title("F1 micro validation")
+        ax[1].set_xlabel("epoque")
     fig.tight_layout()
     fig.savefig(chemin, dpi=120)
     plt.close(fig)
@@ -333,25 +385,44 @@ def principal():
     parser.add_argument("--forcer", action="store_true")
     parser.add_argument("--accepter-cpu", action="store_true",
                         help="deconseille : le poste local n'a pas la RAM pour AdamW")
+    parser.add_argument("--courbes", action="store_true",
+                        help="essai de courbes : train et validation seulement, jamais le test")
+    parser.add_argument("--min-epochs", type=int, default=MIN_EPOCHES_COURBES)
+    parser.add_argument("--max-epochs", type=int, default=MAX_EPOCHES_COURBES)
     args = parser.parse_args()
 
     mise_au_point = args.subset is not None
+    if args.courbes:
+        if args.output_dir == "modeles/v3":
+            args.output_dir = "modeles/v3_courbes"
+        args.epochs = args.max_epochs
+        if args.depart == str(DEPART):
+            args.depart = str(Path("modeles") / "v2_courbes" / "meilleur")
     if not torch.cuda.is_available() and not args.accepter_cpu:
         raise SystemExit(
             "ARRET : aucun GPU. V3 reprend les 110,6 M parametres de V2 : 0,44 Go de poids "
             "+ 0,44 Go de gradients + 0,89 Go d'etat AdamW = 1,77 Go. Mesure du 18/12 sur le "
             "poste local : 15,6 Go de RAM, 3 Go libres. Lance ce script dans Colab sur T4."
         )
-    if not mise_au_point and PRED.exists() and not args.forcer:
+    if not mise_au_point and not args.courbes and PRED.exists() and not args.forcer:
         raise SystemExit(
             f"ARRET : {PRED} existe deja. Le test ne se relit pas. "
             "Renomme l'ancien fichier, ou passe --forcer si tu assumes de le reecrire."
+        )
+    if args.courbes and JOURNAL_COURBES.exists() and not args.resume:
+        raise SystemExit(
+            f"ARRET : {JOURNAL_COURBES} existe deja. Le journal des courbes ne s'ecrase pas."
         )
 
     egrainer(args.graine)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     fp16 = device.type == "cuda"
-    chemin_journal = JOURNAL_MISE_AU_POINT if mise_au_point else JOURNAL
+    if args.courbes:
+        chemin_journal = JOURNAL_COURBES
+    elif mise_au_point:
+        chemin_journal = JOURNAL_MISE_AU_POINT
+    else:
+        chemin_journal = JOURNAL
     chemin_journal.parent.mkdir(exist_ok=True)
     journal = []
 
@@ -371,6 +442,11 @@ def principal():
     else:
         depart = Path(args.depart)
         if not depart.exists():
+            if args.courbes:
+                raise SystemExit(
+                    f"ARRET : {depart} absent. L'essai de courbes V3 part du V2 des courbes, "
+                    "pas de CamemBERT et pas des poids du 22/12."
+                )
             note(f"[depart] {depart} absent : V3 part du CamemBERT de base, pas du meilleur V2")
             depart = Path(MODELE)
         note(f"[depart] transformeur repris depuis {depart}")
@@ -387,7 +463,7 @@ def principal():
          f"{NB * NB} et {int((modele.crf.interdit_debut == PENALITE).sum())} debuts "
          f"interdits (penalite {PENALITE:.0f}) : Viterbi ne peut plus emettre I-X apres O")
 
-    jeu = charger()
+    jeu = charger_sans_test() if args.courbes else charger()
     tok = tokenizer_rapide()
     if mise_au_point:
         n_train = n_val = args.subset
@@ -477,27 +553,61 @@ def principal():
             if pas % 50 == 0:
                 print(f"  epoque {epoque} pas {pas}/{len(train_loader)} perte {perte_somme / vus:.4f}",
                       flush=True)
-        f1 = score_validation(modele, val_loader, device, fp16)
-        ligne = {"epoque": epoque, "perte": perte_somme / max(vus, 1), "f1_val": f1}
-        historique.append(ligne)
-        note(f"[epoque] {epoque}/{args.epochs} perte CRF {ligne['perte']:.4f} "
-             f"F1 micro validation {f1:.4f}")
+        meilleur_avant = meilleur
+        if args.courbes:
+            train_eval = DataLoader(
+                AvecGold(Phrases(mots_train, etq_train), etq_train),
+                batch_size=args.batch, shuffle=False, collate_fn=lambda lot: coller_crf(lot, tok),
+            )
+            perte_train = perte_moyenne_crf(modele, train_eval, device, fp16)
+            f1_train = score_validation(modele, train_eval, device, fp16)
+            perte_val = perte_moyenne_crf(modele, val_loader, device, fp16)
+            f1 = score_validation(modele, val_loader, device, fp16)
+            ligne = {"epoque": epoque, "perte": perte_train, "perte_train_pas": perte_somme / max(vus, 1),
+                     "perte_val": perte_val, "f1_train": f1_train, "f1_val": f1}
+            historique.append(ligne)
+            note(f"[epoque] {epoque}/{args.epochs} perte train {perte_train:.4f} "
+                 f"perte validation {perte_val:.4f} F1 train {f1_train:.4f} "
+                 f"F1 micro validation {f1:.4f}")
+        else:
+            f1 = score_validation(modele, val_loader, device, fp16)
+            ligne = {"epoque": epoque, "perte": perte_somme / max(vus, 1), "f1_val": f1}
+            historique.append(ligne)
+            note(f"[epoque] {epoque}/{args.epochs} perte CRF {ligne['perte']:.4f} "
+                 f"F1 micro validation {f1:.4f}")
         etat = {"epoque": epoque, "meilleur_f1": max(meilleur, f1), "historique": historique,
                 "lr": args.lr, "lr_crf": args.lr_crf, "batch": args.batch, "accum": args.accum,
                 "depart": str(depart)}
+        if args.courbes:
+            sauver_poids_v3(sortie / f"epoque_{epoque}", modele, tok, etat)
+            note(f"[epoque] poids sauves dans {sortie / f'epoque_{epoque}'}")
         sauver(sortie / "dernier", modele, tok, optimiseur, scheduler, scaler, etat)
-        if f1 >= meilleur:
+        if f1 > meilleur or (not args.courbes and f1 >= meilleur):
             meilleur = f1
-            sauver(sortie / "meilleur", modele, tok, optimiseur, scheduler, scaler, etat)
+            if args.courbes:
+                meilleur_dir = sortie / "meilleur"
+                if meilleur_dir.exists():
+                    shutil.rmtree(meilleur_dir)
+                sauver_poids_v3(meilleur_dir, modele, tok, etat)
+            else:
+                sauver(sortie / "meilleur", modele, tok, optimiseur, scheduler, scaler, etat)
             note(f"[meilleur] epoque {epoque} F1 micro validation {meilleur:.4f} "
                  f"sauve dans {sortie / 'meilleur'}")
+        if args.courbes:
+            stop, motif = arret_validation(epoque, f1, meilleur_avant, args.min_epochs, args.max_epochs)
+            if stop:
+                note(f"[arret] epoque {epoque} motif {motif} meilleur F1 validation {meilleur:.4f}")
+                break
 
-    dessiner(historique, COURBES if not mise_au_point else Path("figures") / "courbes_v3_mise_au_point.png")
+    if args.courbes:
+        dessiner(historique, COURBES_COMPLETES)
+    else:
+        dessiner(historique, COURBES if not mise_au_point else Path("figures") / "courbes_v3_mise_au_point.png")
     note(f"[phase] entrainement : {time.time() - t0:.1f} s")
     note(f"[reglage] meilleur F1 micro validation {meilleur:.4f}, choisi sans lire le test")
 
-    if mise_au_point:
-        note("[garde] mode mise au point : pred_v3.json n'est ni ecrit ni modifie, "
+    if mise_au_point or args.courbes:
+        note("[garde] mode sans test : pred_v3.json n'est ni ecrit ni modifie, "
              "le split test n'est pas charge")
         return
 

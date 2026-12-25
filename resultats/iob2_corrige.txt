@@ -1,0 +1,24 @@
+
+=== pred_v2_corrige.json : 17695 phrases ===
+predictions : 207 transitions invalides dans 193 phrases (1.09 %)
+gold        : 0 transitions invalides
+   O -> I-TIME              56
+   O -> I-LOC               21
+   O -> I-PLANT             18
+   O -> I-DIS               16
+   O -> I-FOOD              16
+   O -> I-ANIM              13
+   B-ORG -> I-LOC           7
+   O -> I-PER               6
+   exemples :
+      mot 25 « 1920 » : O -> I-TIME | contexte « dès les années 1920 , notamment »
+      mot 8 « sharka » : O -> I-DIS | contexte « par le virus sharka ( " »
+      mot 3 « 2011 » : O -> I-TIME | contexte « Mais en février 2011 , il »
+   CRITERE NON ATTEINT : la chaine n'est pas entierement validee par IOB2
+
+=== pred_v3_corrige.json : 17695 phrases ===
+predictions : 0 transitions invalides dans 0 phrases (0.00 %)
+gold        : 0 transitions invalides
+   CRITERE ATTEINT : aucune transition invalide
+
+total : 207 transitions invalides sur 2 fichier(s)

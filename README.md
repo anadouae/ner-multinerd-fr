@@ -6,14 +6,19 @@ sous-ensemble français de MultiNERD, 15 types d'entités, 31 étiquettes.
 Module Deep Learning — GI3 — Pr. Y. EL YOUNOUSSI — 2026-2027.
 Validation du sujet : 16/12/2026. Rendu : 04/01/2027.
 
-**Résultat retenu, 22/12/2026.** Les trois modèles ont vu tout le train
-(140 880 phrases). Le test (17 695 phrases, 28 344 entités) a été lu une seule
-fois. Note de contrôle de Douae, `eval.py`, seqeval strict IOB2, rejouée sur le
-poste le 22/12 : V1 **0,774**, V2 **0,906**, V3 **0,914** en F1 micro.
-V3 : **0** transition IOB2 invalide. La note officielle reste celle qu'Aymane
-recalcule avec le même `eval.py`. L'échelle à 20 000 phrases (0,762 → 0,831 →
-0,880) et l'essai V3 à 0,911 restent dans ce fichier : ce sont d'autres
-protocoles, à ne pas mélanger avec 0,774 / 0,906 / 0,914.
+**Résultat retenu, 25/12/2026.** V2 et V3 ont été réentraînés sur le train
+seul (140 880 phrases). Le choix s'est fait sur le F1 de validation, pas sur
+une limite fixe de 3 époques. V2 retenu : époque 7, F1 validation 0,9167.
+V3 retenu : époque 5, F1 validation 0,9187, parti de ce V2. Le test
+(17 695 phrases, 28 344 entités) a ensuite été lu une seule fois, le
+25/12/2026, sur Kaggle T4. `eval.py`, seqeval strict IOB2 : V2 **0,913**,
+V3 **0,912** en F1 micro. V3 : **0** transition IOB2 invalide. Sur ce test,
+V3 n'est pas au-dessus de V2. V1 n'a pas été réentraîné : sa note de test
+reste **0,774**, mesurée auparavant. Les notes V2 0,906 et V3 0,914 du
+22/12 appartiennent à l'ancien essai à 3 époques fixes. Elles ne sont plus
+le résultat retenu.
+
+Les poids ne sont pas dans Git. Voir la section « Poids corrigés ».
 
 ## Installation
 
@@ -54,9 +59,13 @@ python v1_baseline.py                # essai complet V1, GPU : tout le train
 python eval.py resultats/pred_v1.json
 python controler_iob2.py resultats/pred_v1.json resultats/pred_v2.json resultats/pred_v3.json
 python v2_finetune.py --subset 200 --epochs 1   # mise au point V2, GPU ; ne lit jamais le test
-python v2_finetune.py --epochs 3 --output_dir modeles/v2_complet
+python v2_finetune.py --courbes --output_dir modeles/v2_courbes
 python v3_crf.py --subset 200 --epochs 1   # mise au point V3, GPU ; ne lit jamais le test
-python v3_crf.py --epochs 3 --depart modeles/v2_complet/meilleur --output_dir modeles/v3_echelle_complet
+python v3_crf.py --courbes --depart modeles/v2_courbes/meilleur --output_dir modeles/v3_courbes
+python predire_test_corrige.py --modele v2 --poids CHEMIN_V2 --sortie resultats/pred_v2_corrige.json
+python predire_test_corrige.py --modele v3 --poids CHEMIN_V3 --sortie resultats/pred_v3_corrige.json
+python eval.py resultats/pred_v2_corrige.json
+python eval.py resultats/pred_v3_corrige.json
 python app.py --poids CHEMIN --modele v3 --test   # une phrase de contrôle, sans serveur
 python app.py --poids CHEMIN --modele v3         # démo Gradio, port 7860
 ```
@@ -106,12 +115,12 @@ git clone https://github.com/anadouae/ner-multinerd-fr.git
 
 | Branche | Rôle |
 |---|---|
-| `main` | projet complet, branche par défaut |
-| `data` | ancien état des données ; dernier commit : `compter_types.py : plus de chemin Windows, plus de chiffre recopie` |
-| `v1` | CamemBERT gelé + régression logistique |
-| `v2` | fine-tuning |
-| `v3` | couche CRF, évaluation, et l'échelle sur tout le train |
-| `app` | même contenu que `main` au 22/12/2026 |
+| `main` | projet complet corrigé, branche par défaut |
+| `data` | état des données ; cette branche n'a pas changé le 25/12 |
+| `v1` | CamemBERT gelé + régression logistique ; V1 n'a pas été réentraîné |
+| `v2` | fine-tuning corrigé, choix sur la validation, note de test V2 |
+| `v3` | V2 corrigé + CRF, choix sur la validation, note de test V3 |
+| `app` | projet corrigé et démonstration |
 
 Les poids, les `pred_*.json` et les CSV d'erreurs nommés `erreurs_*.csv` ne
 sont dans aucune branche. Aymane reçoit aussi le zip des prédictions.
@@ -242,6 +251,11 @@ Un premier essai V3 du même matin s'est arrêté pendant la validation, faute d
 aucun checkpoint n'avait été écrit, le test n'avait pas été lu. L'essai retenu
 est la relance, après installation de `seqeval`.
 
+### Ancien essai du 22/12, non retenu
+
+Cet essai fixait 3 époques. Ce n'est plus le protocole retenu. Les notes
+ci-dessous restent écrites pour ne pas effacer l'historique.
+
 ### Notes du test, rejouées sur le poste le 22/12
 
 `python eval.py`, mode strict, schéma IOB2, `digits=3`, support 28 344.
@@ -367,12 +381,44 @@ L'ancien contrôle 4 phrases sur 8 du 21/12 portait sur les poids V3 à
 
 `resultats/demo_phrase_plan.txt` reste la sortie du 19/12 sur les poids V2.
 
+## Résultat corrigé du 25/12
+
+Sélection sur la validation, puis test une seule fois.
+Preuves : `resultats/eval_v2_corrige.txt`, `resultats/eval_v3_corrige.txt`,
+`resultats/iob2_corrige.txt`, `resultats/v2_metriques.json`,
+`resultats/v3_metriques.json`.
+
+| Modèle | Époque retenue | F1 validation | Précision test | Rappel test | F1 micro test | F1 macro test |
+|---|---|---|---|---|---|---|
+| V2 | 7 | 0,9167 | 0,916 | 0,910 | **0,913** | 0,748 |
+| V3 | 5 | 0,9187 | 0,914 | 0,909 | **0,912** | 0,741 |
+
+V1 reste à 0,774 en F1 micro de test. Ce chiffre n'a pas été recalculé le 25/12.
+
+| Fichier | Transitions IOB2 invalides | Verdict |
+|---|---|---|
+| `pred_v2_corrige.json` | 207 dans 193 phrases | critère non atteint |
+| `pred_v3_corrige.json` | 0 | critère atteint |
+
+## Poids corrigés
+
+Les fichiers `model.safetensors` font environ 440 Mo chacun. Ils restent hors Git.
+
+- V2 retenu : dossier `meilleur_V2`, époque 7, sans `crf.pt`
+- V3 retenu : dossier `meilleur_V3`, époque 5, avec `crf.pt`
+
+Ils ont été utilisés depuis le Dataset Kaggle `ner-modeles-corriges` du compte
+`douaeelassal`. Une copie locale de travail est dans
+`E:\ner_test_kaggle\modeles` sur le poste du projet. Pour rejouer la
+prédiction : `predire_test_corrige.py`, puis `eval.py`. Les anciens
+`pred_v2.json` et `pred_v3.json` ne doivent pas être écrasés.
+
 ## Ce qu'Aymane mesure
 
-La note officielle du test est produite par Aymane avec `eval.py` sur les
-trois fichiers de l'échelle retenue. Les nombres de ce README sont le
-contrôle de Douae, rejoué le 22/12 sur le poste, hors connexion, avec le
-même script.
+La note du test corrigé se recalcule avec `eval.py` sur
+`pred_v2_corrige.json` et `pred_v3_corrige.json`. Les nombres ci-dessus
+viennent de cette mesure du 25/12/2026. Les notes du 22/12 restent plus bas,
+comme ancien essai non retenu.
 
 ## Limites connues
 
