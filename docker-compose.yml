@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      NER_POIDS: /poids
+      NER_MODELE: v3
+      NER_HOTE: 0.0.0.0
+      NER_PORT: "8000"
+      NER_JOURNAL: /tmp/journal_requetes.jsonl
+    volumes:
+      - type: bind
+        source: ${NER_POIDS:?Definir NER_POIDS vers le dossier meilleur_V3}
+        target: /poids
+        read_only: true

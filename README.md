@@ -68,6 +68,8 @@ python eval.py resultats/pred_v2_corrige.json
 python eval.py resultats/pred_v3_corrige.json
 python app.py --poids CHEMIN --modele v3 --test   # une phrase de contrôle, sans serveur
 python app.py --poids CHEMIN --modele v3         # démo Gradio, port 7860
+python deploiement/api.py                        # API REST, port 8000, NER_POIDS requis
+python -m pytest tests/test_api.py               # tests de l'API
 ```
 
 V3 doit partir du V2 entraîné sur le **même** volume. Le départ par défaut de
@@ -183,14 +185,16 @@ contient `crf.pt` et les json, sans `model.safetensors`.
 
 ## Où sont les poids de la démo
 
-| Endroit | État constaté le 22/12 au soir |
-|---|---|
-| `E:\poids_v3_echelle_complet` | poids V3 du 22/12 utilisés par la démo : `model.safetensors` 440 244 732 o, `config.json`, `tokenizer.json`, `tokenizer_config.json`, `crf.pt` 6 013 o, `etat.json` |
-| Google Drive | copie des poids du 22/12 non confirmée |
-| Kaggle | Datasets privés `ner-poids-v1-echelle-complet`, `ner-poids-v2-echelle-complet`, `ner-poids-v3-echelle-complet` |
-| Hugging Face | modèle et Space non publiés : la phase D n'est pas faite |
+La démo locale du 25/12 charge le V3 corrigé :
+`E:\ner_test_kaggle\modeles\meilleur_V3`, époque 5, avec `crf.pt`.
 
-Les poids V2 du 22/12 ne sont pas sur le poste. La démo locale tourne sur le V3.
+| Endroit | État |
+|---|---|
+| `E:\ner_test_kaggle\modeles\meilleur_V3` | V3 retenu, époque 5, `crf.pt` présent |
+| `E:\poids_v3_echelle_complet` | anciens poids V3 du 22/12, non retenus |
+| Hugging Face | le V3 corrigé n'est pas encore publié |
+
+Les poids restent hors Git.
 
 Aymane reçoit le zip `A_DONNER_A_AYMANE.zip`. Il n'a pas besoin du Drive.
 
@@ -353,24 +357,69 @@ n'est pas recopié ici : il décrit l'essai du 21/12, pas l'échelle retenue.
 
 ## Démo
 
-Lancement sur le poste, poids V3 hors Git :
+Lancement local sur le V3 retenu, époque 5, avec `crf.pt`. Les poids restent hors Git :
 
 ```bash
-python app.py --poids E:\poids_v3_echelle_complet --modele v3 --port 7860
+python app.py --poids E:\ner_test_kaggle\modeles\meilleur_V3 --modele v3 --port 7860
 ```
 
-La page s'ouvre sur `http://127.0.0.1:7860`. Quatre onglets :
+La page Gradio s'ouvre sur `http://127.0.0.1:7860`.
+
+La page Streamlit utilise le même dossier si `NER_POIDS` est défini :
+
+```powershell
+$env:NER_POIDS = "E:\ner_test_kaggle\modeles\meilleur_V3"
+streamlit run deploiement/streamlit_app.py
+```
+
+La page Streamlit s'ouvre sur `http://127.0.0.1:8501`. Sans `NER_POIDS`, elle tente le dépôt Hugging Face `douaeelassal/ner-multinerd-fr-v3`. Ce dépôt public n'est pas encore le V3 corrigé du 25/12.
+
+## API REST
+
+L'API charge le même V3. Elle refuse un texte vide, un texte de plus de 4 000 caractères, et les caractères de contrôle hors tabulation et retour à la ligne. Chaque requête écrit une ligne dans le journal : date, action, longueur, nombre d'entités, durée, statut. La phrase saisie n'est pas conservée.
+
+```powershell
+$env:NER_POIDS = "E:\ner_test_kaggle\modeles\meilleur_V3"
+$env:NER_JOURNAL = "E:\tmp\journal_requetes.jsonl"
+python deploiement/api.py
+```
+
+La page simple s'ouvre sur `http://127.0.0.1:8000`. L'analyse se fait par `POST /predire` avec `{"texte": "..."}`. L'état du service se lit sur `GET /sante`.
+
+Tests automatisés :
+
+```powershell
+$env:NER_POIDS = "E:\ner_test_kaggle\modeles\meilleur_V3"
+python -m pytest tests/test_api.py
+```
+
+## Docker
+
+Une seule commande, après avoir indiqué le dossier des poids :
+
+```powershell
+$env:NER_POIDS = "E:\ner_test_kaggle\modeles\meilleur_V3"
+docker compose up --build
+```
+
+L'API du conteneur s'ouvre sur `http://127.0.0.1:8000`. Les poids restent hors de l'image : le dossier `NER_POIDS` est monté en lecture seule dans `/poids`.
+
+Quatre onglets :
 
 - Extraction : une phrase, surlignage, tableau `entite`, `type`, `debut`, `fin`, export CSV, anonymisation.
 - Recherche : plusieurs fichiers `.txt`, une entité, tableau `document`, `phrase`, `type`.
 - Veille : comptage des entités et graphique des 10 plus citées.
 - Export JSON : texte et entités, accents conservés.
 
-Contrôle rejoué le 22/12 au soir sur la démo V3, après le design. Ce ne sont
+Contrôle rejoué le 25/12 sur les poids V3 corrigés, époque 5. Ce ne sont
 pas des scores. « Marie Curie est née à Varsovie en 1867. » a donné
-`Marie Curie` = PER aux positions 0–11 et `Varsovie` = LOC aux positions 22–30.
-`1867` n'est pas sorti. « Elle est née en 1867. » a donné `1867` = TIME.
-« C'est Pierre qui parle. » a donné `Pierre` = MYTH.
+`Marie Curie` = PER aux positions 0–11, `Varsovie` = LOC aux positions 22–30
+et `1867` = TIME aux positions 34–38.
+
+Le contrôle du 22/12 au soir, sur les anciens poids
+`E:\poids_v3_echelle_complet`, n'avait pas sorti `1867` dans cette phrase.
+« Elle est née en 1867. » avait donné `1867` = TIME.
+« C'est Pierre qui parle. » avait donné `Pierre` = MYTH.
 
 Le bouton Analyser écrit déjà le fichier CSV. Le bouton Exporter CSV le
 réécrit. Les positions sont des indices de caractères, fin exclue.

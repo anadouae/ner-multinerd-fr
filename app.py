@@ -9,16 +9,30 @@ Usage :
     python app.py --poids CHEMIN --modele v3
     python app.py --poids CHEMIN --modele v2 --port 7860
     python app.py --poids CHEMIN --modele v3 --test
+    python app.py --poids CHEMIN --modele v3 --share
+
+Sur un Space Hugging Face, sans argument : le V3 est telecharge depuis
+douaeelassal/ner-multinerd-fr-v3. Un jeton n'est lu que dans HF_TOKEN.
 """
 
 import argparse
 import csv
+import html
 import json
 import os
 import re
 import sys
 import tempfile
 from pathlib import Path
+
+# ZeroGPU exige cet import avant torch. En local, le paquet spaces est absent.
+if os.environ.get("SPACE_ID") or os.environ.get("HF_SPACE_ID"):
+    try:
+        import spaces
+    except ImportError:
+        spaces = None
+else:
+    spaces = None
 
 RACINE = Path(os.environ.get("PROJET_DIR", Path(__file__).resolve().parent))
 if str(RACINE) not in sys.path:
@@ -54,6 +68,136 @@ NOTE = (
     "Les dates complètes, comme 14 juillet 1789, sont souvent non reconnues. "
     "Le modèle a été entraîné sur Wikipédia et Wikinews."
 )
+
+SOUS_TITRE = "Colle un texte. Le modèle marque les personnes, les lieux et les autres noms."
+
+AIDE_TEST = (
+    "Écris les noms propres avec une majuscule. Sans majuscule, le modèle les manque souvent.",
+    "Une année seule, comme 1985, est parfois reconnue. Une date complète, comme 14 juillet 1789, est souvent manquée.",
+    "Le modèle a appris sur des textes de Wikipédia et de Wikinews.",
+    "Dans Recherche et Comptage, charge un fichier .txt, .pdf ou .docx. Un PDF qui est seulement une image ne peut pas être lu.",
+)
+
+LOGO_SVG = (
+    "<svg width=\"58\" height=\"58\" viewBox=\"0 0 58 58\" aria-label=\"Logo\" style=\"flex:0 0 58px;\">"
+    "<rect width=\"58\" height=\"58\" rx=\"14\" fill=\"#1d4f91\"/>"
+    "<rect x=\"12\" y=\"14\" width=\"22\" height=\"8\" rx=\"4\" fill=\"#8fb7e8\"/>"
+    "<rect x=\"12\" y=\"26\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#59a14f\"/>"
+    "<rect x=\"12\" y=\"38\" width=\"26\" height=\"8\" rx=\"4\" fill=\"#f28e2b\"/>"
+    "</svg>"
+)
+
+
+def entete_html():
+    """Meme en-tete pour la page Gradio et la page Streamlit."""
+    points = "".join(f"<li>{phrase}</li>" for phrase in AIDE_TEST)
+    return (
+        "<div style=\"display:flex;gap:14px;align-items:center;margin-bottom:8px;\">"
+        + LOGO_SVG
+        + "<div><div style=\"font-size:1.7rem;font-weight:750;line-height:1.2;color:#16324f;\">"
+        "Reconnaissance d'entités nommées en français</div>"
+        "<div style=\"margin-top:4px;font-size:1.02rem;color:#16324f;\">"
+        + SOUS_TITRE
+        + "</div></div></div>"
+        "<p>Douae El Assal · Aymane El Ouazzani Touhami · ENSA Tétouan</p>"
+        "<div style=\"font-family:Georgia, 'Times New Roman', serif;font-size:1.05rem;"
+        "background:#d7efff;border-left:4px solid #3b82f6;"
+        "padding:12px 16px;border-radius:6px;color:#16324f;\">"
+        "<strong>À lire avant de tester</strong>"
+        "<ul style=\"margin:8px 0 0 18px;padding:0;\">"
+        + points
+        + "</ul></div>"
+    )
+
+
+TEXTE_RECHERCHE = (
+    "Charge un ou plusieurs fichiers .txt, .pdf ou .docx. "
+    "Tu ouvres la liste des types, avec le nombre d'occurrences. "
+    "Tu choisis un type pour voir les entités, les phrases et les fichiers."
+)
+TEXTE_COMPTAGE = "Le comptage compte les entités dans plusieurs fichiers et montre les 10 plus citées."
+TEXTE_JSON = "L'export JSON donne le texte et chaque entité avec son type et ses positions."
+PIED = "Modèle chargé : V3"
+
+
+def html_surlignage(texte, entites):
+    """Meme surlignage colore sur la page Gradio et la page Streamlit."""
+    morceaux = []
+    for bout, type_ in surligner(texte, entites):
+        safe = html.escape(bout)
+        if type_ is None:
+            morceaux.append(safe)
+            continue
+        couleur = COULEURS.get(type_, "#bab0ac")
+        morceaux.append(
+            "<span style=\"background:"
+            + couleur
+            + ";color:#ffffff;padding:1px 6px;border-radius:4px;font-weight:600;\">"
+            + safe
+            + " <small>"
+            + html.escape(type_)
+            + "</small></span>"
+        )
+    return (
+        "<p style=\"line-height:1.9;font-size:1.05rem;color:#16324f;\">"
+        + "".join(morceaux)
+        + "</p>"
+    )
+
+
+def tableau_colore(lignes):
+    """Meme tableau. Chaque entite et chaque type prennent la couleur du type."""
+    if not lignes:
+        return ""
+    colonnes = list(lignes[0].keys())
+    morceaux = [
+        "<table style=\"width:100%;border-collapse:collapse;background:#ffffff;\">",
+        "<tr>",
+    ]
+    for colonne in colonnes:
+        morceaux.append(
+            "<th style=\"text-align:left;padding:8px;border-bottom:1px solid #d5e2ef;color:#16324f;\">"
+            + html.escape(str(colonne))
+            + "</th>"
+        )
+    morceaux.append("</tr>")
+    for ligne in lignes:
+        type_ = ligne.get("type")
+        couleur = COULEURS.get(type_, "#16324f")
+        morceaux.append("<tr>")
+        for colonne in colonnes:
+            valeur = html.escape(str(ligne[colonne]))
+            if colonne in ("entite", "type"):
+                valeur = (
+                    "<span style=\"color:"
+                    + couleur
+                    + ";font-weight:700;\">"
+                    + valeur
+                    + "</span>"
+                )
+            morceaux.append(
+                "<td style=\"padding:8px;border-bottom:1px solid #e6eef6;color:#16324f;\">"
+                + valeur
+                + "</td>"
+            )
+        morceaux.append("</tr>")
+    morceaux.append("</table>")
+    return "".join(morceaux)
+
+
+def html_lignes(lignes, colonnes):
+    if not lignes:
+        return ""
+    return tableau_colore([dict(zip(colonnes, ligne)) for ligne in lignes])
+
+
+def html_json(brut):
+    return (
+        "<pre style=\"background:#ffffff;padding:12px;border-radius:6px;"
+        "overflow:auto;color:#16324f;white-space:pre-wrap;\">"
+        + html.escape(brut)
+        + "</pre>"
+    )
 
 
 def phrases(texte):
@@ -93,6 +237,32 @@ def mots_positions(phrase, decalage):
         mots.append(trouve.group())
         spans.append((decalage + trouve.start(), decalage + trouve.end()))
     return mots, spans
+
+
+DEPOT_V3 = "douaeelassal/ner-multinerd-fr-v3"
+FICHIERS_V3 = (
+    "config.json",
+    "model.safetensors",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "crf.pt",
+)
+
+
+def sur_space():
+    return bool(os.environ.get("SPACE_ID") or os.environ.get("HF_SPACE_ID"))
+
+
+def telecharger_poids(depot):
+    """Telecharge les poids V3 publics. Le jeton, s'il existe, vient seulement de HF_TOKEN."""
+    from huggingface_hub import snapshot_download
+
+    jeton = os.environ.get("HF_TOKEN") or None
+    return snapshot_download(
+        repo_id=depot,
+        allow_patterns=list(FICHIERS_V3),
+        token=jeton,
+    )
 
 
 def charger(poids, modele):
@@ -360,6 +530,29 @@ def lire_texte_fichier(chemin):
         return brut.decode("latin-1"), "latin-1"
 
 
+def lire_pdf(chemin):
+    """Extrait le texte d'un PDF. Un PDF scanne, sans texte, rend une chaine vide."""
+    from pypdf import PdfReader
+
+    lecteur = PdfReader(str(chemin))
+    pages = []
+    for page in lecteur.pages:
+        pages.append(page.extract_text() or "")
+    return "\n".join(pages)
+
+
+def lire_docx(chemin):
+    """Extrait les paragraphes et les tableaux d'un fichier DOCX."""
+    from docx import Document
+
+    document = Document(str(chemin))
+    morceaux = [paragraphe.text for paragraphe in document.paragraphs]
+    for tableau_doc in document.tables:
+        for ligne in tableau_doc.rows:
+            morceaux.append(" ".join(cellule.text for cellule in ligne.cells))
+    return "\n".join(morceaux)
+
+
 def noms_documents(chemins):
     """Garde le nom du fichier. Si deux fichiers ont le meme nom, ajoute un numero."""
     vus = {}
@@ -372,7 +565,7 @@ def noms_documents(chemins):
 
 
 def lire_documents(fichiers):
-    """Lit plusieurs .txt. Retourne (documents, messages)."""
+    """Lit plusieurs .txt, .pdf ou .docx. Retourne (documents, messages)."""
     if not fichiers:
         return [], ["Aucun fichier n'est chargé."]
     chemins = []
@@ -388,11 +581,27 @@ def lire_documents(fichiers):
         print(messages[-1])
     documents = []
     for nom, chemin in zip(noms_documents(chemins), chemins):
-        texte, encodage = lire_texte_fichier(chemin)
-        if encodage != "utf-8":
+        suffixe = chemin.suffix.lower()
+        try:
+            if suffixe == ".pdf":
+                texte, encodage = lire_pdf(chemin), "pdf"
+            elif suffixe == ".docx":
+                texte, encodage = lire_docx(chemin), "docx"
+            elif suffixe in (".txt", ""):
+                texte, encodage = lire_texte_fichier(chemin)
+            else:
+                messages.append(f"{nom} n'est pas un fichier .txt, .pdf ou .docx.")
+                continue
+        except Exception:
+            messages.append(f"{nom} n'a pas pu être lu.")
+            continue
+        if encodage == "latin-1":
             messages.append(f"{nom} n'est pas en UTF-8. Lecture faite en latin-1.")
         if not texte.strip():
-            messages.append(f"{nom} est vide.")
+            if suffixe == ".pdf":
+                messages.append(f"{nom} ne contient pas de texte lisible.")
+            else:
+                messages.append(f"{nom} est vide.")
             continue
         documents.append({"nom": nom, "texte": texte, "encodage": encodage})
     return documents, messages
@@ -521,13 +730,28 @@ def construire(poids, modele):
     def extraire(texte):
         resultat = analyser(texte, poids, modele)
         if resultat["vide"]:
-            return [("", None)], [], resultat["message"], None, ""
+            return (
+                gr.update(visible=False),
+                gr.update(value="<p>" + html.escape(resultat["message"]) + "</p>", visible=True),
+                gr.update(value="", visible=False),
+                gr.update(value="", visible=False),
+                gr.update(value=None, visible=False),
+            )
+        lignes = [
+            {
+                "entite": ligne[0],
+                "type": ligne[1],
+                "debut": ligne[2],
+                "fin": ligne[3],
+            }
+            for ligne in tableau(resultat["entites"])
+        ]
         return (
-            surligner(texte, resultat["entites"]),
-            tableau(resultat["entites"]),
-            note_analyse(resultat),
-            ecrire_csv(resultat["entites"]),
-            "",
+            gr.update(visible=True),
+            gr.update(value=html_surlignage(texte, resultat["entites"]), visible=True),
+            gr.update(value=tableau_colore(lignes), visible=True),
+            gr.update(value=note_analyse(resultat), visible=True),
+            gr.update(value=ecrire_csv(resultat["entites"]), visible=True),
         )
 
     def faire_csv(texte):
@@ -539,100 +763,167 @@ def construire(poids, modele):
     def faire_anonyme(texte):
         resultat = analyser(texte or "", poids, modele)
         if resultat["vide"]:
-            return resultat["message"]
-        return anonymiser(texte, resultat["entites"])
+            return gr.update(value=resultat["message"], visible=True)
+        return gr.update(value=anonymiser(texte, resultat["entites"]), visible=True)
 
-    def faire_recherche(fichiers, requete, contient):
+    def voir_entites(fichiers):
+        from labels import TYPES
+
         documents, messages = lire_documents(fichiers)
-        if not documents and messages == ["Aucun fichier n'est chargé."]:
-            return [], messages[0]
+        vide = gr.update(choices=[], value=None, visible=False)
+        colonnes = ["entite", "type", "phrase", "document"]
         if not documents:
-            return [], " ".join(messages) if messages else "Aucun fichier n'est chargé."
+            texte = messages[0] if messages else "Aucun fichier n'est chargé."
+            return vide, {}, texte, gr.update(value="", visible=False), ""
         index = indexer(documents, poids, modele)
-        lignes, message = chercher(index, requete, bool(contient))
-        if messages:
-            message = " ".join(messages) + " " + message
-        return lignes, message
+        comptes = {type_: 0 for type_ in TYPES}
+        lignes_par_type = {type_: [] for type_ in TYPES}
+        for entrees in index.values():
+            for document, phrase, type_, forme in entrees:
+                if type_ not in lignes_par_type:
+                    continue
+                comptes[type_] += 1
+                lignes_par_type[type_].append([forme, type_, phrase, document])
+        labels = [f"{type_} ({comptes[type_]})" for type_ in TYPES]
+        premier = labels[0]
+        lignes = lignes_par_type[TYPES[0]]
+        detail = f"{TYPES[0]} : {len(lignes)} occurrence(s)."
+        if not lignes:
+            detail += " Aucune entité de ce type dans ces fichiers."
+        message = " ".join(messages)
+        return (
+            gr.update(choices=labels, value=premier, visible=True),
+            lignes_par_type,
+            message,
+            gr.update(value=html_lignes(lignes, colonnes), visible=bool(lignes)),
+            detail,
+        )
+
+    def choisir_type(label, lignes_par_type):
+        colonnes = ["entite", "type", "phrase", "document"]
+        if not label or not lignes_par_type:
+            return gr.update(value="", visible=False), ""
+        type_ = label.split(" ", 1)[0]
+        lignes = lignes_par_type.get(type_, [])
+        detail = f"{type_} : {len(lignes)} occurrence(s)."
+        if not lignes:
+            return gr.update(value="", visible=False), detail + " Aucune entité de ce type dans ces fichiers."
+        return (
+            gr.update(value=html_lignes(lignes, colonnes), visible=True),
+            detail,
+        )
 
     def faire_veille(fichiers):
         documents, messages = lire_documents(fichiers)
         if not documents:
-            vide = graphique_veille([])
-            return vide, [], " ".join(messages) if messages else "Aucun fichier n'est chargé."
+            texte = " ".join(messages) if messages else "Aucun fichier n'est chargé."
+            return (
+                texte,
+                gr.update(value=None, visible=False),
+                gr.update(value="", visible=False),
+            )
         lignes = compter_veille(documents, poids, modele)
-        message = " ".join(messages) if messages else f"{len(lignes)} entité(s) comptée(s)."
+        message = " ".join(messages)
         if not lignes:
             message = (message + " Aucune entité trouvée.").strip()
-        return graphique_veille(lignes), lignes, message
+        table = [
+            {
+                "entite": ligne[0],
+                "type": ligne[1],
+                "occurrences": ligne[2],
+                "documents": ligne[3],
+            }
+            for ligne in lignes
+        ]
+        return (
+            message,
+            gr.update(value=graphique_veille(lignes), visible=True),
+            gr.update(value=tableau_colore(table), visible=bool(lignes)),
+        )
 
     def faire_json(texte):
         resultat = analyser(texte or "", poids, modele)
         if resultat["vide"]:
-            return resultat["message"], None
+            return (
+                gr.update(value="<p>" + html.escape(resultat["message"]) + "</p>", visible=True),
+                gr.update(value=None, visible=False),
+            )
         brut = export_json(texte, resultat["entites"])
-        return brut, ecrire_json(texte, resultat["entites"])
+        return (
+            gr.update(value=html_json(brut), visible=True),
+            gr.update(value=ecrire_json(texte, resultat["entites"]), visible=True),
+        )
 
     with gr.Blocks(title="Reconnaissance d'entités nommées en français") as page:
-        gr.Markdown("# Reconnaissance d'entités nommées en français")
-        gr.Markdown("Douae El Assal · Aymane El Ouazzani Touhami · ENSA Tétouan")
-        gr.Markdown(NOTE)
+        gr.HTML(entete_html())
         with gr.Tabs():
             with gr.Tab("Extraction"):
                 texte1 = gr.Textbox(lines=5, label="Texte")
-                analyser1 = gr.Button("Analyser")
-                surlignage = gr.HighlightedText(
-                    show_legend=True,
-                    label="Entités détectées",
-                    color_map=COULEURS,
-                )
-                table1 = gr.Dataframe(
-                    headers=["entite", "type", "debut", "fin"],
-                    label="Entités et positions",
-                    interactive=False,
-                )
-                detail1 = gr.Markdown()
-                csv_btn = gr.Button("Exporter CSV")
-                csv_fichier = gr.File(label="CSV")
+                analyser1 = gr.Button("Analyser", variant="primary")
+                titre_entites = gr.Markdown("**Entités détectées**", visible=False)
+                surlignage = gr.HTML(visible=False)
+                detail1 = gr.Markdown(visible=False)
+                table1 = gr.HTML(visible=False)
+                csv_fichier = gr.DownloadButton("Exporter CSV", visible=False)
                 anonyme_btn = gr.Button("Anonymiser")
-                anonyme_sortie = gr.Textbox(label="Texte anonymisé", lines=4)
-                analyser1.click(extraire, texte1, [surlignage, table1, detail1, csv_fichier, anonyme_sortie])
-                csv_btn.click(faire_csv, texte1, csv_fichier)
+                anonyme_sortie = gr.Textbox(label="Texte anonymisé", lines=4, visible=False)
+                analyser1.click(
+                    extraire,
+                    texte1,
+                    [titre_entites, surlignage, table1, detail1, csv_fichier],
+                )
                 anonyme_btn.click(faire_anonyme, texte1, anonyme_sortie)
             with gr.Tab("Recherche"):
-                fichiers2 = gr.File(label="Fichiers .txt", file_count="multiple", file_types=[".txt"])
-                requete = gr.Textbox(label="Entité")
-                contient = gr.Checkbox(label="contient", value=False)
-                chercher_btn = gr.Button("Chercher")
-                table2 = gr.Dataframe(
-                    headers=["document", "phrase", "type"],
-                    interactive=False,
+                gr.Markdown(TEXTE_RECHERCHE)
+                fichiers2 = gr.File(
+                    label="Fichiers .txt, .pdf ou .docx",
+                    file_count="multiple",
+                    file_types=[".txt", ".pdf", ".docx"],
                 )
+                voir_btn = gr.Button("Voir les entités")
+                message2 = gr.Markdown()
+                type_liste = gr.Dropdown(label="Type à chercher", choices=[], visible=False)
                 detail2 = gr.Markdown()
-                chercher_btn.click(faire_recherche, [fichiers2, requete, contient], [table2, detail2])
-            with gr.Tab("Veille"):
-                fichiers3 = gr.File(label="Fichiers .txt", file_count="multiple", file_types=[".txt"])
-                veille_btn = gr.Button("Compter")
-                graphique = gr.Plot(label="10 entités les plus citées")
-                table3 = gr.Dataframe(
-                    headers=["entite", "type", "occurrences", "nombre de documents"],
-                    interactive=False,
+                table2 = gr.HTML(visible=False)
+                etat_types = gr.State({})
+                voir_btn.click(
+                    voir_entites,
+                    fichiers2,
+                    [type_liste, etat_types, message2, table2, detail2],
                 )
+                type_liste.change(choisir_type, [type_liste, etat_types], [table2, detail2])
+            with gr.Tab("Comptage"):
+                gr.Markdown(TEXTE_COMPTAGE)
+                fichiers3 = gr.File(
+                    label="Fichiers .txt, .pdf ou .docx",
+                    file_count="multiple",
+                    file_types=[".txt", ".pdf", ".docx"],
+                )
+                veille_btn = gr.Button("Compter")
                 detail3 = gr.Markdown()
-                veille_btn.click(faire_veille, fichiers3, [graphique, table3, detail3])
+                graphique = gr.Plot(label="10 entités les plus citées", visible=False)
+                table3 = gr.HTML(visible=False)
+                veille_btn.click(faire_veille, fichiers3, [detail3, graphique, table3])
             with gr.Tab("Export JSON"):
+                gr.Markdown(TEXTE_JSON)
                 texte4 = gr.Textbox(lines=5, label="Texte")
                 json_btn = gr.Button("Exporter JSON")
-                json_sortie = gr.Textbox(label="JSON", lines=12)
-                json_fichier = gr.File(label="Fichier JSON")
+                json_sortie = gr.HTML(visible=False)
+                json_fichier = gr.DownloadButton("Télécharger le JSON", visible=False)
                 json_btn.click(faire_json, texte4, [json_sortie, json_fichier])
-        gr.Markdown(f"Modèle chargé : {modele.upper()}  \nPoids : `{poids}`")
+        gr.Markdown(PIED)
     return page
 
 
 def principal():
     lecture = argparse.ArgumentParser(description="Demo Gradio du modele NER francais.")
-    lecture.add_argument("--poids", required=True, help="dossier des poids V2 ou V3")
-    lecture.add_argument("--modele", choices=("v2", "v3"), required=True)
+    lecture.add_argument("--poids", default=None, help="dossier des poids V2 ou V3")
+    lecture.add_argument("--modele", choices=("v2", "v3"), default=None)
+    lecture.add_argument(
+        "--depot",
+        default=None,
+        help="depot Hugging Face des poids V3, utilise seulement sans --poids",
+    )
     lecture.add_argument("--port", type=int, default=7860)
     lecture.add_argument(
         "--workdir",
@@ -640,9 +931,25 @@ def principal():
         help="racine du projet ; sinon PROJET_DIR, sinon le dossier de app.py",
     )
     lecture.add_argument("--test", action="store_true", help="phrase de controle, sans serveur")
+    lecture.add_argument(
+        "--share",
+        action="store_true",
+        help="cree un lien public temporaire Gradio",
+    )
     opt = lecture.parse_args()
     if opt.workdir:
         os.environ["PROJET_DIR"] = opt.workdir
+
+    if sur_space():
+        if not opt.modele:
+            opt.modele = "v3"
+        if not opt.poids:
+            if opt.modele != "v3":
+                raise SystemExit("ARRET : le Space ne charge que le modele V3.")
+            depot = opt.depot or os.environ.get("NER_HF_DEPOT") or DEPOT_V3
+            opt.poids = telecharger_poids(depot)
+    elif not opt.poids or not opt.modele:
+        raise SystemExit("ARRET : indique --poids et --modele.")
 
     if opt.test:
         vide = analyser("", opt.poids, opt.modele)
@@ -662,19 +969,56 @@ def principal():
         return
 
     charger(opt.poids, opt.modele)
+    hote = "0.0.0.0" if sur_space() else "127.0.0.1"
     print(f"[demo] ouvrir http://127.0.0.1:{opt.port}")
     import gradio as gr
 
     theme = gr.themes.Soft(primary_hue="blue", neutral_hue="slate")
+    # Le navigateur en mode sombre ajoute la classe dark. La page reste claire.
     css = (
+        ":root, html, body { color-scheme: light !important; }"
         "body, .gradio-container { background: #f4f8fc !important; color: #16324f !important; }"
         ".dark, .dark body, .dark .gradio-container { background: #f4f8fc !important; color: #16324f !important; }"
+        ".gradio-container { max-width: 920px !important; margin-left: auto !important; margin-right: auto !important; padding-left: 20px !important; padding-right: 20px !important; }"
+        "footer { display: none !important; }"
+        ".gradio-container button.primary, .gradio-container button.secondary { width: auto !important; min-width: 7.5rem !important; }"
     )
-    construire(opt.poids, opt.modele).launch(
-        server_name="127.0.0.1",
+    js_clair = """
+    () => {
+      const forcerClair = () => {
+        document.documentElement.classList.remove("dark");
+        if (document.body) document.body.classList.remove("dark");
+        document.documentElement.style.colorScheme = "light";
+        if (document.body) document.body.style.colorScheme = "light";
+      };
+      forcerClair();
+      if (!document.getElementById("style-identique")) {
+        const style = document.createElement("style");
+        style.id = "style-identique";
+        style.textContent = ".gradio-container button.primary, .gradio-container button.secondary { width: fit-content !important; min-width: 7.5rem !important; align-self: flex-start !important; display: inline-flex !important; } .gradio-container button.secondary { border: 1px solid #d5e2ef !important; } .gradio-container .prose, .gradio-container .html-container { max-width: none !important; }";
+        document.head.appendChild(style);
+      }
+      const observateur = new MutationObserver(forcerClair);
+      observateur.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+      if (document.body) {
+        observateur.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      }
+    }
+    """
+    page = construire(opt.poids, opt.modele)
+    if spaces is not None:
+        # ZeroGPU exige au moins une fonction decoree. L'analyse reste sur le CPU.
+        @spaces.GPU
+        def _reserve_zero_gpu():
+            return None
+
+    page.launch(
+        server_name=hote,
         server_port=opt.port,
+        share=opt.share,
         theme=theme,
         css=css,
+        js=js_clair,
     )
 
 

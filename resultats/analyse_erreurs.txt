@@ -1,0 +1,65 @@
+Analyse des erreurs — test français
+Mesure du 25/12/2026. Une ligne est un mot, pas une entité.
+V2 = époque 7. V3 = époque 5 avec crf.pt.
+
+Totaux
+V1 : 16853 lignes. entité manquée 7588, frontière 5242, fausse alerte 2807, mauvais type 1216.
+V2 : 5915 lignes. entité manquée 2278, fausse alerte 2064, frontière 827, mauvais type 746.
+V3 : 6006 lignes. entité manquée 2266, fausse alerte 2141, mauvais type 817, frontière 782.
+
+Pour V3, la famille la plus grande est l'entité manquée : 2266 lignes.
+TIME revient souvent :
+- V3 entité manquée : TIME 1193, FOOD 259, ANIM 255, PLANT 207, DIS 129.
+- V3 fausse alerte : TIME 1063, FOOD 246, ANIM 173, PLANT 170, DIS 155.
+- V3 frontière : LOC 373, TIME 139, DIS 63, PER 62, FOOD 32.
+- V3 mauvais type : PER 121, LOC 116, FOOD 101, MYTH 77, PLANT 67.
+
+Confusions V3 les plus fréquentes, en lignes :
+- MYTH prédit PER : 63
+- FOOD prédit LOC : 50
+- LOC prédit ORG : 48
+- PER prédit MYTH : 43
+- PER prédit LOC : 43
+
+Frontières
+Une frontière est une entité du bon type, mais dont le début ou la fin ne tombe pas juste.
+Exemples V3 :
+- « 1980 », attendu TIME, prédit TIME, 4 fois. Phrase : En parallèle , on observe le développement de deux systèmes publics ( MOSS et GRASS GIS ) entre la fin des années 1970 et le début des années 1980 .
+- « baroque », attendu TIME, prédit TIME, 4 fois. Phrase : La collégiale Saint-Martin est une église de style baroque maniéré , commencée en 1634 - 1635 , et achevée entre les et s .
+
+Entités manquées
+Exemples V3 :
+- « 2006 », attendu TIME, prédit RIEN, 19 fois. Phrase : En 2006 , après une huitième et dernière saison , " Charmed " tire sa révérence .
+- « 2009 », attendu TIME, prédit RIEN, 16 fois. Phrase : Ainsi , jusqu' en 2009 et depuis 2012 , le parti détient 4 des 19 districts électoraux de cette préfecture , concentrés dans les deux grandes agglomérations d' Osaka ( 3 des 6 circonscriptions découpant la ville ) et Sakai ( le correspondant à la moitié nord de la ville ) .
+
+Mauvais type
+Exemples V3 :
+- « Néfertari », attendu PER, prédit MYTH, 3 fois. Phrase : J. - C. pour commémorer sa victoire à la bataille de Qadesh , ils étaient destinés à son culte ainsi qu ' à celui de dieux égyptiens et de son épouse Néfertari .
+- « carnaval de Dunkerque », attendu EVE, prédit LOC, 2 fois. Phrase : Le carnaval de Dunkerque est l' événement le plus connu de la ville .
+
+Fausses alertes
+Exemples V3 :
+- « 2001 », attendu RIEN, prédit TIME, 11 fois. Phrase : WMAP étudie depuis 2001 le fond diffus cosmologique dans le domaine des micro-ondes .
+- « années 1970 », attendu RIEN, prédit TIME, 11 fois. Phrase : Le barrage de Nourek , construit dans les années 1970 , est le deuxième plus haut barrage électrique au monde .
+
+Transitions IOB2
+- V1 : 3138 transitions invalides dans 2609 phrases. Critère non atteint.
+- V2 : 207 transitions invalides dans 193 phrases. Critère non atteint.
+- V3 : 0 transition invalide. Critère atteint.
+- Le gold a 0 transition invalide dans les trois fichiers.
+- Exemple V2 : mot 25 « 1920 », O -> I-TIME, contexte « dès les années 1920 , notamment ».
+
+Limites des données
+- BIO : 5 entités dans le test, 16 dans tout le corpus. On ne conclut rien sur ce type. F1 = 0.000 pour V1, V2 et V3.
+- VEHI : 44 entités dans le test. Le F1 bouge vite : V2 0.785, V3 0.684.
+- PER et LOC représentent 64.24 % des entités du corpus. Le F1 micro est donc surtout porté par ces deux types.
+- 87.52 % des tokens n'ont pas d'entité.
+- Le corpus a été annoté automatiquement. Le mot « années » est annoté TIME 306 fois et sans entité 342 fois ; il apparaît dans 104 lignes d'erreurs de V3. Ce n'est pas une preuve, seulement une piste.
+- Autres mots parfois annotés comme entité et parfois non : plantes, sucre, fruit, fruits.
+- Fenêtre de 128 sous-mots : sur le test, 28 phrases dépassent 128 sous-mots, 27 phrases perdent au moins un mot, 38 étiquettes d'entité sont détruites. Un mot rogné est noté O et peut devenir une entité manquée.
+- Une seule graine, un seul essai retenu par modèle.
+- Ces notes décrivent ce test. Elles ne disent pas que le modèle marche sur n'importe quel texte français.
+
+Fichiers de travail
+Les sorties détaillées sont dans E:\aymane_eval_corrige\resultats et E:\aymane_eval_corrige\figures.
+Aucun réentraînement. Aucun push.

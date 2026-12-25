@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+streamlit==1.69.0
+torch
+transformers>=4.44
+sentencepiece>=0.2
+safetensors
+huggingface_hub
+pytorch-crf>=0.7
+matplotlib>=3.8
+numpy>=1.26
+datasets>=3.0
+pandas>=2.0
+pypdf
+python-docx

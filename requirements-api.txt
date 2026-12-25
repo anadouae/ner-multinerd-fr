@@ -1,0 +1,13 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+transformers>=4.44
+sentencepiece>=0.2
+safetensors
+huggingface_hub
+pytorch-crf>=0.7
+numpy>=1.26
+matplotlib>=3.8
+datasets>=3.0
+fastapi>=0.115
+uvicorn>=0.32
+pydantic>=2.0
