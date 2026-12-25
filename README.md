@@ -153,10 +153,9 @@ Ces fichiers ne sont pas dans Git.
 | V2 | `pred_v2_corrige.json` | 13 720 031 | `e759eed5c6db24b260a198da382c5e94aa50e91d834e95c2447fa2e8b9f4733e` |
 | V3 | `pred_v3_corrige.json` | 13 719 736 | `60edeeff848d21a3c9092452112aeb354a8fad99768c3e316e5683b54503372b` |
 
-Chacun contient 17 695 phrases. Le journal V1 de cet essai reste dans
-`resultats/v1_journal_echelle_complet.txt`. Les journaux et mesures V2/V3
-de l'essai à 3 époques ont été retirés : ce n'est plus le résultat retenu.
-La note V1 rejouée reste dans `resultats/eval_v1_echelle_complet.txt`.
+Chacun contient 17 695 phrases. Les journaux et mesures de l'essai du 22/12
+ont été retirés. La note V1 retenue est celle du 25/12, dans `eval_v1.txt` :
+micro 0,774.
 
 ### Poids déposés le 22/12
 
@@ -226,7 +225,7 @@ la ligne `[gel]`. Les F1 ci-dessous sont ceux du **test**, pas de la validation.
 
 ### Ce que disent les journaux
 
-V1, `resultats/v1_journal_echelle_complet.txt`, lancé le 22/12 à 03:06,
+V1, ancien journal du 22/12 retiré du dépôt, lancé le 22/12 à 03:06,
 `python v1_baseline.py --graine 1 --batch 32 --passes 2 --normaliser standard` :
 alpha retenu **1e-07**, F1 micro de validation **0,762** (le journal écrit aussi
 0,7624 au rechargement de la tête). `[alerte] alpha retenu 1e-07 est le plus

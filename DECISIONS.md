@@ -290,4 +290,9 @@ Effet : le protocole, le README et cette page nomment `pred_v1_complet.json`. Le
 ## 2026-12-25 — Retrait des traces V2/V3 de l'essai a 3 epoques
 Quoi : suppression de `resultats/eval_v2_echelle_complet.txt`, `eval_v3_echelle_complet.txt`, `v2_journal_echelle_complet.txt`, `v3_journal_echelle_complet.txt`, `iob2_echelle_complet.txt`, `erreurs_v2_echelle_complet.csv` et `erreurs_v3_echelle_complet.csv`. Aucun fichier nomme `echec` n'existait. Les notes 0,906 et 0,914 etaient celles de l'ancien essai.
 Pourquoi : ces fichiers gardaient les scores de l'ancienne version a 3 epoques. Le resultat retenu est celui du 25/12.
-Effet : V1 est conserve, y compris `eval_v1_echelle_complet.txt`. Les mesures du 25/12, le code, l'API, Docker et les tests restent en place.
+Effet : les mesures du 25/12, le code, l'API, Docker et les tests restent en place.
+
+## 2026-12-25 — Retrait des traces V1 de l'essai du 22/12
+Quoi : suppression de `resultats/eval_v1_echelle_complet.txt` (cree le 22/12/2026 13:46:44) et `resultats/v1_journal_echelle_complet.txt` (cree le 22/12/2026 13:47:55).
+Pourquoi : le demandeur ne veut plus aucune trace de l'ancienne version, meme pour V1.
+Effet : la note V1 retenue reste `eval_v1.txt` du 25/12, micro 0,774. Le code `v1_baseline.py` est conserve.

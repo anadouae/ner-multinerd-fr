@@ -58,10 +58,10 @@ Uniquement les temps écrits dans les journaux de l'échelle du 22/12.
 
 | Essai | Journal | Temps |
 |---|---|---|
-| V1, réglage d'alpha sur la validation | `resultats/v1_journal_echelle_complet.txt` | 3965.7 s |
-| V1, total de l'essai | même journal | 4041.5 s |
-| V2, entraînement | `resultats/v2_journal_echelle_complet.txt` | 2143.6 s |
-| V3, entraînement | `resultats/v3_journal_echelle_complet.txt` | 2602.8 s |
+| V1, réglage d'alpha sur la validation | journal du 22/12 retiré | 3965.7 s |
+| V1, total de l'essai | même journal retiré | 4041.5 s |
+| V2, entraînement | journal du 22/12 retiré | 2143.6 s |
+| V3, entraînement | journal du 22/12 retiré | 2602.8 s |
 
 Aucun autre temps n'est ajouté ici.
 
