@@ -301,3 +301,8 @@ Effet : la note V1 retenue reste `eval_v1.txt` du 25/12, micro 0,774. Le code `v
 Quoi : `resultats/pred_v1_complet.json` a ete remis dans le depot. Git ne l'avait jamais suivi, car `.gitignore` ignore `resultats/pred_v*.json`. La copie restauree vient de `E:\ner_preuves_echelle_complet\fichiers\pred_v1_complet.json` : 13 701 313 octets, SHA-256 `ee4e29ec662378d2f09d6eb0aaabdbf379e724e44754e32cb7e0e7f897e4626e`. La meme empreinte est dans `E:\aymane_eval_corrige\resultats\pred_v1.json`.
 Pourquoi : ce fichier date du 22/12, mais c'est la source des mesures V1 du 25/12, micro 0,774.
 Effet : `.gitignore` garde l'exception `!resultats/pred_v1_complet.json`. Les autres `pred_v*.json` restent hors Git.
+
+## 2026-12-25 — Retrait des resultats dates du 22/12 ou avant
+Quoi : suppression des fichiers de `resultats/` dates du 22/12/2026 ou avant, hors `pred_v1_complet.json` restaure ensuite : `.gitkeep`, `chiffres_corpus.txt`, `demo_phrase_plan.txt`, `etape0_env.txt`, `transitions_iob2.txt`, `troncatures.txt`, `v1_journal.txt`, `v1_journal_mise_a_u_point.txt`, `v1_mesure_test.txt`, `v2_journal_mise_au_point.txt`, `v2_mesure_test.txt`, `v3_journal.txt`, `v3_journal_brut_pid199.txt`.
+Pourquoi : le demandeur ne veut plus de fichiers de resultats dates du 22/12 ou avant, sauf le code V1 et les mesures corrigees du 25/12.
+Effet : les mesures du 25/12 restent dans `resultats/`. `pred_v1_complet.json` reste la source V1, micro 0,774.
