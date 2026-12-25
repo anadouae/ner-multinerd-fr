@@ -1,0 +1,36 @@
+Comparaison par catégorie — test français, 17695 phrases, 28344 entités
+Mesure du 25/12/2026, seqeval strict IOB2, eval.py.
+V2 = époque 7. V3 = époque 5 avec crf.pt. V1 non réentraîné.
+
+Scores globaux
+modèle  précision  rappel  F1 micro  F1 macro  types prédits  transitions invalides
+V1      0.802      0.749   0.774     0.479     14             3138
+V2      0.916      0.910   0.913     0.748     14             207
+V3      0.914      0.909   0.912     0.741     15             0
+
+F1 par type
+type    entités  V1     V2     V3
+PER     9162     0.947  0.986  0.986
+LOC     9955     0.847  0.972  0.970
+ORG     1674     0.632  0.953  0.955
+TIME    3605     0.510  0.711  0.702
+ANIM    549      0.320  0.656  0.660
+MEDIA   568      0.463  0.898  0.897
+EVE     676      0.700  0.955  0.959
+PLANT   491      0.347  0.632  0.627
+DIS     409      0.439  0.702  0.718
+FOOD    506      0.225  0.558  0.530
+CEL     266      0.606  0.835  0.840
+MYTH    336      0.551  0.827  0.831
+INST    98       0.284  0.751  0.756
+VEHI    44       0.312  0.785  0.684
+BIO     5        0.000  0.000  0.000
+
+Lecture
+- V2 et V3 sont au-dessus de V1 sur les 14 types hors BIO.
+- Sur ce test, V3 n'est pas au-dessus de V2 en F1 micro : 0.912 contre 0.913.
+- V3 est au-dessus de V2 sur ORG, ANIM, EVE, DIS, CEL, MYTH et INST.
+- V2 est au-dessus de V3 sur LOC, TIME, MEDIA, PLANT, FOOD et VEHI.
+- PER est à 0.986 pour V2 et pour V3.
+- BIO reste à F1 0.000 pour les trois modèles. V1 et V2 prédisent 0 entité BIO. V3 prédit 1 entité BIO, sans F1 positif.
+- VEHI n'a que 44 entités : V2 0.785, V3 0.684.

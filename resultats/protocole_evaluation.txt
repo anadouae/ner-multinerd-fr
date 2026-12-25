@@ -1,0 +1,41 @@
+Protocole d'évaluation — NER MultiNERD fr
+Date de la mesure : 25/12/2026
+Aucun modèle n'a été réentraîné pour cette mesure.
+
+Jeu de test
+- Corpus : MultiNERD français, chargé par data.py depuis Hugging Face.
+- Révision figée : 2814b78e7af4b5a1f1886fe7ad49632de4d9dd25
+- Fichier : test/test_fr.jsonl
+- Taille lue le 25/12/2026 : train 140880, validation 17610, test 17695 phrases.
+- Le test noté contient 17695 phrases et 28344 entités.
+
+Modèles notés
+- V1 : CamemBERT gelé + régression logistique. Fichier pred_v1.json de l'échelle sur tout le train, 13701313 octets. V1 n'a pas été réentraîné.
+- V2 : fine-tuning CamemBERT, checkpoint meilleur_V2, époque 7, F1 validation 0,9166811498487956, sans crf.pt. Prédictions : pred_v2_corrige.json, 13720031 octets.
+- V3 : V2 corrigé + CRF, checkpoint meilleur_V3, époque 5, F1 validation 0,9186924013215094, avec crf.pt. Prédictions : pred_v3_corrige.json, 13719736 octets.
+- Les poids restent sur E:\ner_test_kaggle\modeles. Ils n'ont pas été recopiés.
+- Les anciens pred_v2.json et pred_v3.json du 22/12 ne sont pas la note retenue.
+
+Métrique
+- Script : eval.py, non modifié.
+- Bibliothèque : seqeval, mode strict, schéma IOB2, digits=3.
+- Une entité n'est juste que si le type et les deux bornes sont exacts.
+- Scores publiés : précision, rappel, F1 micro, F1 macro, et F1 par type pour les 15 types.
+- Le F1 micro compte toutes les entités. Le F1 macro est la moyenne des 15 F1 par type, y compris BIO.
+- Un avertissement seqeval sur un type sans prédiction n'est pas une panne : le F1 de ce type est alors 0.
+
+Contrôle IOB2
+- Script : controler_iob2.py.
+- Une transition est invalide si I-X apparaît sans B-X ou I-X juste avant.
+- Le critère de V3 est 0 transition invalide.
+- Le code de retour 1 est attendu si V1 ou V2 a encore des transitions invalides.
+
+Familles d'erreurs
+- entité manquée, frontière, fausse alerte, mauvais type.
+- Une ligne d'erreur est un mot, pas une entité.
+- Les tableaux et figures sont produits par aymane.py, sans entraînement.
+
+Règle de lecture
+- Le test sert à noter, pas à choisir l'époque.
+- V2 et V3 ont été choisis sur le F1 de validation : époque 7 et époque 5.
+- Les notes 0,906 et 0,914 du 22/12 appartiennent à l'ancien essai à 3 époques. Elles ne sont pas le résultat retenu.
