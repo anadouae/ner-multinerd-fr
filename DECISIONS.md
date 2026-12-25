@@ -266,3 +266,8 @@ Effet : changer une couleur se fait à un seul endroit.
 Quoi : la démo du 22/12 au soir charge `E:\poids_v3_echelle_complet`. Les caches Gradio, Hugging Face et les fichiers temporaires vont aussi sur E:.
 Pourquoi : le disque C: n'avait pas la place pour `model.safetensors` (440 244 732 o) et ses caches. Les poids restent hors Git.
 Effet : le lancement passe `--poids`. La copie Drive n'est pas confirmée. Hugging Face n'a pas reçu le modèle : la phase D n'est pas faite.
+
+## 2026-12-25 — V2 et V3 corrigés, choix sur la validation, puis test une fois
+Quoi : V2 et V3 ont été réentraînés sur le train seul, avec arrêt sur le F1 de validation après au moins 6 époques. V2 retenu : époque 7, F1 validation 0,9166811498487956. V3 retenu : époque 5, F1 validation 0,9186924013215094, départ `meilleur_V2`. Le 25/12, sur Kaggle T4, `predire_test_corrige.py` a prédit le test une fois. `eval.py` donne V2 micro 0,913 macro 0,748, V3 micro 0,912 macro 0,741, support 28 344. `controler_iob2.py` : V2 207 transitions invalides, V3 0.
+Pourquoi : l'essai du 22/12 fixait 3 époques. Ce n'était pas un choix prouvé par la validation. Le résultat retenu doit venir du modèle choisi sur la validation.
+Effet : README, courbes et fichiers `resultats/*_corrige*` portent ces mesures. Les notes V2 0,906 et V3 0,914 du 22/12 restent l'ancien essai, non retenu. V1 n'a pas été réentraîné. Les poids restent hors Git.

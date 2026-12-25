@@ -1,0 +1,26 @@
+              precision    recall  f1-score   support
+
+        ANIM      0.672     0.641     0.656       549
+         BIO      0.000     0.000     0.000         5
+         CEL      0.873     0.801     0.835       266
+         DIS      0.677     0.729     0.702       409
+         EVE      0.954     0.956     0.955       676
+        FOOD      0.531     0.587     0.558       506
+        INST      0.747     0.755     0.751        98
+         LOC      0.974     0.970     0.972      9955
+       MEDIA      0.913     0.884     0.898       568
+        MYTH      0.829     0.824     0.827       336
+         ORG      0.946     0.960     0.953      1674
+         PER      0.985     0.987     0.986      9162
+       PLANT      0.573     0.705     0.632       491
+        TIME      0.746     0.679     0.711      3605
+        VEHI      0.886     0.705     0.785        44
+
+   micro avg      0.916     0.910     0.913     28344
+   macro avg      0.754     0.745     0.748     28344
+weighted avg      0.916     0.910     0.913     28344
+
+familles d'erreurs : [('entite manquee', 2278), ('fausse alerte', 2064), ('frontiere', 827), ('mauvais type', 746)]
+resultats/erreurs.csv : 5915 lignes a classer a la main
+/usr/local/lib/python3.13/dist-packages/seqeval/metrics/v1.py:57: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
