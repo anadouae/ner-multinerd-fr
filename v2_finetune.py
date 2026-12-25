@@ -11,8 +11,10 @@ le test.
 
 Usage :
     python v2_finetune.py --subset 200 --epochs 1
-    python v2_finetune.py --phrases 20000 --epochs 3 ^
-        --output_dir /content/drive/MyDrive/ner-multinerd/modeles/v2
+    python v2_finetune.py --epochs 3 --output_dir modeles/v2_complet
+        # defaut : tout le train (140 880) ; test lu une seule fois apres le gel
+    python v2_finetune.py --courbes --output_dir modeles/v2_courbes
+        # train et validation seulement, 6 a 10 epoques, test jamais lu
     python v2_finetune.py --resume .../dernier --output_dir ...
 
 L'essai complet exige un GPU : 0,44 Go de poids + 0,44 Go de gradients + 0,89 Go
@@ -23,6 +25,7 @@ d'etat AdamW = 1,77 Go. Mesure du 18/12 sur le poste sans CUDA (15,6 Go de RAM,
 import argparse
 import json
 import random
+import shutil
 import time
 from pathlib import Path
 
@@ -34,7 +37,7 @@ import torch
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForTokenClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
-from data import COLONNE_ETIQUETTES, COLONNE_MOTS, IGNORE, MAX_LEN, MODELE, charger
+from data import COLONNE_ETIQUETTES, COLONNE_MOTS, IGNORE, MAX_LEN, MODELE, charger, charger_sans_test
 from graine import GRAINE_DEFAUT, egrainer, ouvriers
 from labels import INDEX, LABELS, NOMS
 from prepare import aligner, collation_batch, encoder, tokenizer_rapide
@@ -42,17 +45,20 @@ from prepare import aligner, collation_batch, encoder, tokenizer_rapide
 PRED = Path("resultats") / "pred_v2.json"
 JOURNAL = Path("resultats") / "v2_journal.txt"
 JOURNAL_MISE_AU_POINT = Path("resultats") / "v2_journal_mise_au_point.txt"
+JOURNAL_COURBES = Path("resultats") / "v2_journal_courbes.txt"
 COURBES = Path("figures") / "courbes_v2.png"
+COURBES_COMPLETES = Path("figures") / "courbes_v2_completes.png"
+MIN_EPOCHES_COURBES = 6
+MAX_EPOCHES_COURBES = 10
 
 LR = 3e-5
 WEIGHT_DECAY = 0.01
 BATCH = 16
 ACCUM = 2
 EPOCHS = 3
-# 20 000 phrases : le meme echantillon que V1, pour que les deux versions apprennent
-# sur un volume comparable. Le 18/12, la machine locale (15,6 Go de RAM, 3 Go libres) a
-# echoue d'allouer les etats d'AdamW : ce script exige un GPU, il ne se lance pas sur CPU.
-PHRASES_ENTRAINEMENT = 20000
+# Defaut : TOUT le train (140 880). Pour un essai reduit : --phrases 20000.
+# Le 18/12, la machine locale (15,6 Go de RAM) a refuse AdamW : GPU obligatoire (Kaggle T4).
+PHRASES_ENTRAINEMENT = None
 
 
 def selectionner(total, nb, graine):
@@ -138,6 +144,44 @@ def score_validation(modele, loader, device, fp16):
     return float(f1_score(gold, pred, mode="strict", scheme=IOB2))
 
 
+def perte_moyenne(modele, loader, device, fp16):
+    """Perte moyenne en mode evaluation. N'ecrit aucune prediction."""
+    modele.eval()
+    somme = 0.0
+    n = 0
+    with torch.no_grad():
+        for batch in loader:
+            ids = batch["input_ids"].to(device)
+            masque = batch["attention_mask"].to(device)
+            labels = batch["labels"].to(device)
+            with torch.autocast(device_type=device.type, enabled=fp16):
+                perte = modele(input_ids=ids, attention_mask=masque, labels=labels).loss
+            somme += float(perte.detach())
+            n += 1
+    modele.train()
+    return somme / max(n, 1)
+
+
+def sauver_poids(dossier, modele, tok, etat):
+    """Poids d'une epoque, sans l'etat AdamW. Un dossier deja present n'est pas ecrase."""
+    dossier = Path(dossier)
+    if dossier.exists():
+        raise SystemExit(f"ARRET : {dossier} existe deja. Les poids d'epoque ne s'ecrasent pas.")
+    dossier.mkdir(parents=True, exist_ok=False)
+    modele.save_pretrained(dossier)
+    tok.save_pretrained(dossier)
+    (dossier / "etat.json").write_text(json.dumps(etat, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def arret_validation(epoque, f1, meilleur_avant, min_epoques, max_epoques):
+    """Apres le minimum, on s'arrete si le F1 de validation ne depasse plus le meilleur score."""
+    if epoque >= max_epoques:
+        return True, "plafond"
+    if epoque >= min_epoques and f1 <= meilleur_avant:
+        return True, "validation sans progres"
+    return False, ""
+
+
 class AvecGold(Dataset):
     """Ajoute le gold texte complet, que la perte n'utilise pas."""
 
@@ -190,13 +234,26 @@ def dessiner(historique, chemin):
     chemin = Path(chemin)
     chemin.parent.mkdir(parents=True, exist_ok=True)
     epoques = [h["epoque"] for h in historique]
-    fig, ax = plt.subplots(1, 2, figsize=(9, 3.6))
-    ax[0].plot(epoques, [h["perte"] for h in historique], marker="o")
-    ax[0].set_title("Perte d'entrainement")
-    ax[0].set_xlabel("epoque")
-    ax[1].plot(epoques, [h["f1_val"] for h in historique], marker="o")
-    ax[1].set_title("F1 micro validation")
-    ax[1].set_xlabel("epoque")
+    if historique and "perte_val" in historique[0]:
+        fig, ax = plt.subplots(2, 2, figsize=(9, 6.4))
+        ax[0, 0].plot(epoques, [h["perte"] for h in historique], marker="o")
+        ax[0, 0].set_title("Perte d'entrainement")
+        ax[0, 1].plot(epoques, [h["perte_val"] for h in historique], marker="o")
+        ax[0, 1].set_title("Perte de validation")
+        ax[1, 0].plot(epoques, [h["f1_train"] for h in historique], marker="o")
+        ax[1, 0].set_title("F1 micro entrainement")
+        ax[1, 1].plot(epoques, [h["f1_val"] for h in historique], marker="o")
+        ax[1, 1].set_title("F1 micro validation")
+        for case in ax.ravel():
+            case.set_xlabel("epoque")
+    else:
+        fig, ax = plt.subplots(1, 2, figsize=(9, 3.6))
+        ax[0].plot(epoques, [h["perte"] for h in historique], marker="o")
+        ax[0].set_title("Perte d'entrainement")
+        ax[0].set_xlabel("epoque")
+        ax[1].plot(epoques, [h["f1_val"] for h in historique], marker="o")
+        ax[1].set_title("F1 micro validation")
+        ax[1].set_xlabel("epoque")
     fig.tight_layout()
     fig.savefig(chemin, dpi=120)
     plt.close(fig)
@@ -253,7 +310,8 @@ def principal():
     parser = argparse.ArgumentParser(description="V2 : fine-tuning CamemBERT pour la NER.")
     parser.add_argument("--subset", type=int, default=None)
     parser.add_argument("--phrases", type=int, default=PHRASES_ENTRAINEMENT,
-                        help="phrases du train utilisees par l'essai complet")
+                        help="phrases du train ; defaut = tout le train (140 880). "
+                             "Exemple reduit : --phrases 20000")
     parser.add_argument("--epochs", type=int, default=EPOCHS)
     parser.add_argument("--batch", type=int, default=BATCH)
     parser.add_argument("--accum", type=int, default=ACCUM)
@@ -264,9 +322,17 @@ def principal():
     parser.add_argument("--forcer", action="store_true")
     parser.add_argument("--accepter-cpu", action="store_true",
                         help="autorise quand meme un essai complet sans GPU")
+    parser.add_argument("--courbes", action="store_true",
+                        help="essai de courbes : train et validation seulement, jamais le test")
+    parser.add_argument("--min-epochs", type=int, default=MIN_EPOCHES_COURBES)
+    parser.add_argument("--max-epochs", type=int, default=MAX_EPOCHES_COURBES)
     args = parser.parse_args()
 
     mise_au_point = args.subset is not None
+    if args.courbes:
+        if args.output_dir == "modeles/v2":
+            args.output_dir = "modeles/v2_courbes"
+        args.epochs = args.max_epochs
     if not torch.cuda.is_available() and not args.accepter_cpu:
         raise SystemExit(
             "ARRET : aucun GPU. Une seule mise a jour d'AdamW sur 110,6 M parametres reserve "
@@ -276,16 +342,25 @@ def principal():
             "ce script dans Colab sur T4 (notebooks/colab_run.ipynb, section 7), ou passe "
             "--accepter-cpu."
         )
-    if not mise_au_point and PRED.exists() and not args.forcer:
+    if not mise_au_point and not args.courbes and PRED.exists() and not args.forcer:
         raise SystemExit(
             f"ARRET : {PRED} existe deja. Le test ne se relit pas. "
             "Renomme l'ancien fichier, ou passe --forcer si tu assumes de le reecrire."
+        )
+    if args.courbes and JOURNAL_COURBES.exists() and not args.resume:
+        raise SystemExit(
+            f"ARRET : {JOURNAL_COURBES} existe deja. Le journal des courbes ne s'ecrase pas."
         )
 
     egrainer(args.graine)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     fp16 = device.type == "cuda"
-    chemin_journal = JOURNAL_MISE_AU_POINT if mise_au_point else JOURNAL
+    if args.courbes:
+        chemin_journal = JOURNAL_COURBES
+    elif mise_au_point:
+        chemin_journal = JOURNAL_MISE_AU_POINT
+    else:
+        chemin_journal = JOURNAL
     chemin_journal.parent.mkdir(exist_ok=True)
     journal = []
 
@@ -302,12 +377,13 @@ def principal():
          f"0.89 Go d'etat AdamW = 1.77 Go, plus les activations de {args.batch} phrases "
          f"x {MAX_LEN} sous-mots")
 
-    jeu = charger()
+    jeu = charger_sans_test() if args.courbes else charger()
     tok = tokenizer_rapide()
     if mise_au_point:
         n_train = n_val = args.subset
     else:
-        n_train = min(args.phrases, len(jeu["train"]))
+        n_train = (len(jeu["train"]) if args.phrases is None
+                   else min(args.phrases, len(jeu["train"])))
         n_val = len(jeu["validation"])
     sel_train = selectionner(len(jeu["train"]), n_train, args.graine)
     sel_val = selectionner(len(jeu["validation"]), n_val, args.graine)
@@ -379,24 +455,60 @@ def principal():
             vus += 1
             if pas % 50 == 0:
                 print(f"  epoque {epoque} pas {pas}/{len(train_loader)} perte {perte_somme / vus:.4f}", flush=True)
-        f1 = score_validation(modele, val_loader, device, fp16)
-        ligne = {"epoque": epoque, "perte": perte_somme / max(vus, 1), "f1_val": f1}
-        historique.append(ligne)
-        note(f"[epoque] {epoque}/{args.epochs} perte {ligne['perte']:.4f} F1 micro validation {f1:.4f}")
+        meilleur_avant = meilleur
+        if args.courbes:
+            train_eval = DataLoader(
+                AvecGold(Phrases(mots_train, etq_train), etq_train),
+                batch_size=args.batch, shuffle=False, collate_fn=lambda lot: coller_gold(lot, tok),
+            )
+            perte_train = perte_moyenne(modele, train_eval, device, fp16)
+            f1_train = score_validation(modele, train_eval, device, fp16)
+            perte_val = perte_moyenne(modele, val_loader, device, fp16)
+            f1 = score_validation(modele, val_loader, device, fp16)
+            ligne = {"epoque": epoque, "perte": perte_train, "perte_train_pas": perte_somme / max(vus, 1),
+                     "perte_val": perte_val, "f1_train": f1_train, "f1_val": f1}
+            historique.append(ligne)
+            note(f"[epoque] {epoque}/{args.epochs} perte train {perte_train:.4f} "
+                 f"perte validation {perte_val:.4f} F1 train {f1_train:.4f} "
+                 f"F1 micro validation {f1:.4f}")
+        else:
+            f1 = score_validation(modele, val_loader, device, fp16)
+            ligne = {"epoque": epoque, "perte": perte_somme / max(vus, 1), "f1_val": f1}
+            historique.append(ligne)
+            note(f"[epoque] {epoque}/{args.epochs} perte {ligne['perte']:.4f} F1 micro validation {f1:.4f}")
         etat = {"epoque": epoque, "meilleur_f1": max(meilleur, f1), "historique": historique,
                 "lr": args.lr, "batch": args.batch, "accum": args.accum}
+        if args.courbes:
+            sauver_poids(sortie / f"epoque_{epoque}", modele, tok, etat)
+            note(f"[epoque] poids sauves dans {sortie / f'epoque_{epoque}'}")
         sauver(sortie / "dernier", modele, tok, optimiseur, scheduler, scaler, etat)
-        if f1 >= meilleur:
+        if f1 > meilleur or (not args.courbes and f1 >= meilleur):
             meilleur = f1
-            sauver(sortie / "meilleur", modele, tok, optimiseur, scheduler, scaler, etat)
+            if args.courbes:
+                # Les courbes n'ont pas besoin de l'etat AdamW dans meilleur :
+                # la reprise se fait depuis dernier, et V3 relit seulement les poids.
+                meilleur_dir = sortie / "meilleur"
+                if meilleur_dir.exists():
+                    shutil.rmtree(meilleur_dir)
+                sauver_poids(meilleur_dir, modele, tok, etat)
+            else:
+                sauver(sortie / "meilleur", modele, tok, optimiseur, scheduler, scaler, etat)
             note(f"[meilleur] epoque {epoque} F1 micro validation {meilleur:.4f} sauve dans {sortie / 'meilleur'}")
+        if args.courbes:
+            stop, motif = arret_validation(epoque, f1, meilleur_avant, args.min_epochs, args.max_epochs)
+            if stop:
+                note(f"[arret] epoque {epoque} motif {motif} meilleur F1 validation {meilleur:.4f}")
+                break
 
-    dessiner(historique, COURBES if not mise_au_point else Path("figures") / "courbes_v2_mise_au_point.png")
+    if args.courbes:
+        dessiner(historique, COURBES_COMPLETES)
+    else:
+        dessiner(historique, COURBES if not mise_au_point else Path("figures") / "courbes_v2_mise_au_point.png")
     note(f"[phase] entrainement : {time.time() - t0:.1f} s")
     note(f"[reglage] meilleur F1 micro validation {meilleur:.4f}, choisi sans lire le test")
 
-    if mise_au_point:
-        note("[garde] mode mise au point : pred_v2.json n'est ni ecrit ni modifie, le split test n'est pas charge")
+    if mise_au_point or args.courbes:
+        note("[garde] mode sans test : pred_v2.json n'est ni ecrit ni modifie, le split test n'est pas charge")
         return
 
     note("[gel] meilleur modele choisi sur la validation seule : le split test n'a pas encore ete lu")

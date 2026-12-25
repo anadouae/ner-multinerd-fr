@@ -6,6 +6,20 @@ sous-ensemble français de MultiNERD, 15 types d'entités, 31 étiquettes.
 Module Deep Learning — GI3 — Pr. Y. EL YOUNOUSSI — 2026-2027.
 Validation du sujet : 16/12/2026. Rendu : 04/01/2027.
 
+**Résultat retenu, 25/12/2026.** V2 et V3 ont été réentraînés sur le train
+seul (140 880 phrases). Le choix s'est fait sur le F1 de validation, pas sur
+une limite fixe de 3 époques. V2 retenu : époque 7, F1 validation 0,9167.
+V3 retenu : époque 5, F1 validation 0,9187, parti de ce V2. Le test
+(17 695 phrases, 28 344 entités) a ensuite été lu une seule fois, le
+25/12/2026, sur Kaggle T4. `eval.py`, seqeval strict IOB2 : V2 **0,913**,
+V3 **0,912** en F1 micro. V3 : **0** transition IOB2 invalide. Sur ce test,
+V3 n'est pas au-dessus de V2. V1 n'a pas été réentraîné : sa note de test
+reste **0,774**, mesurée auparavant. Les notes V2 0,906 et V3 0,914 du
+22/12 appartiennent à l'ancien essai à 3 époques fixes. Elles ne sont plus
+le résultat retenu.
+
+Les poids ne sont pas dans Git. Voir la section « Poids corrigés ».
+
 ## Installation
 
 ```bash
@@ -30,199 +44,391 @@ que des versions minimales.
 
 ## Ordre d'exécution
 
+Les scripts V1, V2 et V3 prennent **tout le train** par défaut
+(`PHRASES_ENTRAINEMENT = None`, 140 880 phrases). Le raccourci historique reste
+disponible : `--phrases 20000`.
+
 ```bash
 python labels.py     # vérifie que les 31 étiquettes correspondent au jeu
 python data.py       # affiche les colonnes réelles et la taille des splits
-python eda.py        # écrit figures/types.png, longueurs.png, equilibre.png ; affiche les longueurs en mots et en sous-mots
-python compter_types.py   # recompte les entités par type ; sort en erreur si un nombre diffère de resultats/chiffres_corpus.txt
-python prepare.py --subset 500   # aligne les étiquettes sur les sous-mots, compte les phrases rognées par la limite de 128, écrit resultats/troncatures.txt
-python v1_baseline.py --subset 500   # mise au point du pipeline V1 (CPU suffit) ; n'écrit JAMAIS resultats/pred_v1.json
-python v1_baseline.py                # essai complet V1, à lancer sur GPU (notebooks/colab_run.ipynb, 50 cellules) : écrit resultats/pred_v1.json + v1_journal.txt
-python eval.py resultats/pred_v1.json   # rapport seqeval + resultats/erreurs.csv à classer
-python controler_iob2.py                # critère du plan pour V3 : aucune transition IOB2 invalide ; code retour 1 sinon
-python v2_finetune.py --subset 200 --epochs 1   # mise au point V2 (Colab uniquement, le PC refuse sans GPU) : ne lit jamais le test, n'écrit jamais pred_v2.json
-python v2_finetune.py --phrases 20000 --epochs 3 --output_dir /content/drive/MyDrive/ner-multinerd/modeles/v2   # essai complet V2 : GPU obligatoire (section 7 du carnet, cellules 31 à 38)
-python v3_crf.py --subset 200 --epochs 1   # mise au point V3 (Colab uniquement) : ne lit jamais le test, n'écrit jamais pred_v3.json
-python v3_crf.py --phrases 20000 --epochs 3 --depart /content/drive/MyDrive/ner-multinerd/modeles/v2/meilleur --output_dir /content/drive/MyDrive/ner-multinerd/modeles/v3   # essai complet V3 : GPU obligatoire, part du meilleur V2 (section 8 du carnet, cellules 39 à 47)
-python app.py        # démo Gradio : lit modeles/v3/meilleur, puis modeles/v2/meilleur, puis hub_repo — 391 lignes, 16 215 octets, vérifiée le 18/12 (voir DECISIONS.md)
-python app.py --test # une phrase de exemples.json affichée dans le terminal, sans serveur
-python app.py --modeles /content/drive/MyDrive/ner-multinerd   # poids lus depuis Drive (Colab)
+python eda.py        # écrit figures/types.png, longueurs.png, equilibre.png
+python compter_types.py   # recompte les entités par type
+python prepare.py --subset 500   # aligne les étiquettes, compte les phrases rognées
+python v1_baseline.py --subset 500   # mise au point V1 ; n'écrit JAMAIS pred_v1.json
+python v1_baseline.py                # essai complet V1, GPU : tout le train
+python eval.py resultats/pred_v1.json
+python controler_iob2.py resultats/pred_v1.json resultats/pred_v2.json resultats/pred_v3.json
+python v2_finetune.py --subset 200 --epochs 1   # mise au point V2, GPU ; ne lit jamais le test
+python v2_finetune.py --courbes --output_dir modeles/v2_courbes
+python v3_crf.py --subset 200 --epochs 1   # mise au point V3, GPU ; ne lit jamais le test
+python v3_crf.py --courbes --depart modeles/v2_courbes/meilleur --output_dir modeles/v3_courbes
+python predire_test_corrige.py --modele v2 --poids CHEMIN_V2 --sortie resultats/pred_v2_corrige.json
+python predire_test_corrige.py --modele v3 --poids CHEMIN_V3 --sortie resultats/pred_v3_corrige.json
+python eval.py resultats/pred_v2_corrige.json
+python eval.py resultats/pred_v3_corrige.json
+python app.py --poids CHEMIN --modele v3 --test   # une phrase de contrôle, sans serveur
+python app.py --poids CHEMIN --modele v3         # démo Gradio, port 7860
 ```
 
-`graine.py` n'est pas lancé à la main : les scripts d'entraînement l'importent pour
-régler Python, NumPy, PyTorch et les ouvriers du DataLoader sur la même graine.
+V3 doit partir du V2 entraîné sur le **même** volume. Le départ par défaut de
+`v3_crf.py` est `modeles/v2/meilleur`. Si ce dossier manque, le script retombe
+sur CamemBERT sans le dire dans le nom du dossier de sortie. Pour l'échelle sur
+tout le train, la commande ci-dessus passe `--depart modeles/v2_complet/meilleur`.
 
-Sur Kaggle, les mêmes commandes s'écrivent avec les chemins du notebook :
-`/kaggle/working/travail` pour les vecteurs et `/kaggle/working/ner-multinerd` à
-la place de `/content/drive/MyDrive/ner-multinerd`. Rien d'autre ne change.
+Un fichier `pred_v*.json` déjà présent arrête le script : le test ne se relit
+pas. `--forcer` existe, il ne s'utilise pas pour refaire une note.
+
+`graine.py` n'est pas lancé à la main : les scripts d'entraînement l'importent.
+
+Sur Kaggle, les chemins deviennent `/kaggle/working/ner`,
+`/kaggle/working/travail` et `/kaggle/working/ner-multinerd`. Le carnet
+`notebooks/kaggle_run.ipynb` décrit encore, dans plusieurs cellules, le
+protocole à 20 000 phrases. L'échelle retenue du 22/12 a été lancée avec les
+scripts, pas en rejouant ces cellules telles quelles.
 
 ## Où travailler
 
 | Travail | Machine |
 |---|---|
-| code, EDA, mise au point sur 500 phrases | PC local, Jupyter |
-| V1 complet (20 000 phrases, vectors gelés) | Colab, GPU T4 — mesuré le 18/12, 862,6 s |
-| fine-tuning V2 / V3 (mêmes 20 000 phrases, graine 1) | GPU **obligatoire** : Colab T4, sinon Kaggle T4 |
-| essai V2 sur le PC | **impossible** : 1,77 Go réservés par AdamW pour 3 Go libres mesurés le 18/12 |
-| poids du modèle entraîné | Google Drive (session éphémère), puis Hugging Face Hub |
-| démo, rapport, slides | PC local |
+| code, EDA, mise au point sur 500 phrases | PC local |
+| V1, V2, V3 sur tout le train | GPU obligatoire : Kaggle T4 |
+| essai V2 sur le PC | impossible : AdamW demande plus de mémoire que le poste n'en a de libre |
+| poids | hors Git ; Datasets Kaggle privés |
+| évaluation, rapport, slides | PC local, sans GPU |
 
-Une session Colab s'efface à la fermeture : rien ne doit rester seulement dans
-la session. Sauvegarder à la fin de chaque époque.
+Une session Kaggle s'efface si l'on appuie sur l'alimentation ou le
+redémarrage. **Quick Save** sauve le carnet, pas les fichiers de
+`/kaggle/working`. Les poids doivent donc être déposés dans un Dataset avant
+de quitter la session.
 
-**Le quota GPU Colab est épuisé** : le 19/12 à 13:58, Colab a refusé la carte
-(« You cannot currently connect to a GPU due to usage limits in Colab »). Le
-repli est Kaggle, qui tient un compteur hebdomadaire **séparé** (T4, 30 h).
-`notebooks/kaggle_run.ipynb` reprend le même protocole à l'identique — mêmes
-scripts, graine 1, 20 000 phrases, batch 16 accumulation 2, lr 3e-5, test lu une
-seule fois après la ligne `[gel]`. Seuls les chemins changent
-(`/kaggle/working/ner`, `/kaggle/working/travail`, `/kaggle/working/ner-multinerd`).
-Trois réglages avant la Cellule 1 : *Accelerator* → `Nvidia T4 GPU`,
-*Internet* → `On`, téléphone vérifié sur le compte. Enregistrer avec **Quick
-Save**, jamais *Save and Commit* (cela publierait une copie du carnet).
+Le quota GPU Colab a été refusé le 19/12. Le repli utilisé ensuite est Kaggle.
 
-Le carnet se suffit à lui-même : ses 25 cellules portent leur numéro dans leur
-titre (Cellule 1 = la carte GPU, Cellule 25 = la comparaison pour le rapport) et
-chaque renvoi du texte pointe vers un de ces titres, jamais vers les numéros du
-carnet Colab. Sa Cellule 5 importe les poids V2 déjà entraînés depuis un
-**Dataset Kaggle privé** (4 clics, recette écrite dans la cellule) et contrôle
-l'empreinte SHA-256 des 5 fichiers avant de copier ; V3 part donc du checkpoint
-exact qui a produit `pred_v2.json`, sans dépenser de quota à réentraîner V2. Si
-aucun Dataset n'est attaché, la cellule le dit et le carnet retombe sur l'essai
-V2 complet (Cellules 13 à 16).
+## Les branches
+
+Dépôt `anadouae/ner-multinerd-fr`. La branche par défaut est `main`.
+`main` et `app` contiennent le projet complet au 22/12/2026.
+Aymane clone `main` :
+
+```bash
+git clone https://github.com/anadouae/ner-multinerd-fr.git
+```
+
+| Branche | Rôle |
+|---|---|
+| `main` | projet complet corrigé, branche par défaut |
+| `data` | état des données ; cette branche n'a pas changé le 25/12 |
+| `v1` | CamemBERT gelé + régression logistique ; V1 n'a pas été réentraîné |
+| `v2` | fine-tuning corrigé, choix sur la validation, note de test V2 |
+| `v3` | V2 corrigé + CRF, choix sur la validation, note de test V3 |
+| `app` | projet corrigé et démonstration |
+
+Les poids, les `pred_*.json` et les CSV d'erreurs nommés `erreurs_*.csv` ne
+sont dans aucune branche. Aymane reçoit aussi le zip des prédictions.
 
 ## Ce qui reste hors Git
 
-Git ne porte que le code et les petits fichiers de preuve. Trois familles restent
-dehors et passent par le Google Drive du projet :
+| Famille | Pourquoi hors Git |
+|---|---|
+| `modeles/**` | les poids ne sont jamais poussés |
+| `resultats/pred_v*.json` | environ 13,7 Mo chacun ; échange avec Aymane |
+| `resultats/erreurs_*.csv` | livrables de la phase 6 |
 
-| Famille | Taille | Pourquoi hors Git |
-|---|---|---|
-| `modeles/**` (poids) | 0,41 Go par checkpoint | section 7 du plan : les poids ne sont jamais poussés |
-| `resultats/pred_v1.json`, `pred_v2.json` | 13,7 Mo chacun | fichiers d'échange avec Aymane, régénérables par le script |
-| `resultats/erreurs_v1_mesure.csv`, `erreurs_v2_mesure.csv` | 517 Ko et 322 Ko | livrables de la phase 6, produits par `eval.py` |
+Le fichier à donner à Aymane est un seul zip :
+`A_DONNER_A_AYMANE.zip`, posé sur le Bureau. Il contient `Guide_Aymane.docx`,
+`LISEZMOI.txt`, `aymane.py`, `eval.py`, `controler_iob2.py`, `v1_baseline.py`,
+`v2_finetune.py`, `v3_crf.py`, les trois prédictions de l'échelle sur tout le
+train, et le dossier `data` (`train_fr.jsonl`, `val_fr.jsonl`, `test_fr.jsonl`).
+Aymane envoie ses livrables à Douae par WhatsApp. Douae relit, puis pousse les
+petits fichiers sur GitHub. Les anciens fichiers du dossier `a_partager_drive/`
+sont rangés dans `ancien_ne_pas_envoyer/`. Ils ne s'envoient pas.
 
-Le dossier `a_partager_drive/` du poste regroupe ces fichiers plus la fiche de
-tâches d'Aymane, prêts à glisser dans le Drive partagé.
+### Fichiers de prédiction de l'échelle retenue
 
-| Modèle | Dossier | Fichier | Taille | SHA-256 |
-|---|---|---|---|---|
-| V2 (meilleur, époque 2) | `modeles/v2/meilleur/` | `model.safetensors` | 440 244 732 o | `befac0cc5149b748a97be8ee8b2d5940d65b106572cb4af2a8a6ed094cb43a90` |
+Mesurés sur le poste le 22/12. Ces fichiers ne sont pas dans Git.
 
-`etat.json` garde l'historique : époque 1 perte 0,9371 / F1 val 0,7487, époque 2
-perte 0,2622 / F1 val 0,8083. Le lien de partage Drive sera ajouté ici dès que le
-dossier sera partagé avec Aymane.
+| Modèle | Fichier d'origine sur Kaggle | Octets | SHA-256 |
+|---|---|---|---|
+| V1 | `pred_v1.json`, recopié `pred_v1_complet.json` | 13 701 313 | `ee4e29ec662378d2f09d6eb0aaabdbf379e724e44754e32cb7e0e7f897e4626e` |
+| V2 | `pred_v2.json`, recopié `pred_v2_complet.json` | 13 717 403 | `0a3eee6650f3607a1cdcc4ad74acd47d783d46892bb95a5793cd6f3e0fe1c5be` |
+| V3 | `pred_v3.json`, recopié `pred_v3_echelle_complet.json` | 13 721 101 | `136ee059759b497fbe153a7ad835cce44a95868496bf5f7949a3e59105f976d3` |
+
+Chacun contient 17 695 phrases. Les journaux sont dans
+`resultats/v1_journal_echelle_complet.txt`,
+`resultats/v2_journal_echelle_complet.txt` et
+`resultats/v3_journal_echelle_complet.txt`. Les mesures rejouées sont dans
+`resultats/eval_v1_echelle_complet.txt`, `eval_v2_echelle_complet.txt`,
+`eval_v3_echelle_complet.txt` et `resultats/iob2_echelle_complet.txt`.
+
+### Poids déposés le 22/12
+
+Créés sans option de publication. La relecture du fichier de métadonnées dans
+la session Kaggle a montré `"isPrivate": true`. Les poids n'ont pas été
+retéléchargés sur le poste : le disque C: n'a pas la place, et la note se lit
+sur les fichiers de prédiction.
+
+| Dataset | Contenu relu dans la session |
+|---|---|
+| [`douaeelassal/ner-poids-v1-echelle-complet`](https://www.kaggle.com/datasets/douaeelassal/ner-poids-v1-echelle-complet) | 9 têtes `v1_tete_*_n140880_g1_standard.npz`. Tête retenue : `v1_tete_a1.000e-07_n140880_g1_standard.npz`, 89 953 octets |
+| [`douaeelassal/ner-poids-v2-echelle-complet`](https://www.kaggle.com/datasets/douaeelassal/ner-poids-v2-echelle-complet) | `model.safetensors` 440 244 732 o, `config.json` 1 882, `etat.json` 430, `tokenizer.json` 2 421 183, `tokenizer_config.json` 431. Pas de `reprise.pt` |
+| [`douaeelassal/ner-poids-v3-echelle-complet`](https://www.kaggle.com/datasets/douaeelassal/ner-poids-v3-echelle-complet) | les mêmes pièces, plus `crf.pt` 6 013 o ; `etat.json` 488 o. Pas de `reprise.pt` |
+
+L'ancien essai V3 à 0,911 reste dans
+[`douaeelassal/ner-poids-v3-complet`](https://www.kaggle.com/datasets/douaeelassal/ner-poids-v3-complet),
+toujours privé, non remplacé. L'essai V3 à 20 000 phrases reste dans
+[`douaeelassal/ner-poids-v3`](https://www.kaggle.com/datasets/douaeelassal/ner-poids-v3).
+
+Sur le poste, `modeles/v2/meilleur` contient encore le V2 à 20 000 phrases
+(`model.safetensors` présent). Ce n'est pas le V2 du 22/12. `modeles/v3/meilleur`
+contient `crf.pt` et les json, sans `model.safetensors`.
+
+## Où sont les poids de la démo
+
+| Endroit | État constaté le 22/12 au soir |
+|---|---|
+| `E:\poids_v3_echelle_complet` | poids V3 du 22/12 utilisés par la démo : `model.safetensors` 440 244 732 o, `config.json`, `tokenizer.json`, `tokenizer_config.json`, `crf.pt` 6 013 o, `etat.json` |
+| Google Drive | copie des poids du 22/12 non confirmée |
+| Kaggle | Datasets privés `ner-poids-v1-echelle-complet`, `ner-poids-v2-echelle-complet`, `ner-poids-v3-echelle-complet` |
+| Hugging Face | modèle et Space non publiés : la phase D n'est pas faite |
+
+Les poids V2 du 22/12 ne sont pas sur le poste. La démo locale tourne sur le V3.
+
+Aymane reçoit le zip `A_DONNER_A_AYMANE.zip`. Il n'a pas besoin du Drive.
 
 ## Où sont les réglages
 
 `config.yaml`. Une valeur changée = un essai différent. Le fichier
 `DECISIONS.md` explique chaque choix.
 
+Réglages de l'échelle du 22/12, lus dans les journaux : graine 1 ; V1 batch 32,
+2 passes, normalisation standard ; V2 et V3 batch 16, accumulation 2, 3 époques,
+lr 3e-5 ; V3 lr CRF 1e-3.
+
 ## Qui fait quoi
 
-La répartition se lit sur deux axes. Une personne **produit** le fichier et le
-pousse ; l'autre **valide** en relançant la même commande sur sa propre
-machine. Valider compte comme du travail : sans la validation, une étape n'est
-pas terminée.
+| Lot | Produit par | Validé par |
+|---|---|---|
+| Données, EDA, V1 | commun, poussé par Douae | Aymane relance la mise au point sur son poste |
+| Fine-tuning V2 et V3 | Douae | Aymane relit les journaux |
+| Évaluation | Aymane, avec `eval.py` | Douae compare au contrôle |
+| Analyse des erreurs | Aymane | Douae relit une famille sur deux |
+| Démo | Douae | Aymane teste quand les poids de la démo sont en place |
+| Rapport, slides, README | commun | relecture croisée |
 
-| Lot | Produit par | Validé par | Ce que ça donne |
+Le guide d'Aymane est dans le zip `A_DONNER_A_AYMANE.zip`, fichier
+`Guide_Aymane.docx`.
+
+## État des résultats — échelle sur tout le train
+
+Trois modèles, même train de 140 880 phrases, même validation de 17 610
+phrases, même test de 17 695 phrases. Graine 1. Le test est lu une fois, après
+la ligne `[gel]`. Les F1 ci-dessous sont ceux du **test**, pas de la validation.
+
+### Ce que disent les journaux
+
+V1, `resultats/v1_journal_echelle_complet.txt`, lancé le 22/12 à 03:06,
+`python v1_baseline.py --graine 1 --batch 32 --passes 2 --normaliser standard` :
+alpha retenu **1e-07**, F1 micro de validation **0,762** (le journal écrit aussi
+0,7624 au rechargement de la tête). `[alerte] alpha retenu 1e-07 est le plus
+PETIT de la grille`. `[phase] total de l'essai : 4041.5 s`.
+`pred_v1.json` écrit en 13 701 313 octets. 546 mots rognés passés à `O` dans
+27 phrases.
+
+V2, `resultats/v2_journal_echelle_complet.txt` :
+`train 140880 phrases, validation 17610 phrases, test non lu`.
+Validation : époque 1 **0,8913**, époque 2 **0,9084**, époque 3 **0,9115**,
+retenue. `[phase] entrainement : 2143.6 s`. Meilleur dossier
+`modeles/v2_complet/meilleur`. `pred_v2.json` écrit en 13 717 403 octets.
+
+V3, `resultats/v3_journal_echelle_complet.txt` :
+`[depart] transformeur repris depuis modeles/v2_complet/meilleur`.
+`[legalite] 435 transitions interdites sur 961 et 15 debuts interdits`.
+Pertes CRF 0,4579 → 0,3354 → 0,2601. Validation 0,9164 → 0,9189 → **0,9194**,
+époque 3 retenue. `[phase] entrainement : 2602.8 s`. Meilleur dossier
+`modeles/v3_echelle_complet/meilleur`. `pred_v3.json` écrit en 13 721 101 octets.
+
+Un premier essai V3 du même matin s'est arrêté pendant la validation, faute de
+`seqeval` : `resultats/v3_journal_echec_seqeval.txt` n'est pas dans le dépôt ;
+aucun checkpoint n'avait été écrit, le test n'avait pas été lu. L'essai retenu
+est la relance, après installation de `seqeval`.
+
+### Ancien essai du 22/12, non retenu
+
+Cet essai fixait 3 époques. Ce n'est plus le protocole retenu. Les notes
+ci-dessous restent écrites pour ne pas effacer l'historique.
+
+### Notes du test, rejouées sur le poste le 22/12
+
+`python eval.py`, mode strict, schéma IOB2, `digits=3`, support 28 344.
+Les trois CSV régénérés ont la même empreinte que les copies descendues de
+Kaggle.
+
+| Modèle | Précision | Rappel | F1 micro | F1 macro | Weighted | Types prédits | Lignes d'erreurs |
+|---|---|---|---|---|---|---|---|
+| V1 | 0,802 | 0,749 | **0,774** | 0,479 | 0,768 | 14 / 15 | 16 853 |
+| V2 | 0,918 | 0,895 | **0,906** | 0,709 | 0,903 | 14 / 15 | 6 069 |
+| V3 | 0,917 | 0,910 | **0,914** | 0,742 | 0,913 | 14 / 15 | 5 890 |
+
+Le seul type sans prédiction, pour les trois modèles, est `BIO` (5 entités
+dans le test). `INST` est prédit : F1 0,284 en V1, 0,601 en V2, 0,726 en V3.
+
+F1 par type, dans l'ordre de `eval.py` :
+
+| Type | Support | V1 | V2 | V3 |
+|---|---|---|---|---|
+| ANIM | 549 | 0,320 | 0,654 | 0,664 |
+| BIO | 5 | 0,000 | 0,000 | 0,000 |
+| CEL | 266 | 0,606 | 0,802 | 0,808 |
+| DIS | 409 | 0,439 | 0,714 | 0,735 |
+| EVE | 676 | 0,700 | 0,952 | 0,962 |
+| FOOD | 506 | 0,225 | 0,500 | 0,560 |
+| INST | 98 | 0,284 | 0,601 | 0,726 |
+| LOC | 9 955 | 0,847 | 0,967 | 0,972 |
+| MEDIA | 568 | 0,463 | 0,866 | 0,893 |
+| MYTH | 336 | 0,551 | 0,710 | 0,828 |
+| ORG | 1 674 | 0,632 | 0,947 | 0,952 |
+| PER | 9 162 | 0,947 | 0,983 | 0,986 |
+| PLANT | 491 | 0,347 | 0,592 | 0,652 |
+| TIME | 3 605 | 0,510 | 0,694 | 0,707 |
+| VEHI | 44 | 0,312 | 0,652 | 0,682 |
+
+Familles d'erreurs, une ligne = un mot :
+
+| Modèle | Entité manquée | Frontière | Fausse alerte | Mauvais type |
+|---|---|---|---|---|
+| V1 | 7 588 | 5 242 | 2 807 | 1 216 |
+| V2 | 2 585 | 818 | 1 747 | 919 |
+| V3 | 2 202 | 711 | 2 186 | 791 |
+
+### Transitions IOB2
+
+`python controler_iob2.py`, sortie dans `resultats/iob2_echelle_complet.txt`.
+Gold : 0 dans les trois fichiers.
+
+| Fichier | Transitions invalides | Phrases touchées | Verdict |
 |---|---|---|---|
-| Données & EDA + V1 | **commun**, poussé par Douae | Aymane relance `eda.py` puis `v1_baseline.py --subset 500` sur son poste | `figures/types.png`, `longueurs.png`, `equilibre.png`, `resultats/v1_journal_mise_a_u_point.txt` |
-| Fine-tuning & améliorations | **Douae** | Aymane relance un run et écrit une phrase sur les courbes | un fichier et une courbe par run |
-| Évaluation des résultats | **Aymane** | Douae relit le tableau comparatif | le tableau V1 / V2 / V3 |
-| Analyse des erreurs | **Aymane** | Douae reprend une famille d'erreurs sur deux | `resultats/erreurs.csv` |
-| Déploiement de la démo | **Douae** · contributions ouvertes | Aymane teste la démo sur son poste | `exemples.json`, `captures/` |
-| Rapport, slides, README | **commun** | relecture croisée : personne ne relit sa propre section | le dossier de rendu |
+| V1 | 3 138 | 2 609 (14,74 %) | critère non atteint, attendu pour V1 |
+| V2 | 292 | 261 (1,47 %) | critère non atteint, attendu pour V2 |
+| V3 | 0 | 0 | **CRITERE ATTEINT** |
 
-Aucun volume d'heures n'est affiché : on compare des fichiers déposés et des
-signatures. Cette répartition est une **proposition**, à valider à trois après
-la validation du sujet du 16/12.
+Le code de retour vaut 1 dès qu'un des trois fichiers a une transition
+invalide. Pour V3 seul, le code vaut 0.
 
-## Ce qui reste à écrire
+### Ce que cette échelle dit
 
-`train.py` n'existe pas sous ce nom : l'entraînement V2 est écrit dans
-`v2_finetune.py` (422 lignes, 18 381 octets) et **il a tourné**. Les poids du
-meilleur checkpoint sont dans `modeles/v2/meilleur/`, les prédictions du test
-dans `resultats/pred_v2.json` (17 695 phrases, SHA-256 dans
-`resultats/v2_mesure_test.txt`). V3 est écrit dans `v3_crf.py` (473 lignes,
-22 092 octets) : la couche CRF est comparée à l'énumération exhaustive de 30
-chaînes — `logZ`, Viterbi, score de l'or — et la plomberie est testée sur le vrai
-tokenizer, troncature comprise. **V3 n'a jamais tourné** : il lui faut le GPU et
-il démarre des poids du meilleur V2 (`--depart modeles/v2/meilleur`). Tout le
-reste (chargement, EDA, préparation alignée, V1, évaluation, démo) est déjà
-écrit. Les colonnes réelles du jeu `fr` sont `tokens` et `ner_tags`, lues dans la
-sortie de `python data.py` du 16/12 ; `baseline.py`, lui, a été supprimé du dépôt
-— c'est `v1_baseline.py` qui produit le modèle de comparaison, et
-`resultats/pred_v1.json` qui remplit le contrat d'interface.
+- À volume égal, V2 passe devant V1 (micro 0,774 → 0,906), et V3 passe devant
+  V2 (0,906 → 0,914). L'écart V3 − V2 est petit en micro (+0,008) et plus
+  net en macro (0,709 → 0,742).
+- Le critère du plan tient : V3 a 0 transition invalide. V1 et V2 en ont
+  encore.
+- Validation et test restent proches : V2 0,9115 puis 0,906 ; V3 0,9194 puis
+  0,914. La validation a choisi l'époque. Le test n'a servi qu'à la note.
+- `BIO` reste à 0,000 avec 5 entités. Trop rare pour conclure.
+- C'est une graine, un essai par modèle.
+- Ces notes ne se comparent pas à 0,762 / 0,831 / 0,880, ni à 0,911.
 
-Le 19/12, un défaut a été corrigé dans `v3_crf.py` avant tout lancement : la
-perte CRF était calculée **sous** `torch.autocast`, donc en fp16 sur GPU, alors
-que `logsumexp` déborde en demi-précision. Elle est maintenant calculée hors du
-bloc, en float32, les émissions restant en fp16 (une ligne déplacée, une ligne de
-commentaire). Sans ce correctif, l'essai V3 risquait une perte `nan` dès les
-premiers pas.
+## Histoire encore vraie, autre protocole
 
-## État des résultats
+### Échelle à 20 000 phrases
 
-V1 est mesuré. Sur la validation (17 610 phrases, alpha réglé sur 9 valeurs) :
-**F1 micro 0,749** avec `alpha = 3e-07` (P 0,778 R 0,723), consigné dans
-`resultats/v1_journal.txt`. Sur le test, `python eval.py resultats/pred_v1.json`
-donne **F1 micro 0,762** (P 0,776 R 0,748, support 28 344) et macro 0,446,
-mesure reprise dans `resultats/v1_mesure_test.txt`.
+Même code, 20 000 phrases d'entraînement, graine 1. Notes de test déjà
+consignées : V1 micro **0,762**, V2 **0,831**, V3 masquée **0,880**, macro V3
+**0,578**. V3 masquée : 0 transition invalide. V3 sans masque : 77 transitions
+invalides, micro 0,876. Le masque de légalité (−10 000 sur les transitions
+interdites) est resté dans `v3_crf.py` pour l'échelle sur tout le train.
 
-V2 est mesuré. Les poids ont été écrits sur le Drive de la session GPU puis
-téléchargés le 19/12 à 15:37 (archive de 403 Mo contenant les 5 fichiers du
-checkpoint). `etat.json` garde **2 époques** : perte 0,9371 puis 0,2622, F1 micro
-validation 0,7487 puis **0,8083** (retenu), avec lr 3e-5, batch 16, accumulation
-2. Le plan et la commande annoncée en prévoient 3 : la troisième n'est pas dans
-l'historique. Le journal complet de cet essai n'a pas été rapporté de la session,
-donc la cause exacte de cet arrêt n'est pas tracée — c'est le premier point à
-vérifier au prochain lancement (le quota GPU Colab a été coupé le 19/12 à 13:58).
-Sur le test, `python eval.py resultats/pred_v2.json`
-donne **F1 micro 0,831** (P 0,889 R 0,781, support 28 344), macro 0,324,
-weighted 0,781 — mesure du 19/12 dans `resultats/v2_mesure_test.txt`, avec
-`resultats/erreurs_v2_mesure.csv` (10 359 lignes). L'écart micro/macro vient de
-ce que **7 types sur 15** sont prédits (ANIM, EVE, LOC, MEDIA, ORG, PER, TIME) :
-les 8 autres n'ont aucune prédiction, donc un F1 à 0,000. V2 gagne sur presque
-tous les types fréquents (PER 0,940 → 0,963, LOC 0,852 → 0,940, ORG 0,627 →
-0,882, EVE 0,678 → 0,857, MEDIA 0,457 → 0,719) et perd sur TIME (0,481 → 0,400)
-et sur les types rares, que V1 atteignait un peu (CEL 0,540 → 0,000, FOOD 0,173
-→ 0,000, DIS 0,365 → 0,000, MYTH 0,516 → 0,000, PLANT 0,289 → 0,000, INST 0,250
-→ 0,000, VEHI 0,241 → 0,000, ANIM 0,276 → 0,102). Les familles d'erreurs suivent
-: entités manquées 7 210 → 5 672, frontières 4 647 → 1 904, fausses alertes
-3 283 → 654, mauvais type 1 878 → 2 129.
+Fichiers de cette échelle encore sur le poste, hors Git :
+`resultats/pred_v1.json` (13 705 530 o), `pred_v2.json` (13 694 173 o),
+`pred_v3.json` (13 718 371 o), `pred_v3_2112.json` (13 718 432 o).
+Ce ne sont **pas** les fichiers de l'échelle à 140 880 phrases.
 
-Un troisième chiffre compte, parce que le plan en fait le critère de réussite de
-V3 : les **transitions IOB2 invalides**, c'est-à-dire un `I-X` qui suit un `O` ou
-un `B-Y` d'un autre type. `python controler_iob2.py` les compte, sur les
-17 695 phrases du test que contiennent les deux fichiers : V1 en produit
-**3 102**, réparties dans 2 514 phrases (14,21 % des phrases), V2 **559** dans
-500 phrases (2,83 %), et
-le gold du corpus **0** — donc toutes viennent des modèles, pas de l'annotation.
-Sortie complète dans `resultats/transitions_iob2.txt`. C'est exactement ce que la
-couche CRF de V3 doit supprimer : Viterbi ne parcourt que des transitions
-autorisées, donc le critère « aucune transition invalide » est vérifiable, pas
-seulement espéré.
+### Essai V3 à 0,911, hors échelle
 
-V3 n'a aucun score : son essai reste à lancer sur GPU (Colab si le quota revient,
-sinon Kaggle). La démo, elle, est contrôlée **avec les vrais poids V2** : le 19/12,
-`python app.py --test` charge `modeles/v2/meilleur` sur le CPU du poste en 16,5 s
-et la phrase de validation du plan, « Marie Curie est née à Varsovie en 1867. »,
-rend **PER** « Marie Curie » (0,70) et **LOC** « Varsovie » (0,65) — 4,29 s pour la
-première phrase, 0,09 s ensuite. « en 1867 » n'est pas détecté, ce qui est
-cohérent avec le rappel TIME de 0,305 mesuré sur le test. Sortie complète dans
-`resultats/demo_phrase_plan.txt`. Un contrôle antérieur, le 18/12 avec des poids
-**fictices**, avait mesuré le serveur : aller-retour HTTP sur les 8 phrases,
-2 461 ms par phrase en médiane et 1,00 Go de RAM pour le processus (0,96 Go sans
-serveur). Les huit phrases de `exemples.json` viennent du split **validation**
-(17 610 phrases, aucune du test, aucune inventée) avec leur annotation ; la démo
-les affiche côte à côte pour une comparaison à l'œil, pas comme un score. La voie
-V3 de la démo n'est pas testée : il n'y a pas encore de poids V3.
+Le 21/12, V3 a été entraînée sur 140 880 phrases **en partant du V2 à
+20 000 phrases**. Test : micro **0,911**, macro **0,736**, 0 transition
+invalide, 5 923 lignes d'erreurs. Fichier
+`resultats/pred_v3_complet.json` (13 720 152 o). Ce 0,911 ne remplace pas
+l'échelle du 22/12 : V1 et V2 n'avaient pas vu le même volume, et V3 ne
+partait pas du V2 à 140 880 phrases. Le tableau type par type de cet essai
+n'est pas recopié ici : il décrit l'essai du 21/12, pas l'échelle retenue.
 
-La note officielle du test reste produite par Aymane avec `eval.py` sur les trois
-fichiers `pred_v*.json` (phase 5 du plan) ; les mesures ci-dessus sont les
-mesures de contrôle de Douae, obtenues avec le même script et les mêmes fichiers.
+## Démo
 
+Lancement sur le poste, poids V3 hors Git :
+
+```bash
+python app.py --poids E:\poids_v3_echelle_complet --modele v3 --port 7860
+```
+
+La page s'ouvre sur `http://127.0.0.1:7860`. Quatre onglets :
+
+- Extraction : une phrase, surlignage, tableau `entite`, `type`, `debut`, `fin`, export CSV, anonymisation.
+- Recherche : plusieurs fichiers `.txt`, une entité, tableau `document`, `phrase`, `type`.
+- Veille : comptage des entités et graphique des 10 plus citées.
+- Export JSON : texte et entités, accents conservés.
+
+Contrôle rejoué le 22/12 au soir sur la démo V3, après le design. Ce ne sont
+pas des scores. « Marie Curie est née à Varsovie en 1867. » a donné
+`Marie Curie` = PER aux positions 0–11 et `Varsovie` = LOC aux positions 22–30.
+`1867` n'est pas sorti. « Elle est née en 1867. » a donné `1867` = TIME.
+« C'est Pierre qui parle. » a donné `Pierre` = MYTH.
+
+Le bouton Analyser écrit déjà le fichier CSV. Le bouton Exporter CSV le
+réécrit. Les positions sont des indices de caractères, fin exclue.
+
+L'ancien contrôle 4 phrases sur 8 du 21/12 portait sur les poids V3 à
+20 000 phrases. Il ne décrit pas les poids du 22/12. Aucun nouveau 4/8 n'a
+été mesuré.
+
+`resultats/demo_phrase_plan.txt` reste la sortie du 19/12 sur les poids V2.
+
+## Résultat corrigé du 25/12
+
+Sélection sur la validation, puis test une seule fois.
+Preuves : `resultats/eval_v2_corrige.txt`, `resultats/eval_v3_corrige.txt`,
+`resultats/iob2_corrige.txt`, `resultats/v2_metriques.json`,
+`resultats/v3_metriques.json`.
+
+| Modèle | Époque retenue | F1 validation | Précision test | Rappel test | F1 micro test | F1 macro test |
+|---|---|---|---|---|---|---|
+| V2 | 7 | 0,9167 | 0,916 | 0,910 | **0,913** | 0,748 |
+| V3 | 5 | 0,9187 | 0,914 | 0,909 | **0,912** | 0,741 |
+
+V1 reste à 0,774 en F1 micro de test. Ce chiffre n'a pas été recalculé le 25/12.
+
+| Fichier | Transitions IOB2 invalides | Verdict |
+|---|---|---|
+| `pred_v2_corrige.json` | 207 dans 193 phrases | critère non atteint |
+| `pred_v3_corrige.json` | 0 | critère atteint |
+
+## Poids corrigés
+
+Les fichiers `model.safetensors` font environ 440 Mo chacun. Ils restent hors Git.
+
+- V2 retenu : dossier `meilleur_V2`, époque 7, sans `crf.pt`
+- V3 retenu : dossier `meilleur_V3`, époque 5, avec `crf.pt`
+
+Ils ont été utilisés depuis le Dataset Kaggle `ner-modeles-corriges` du compte
+`douaeelassal`. Une copie locale de travail est dans
+`E:\ner_test_kaggle\modeles` sur le poste du projet. Pour rejouer la
+prédiction : `predire_test_corrige.py`, puis `eval.py`. Les anciens
+`pred_v2.json` et `pred_v3.json` ne doivent pas être écrasés.
+
+## Ce qu'Aymane mesure
+
+La note du test corrigé se recalcule avec `eval.py` sur
+`pred_v2_corrige.json` et `pred_v3_corrige.json`. Les nombres ci-dessus
+viennent de cette mesure du 25/12/2026. Les notes du 22/12 restent plus bas,
+comme ancien essai non retenu.
+
+## Limites connues
+
+1. Dates. Le modèle, pour le type TIME, reconnaît parfois une année seule. Sur les phrases de contrôle du 22/12, « Elle est née en 1867. » a donné `1867` = `B-TIME`, et « La réunion aura lieu en mars 2024. » a donné `2024` = `B-TIME` avec `mars` = `O`. Il n’a pas reconnu la date complète « 14 juillet 1789 » : les trois mots sont restés `O`. Cause constatée dans le corpus, comptée le 22/12 sur les mots de 4 chiffres entre 1000 et 2099, et sur les suites jour + mois + année : dans le train, 32 047 années sur 49 801 sont étiquetées O et 16 557 TIME ; 1 738 dates complètes sur 2 055 sont entièrement O. Dans la validation, 3 632 années sur 6 275 sont étiquetées O et 2 594 TIME ; 102 dates complètes sur 124 sont entièrement O. Le modèle a appris ces annotations. Ce sont des mesures sur le train et la validation, jamais sur le test.
+
+2. Majuscules. Sans majuscule, les noms propres ne sont pas reconnus. Exemple isolé, pas un résultat : « hier j'ai vu emmanuel macron à lyon avec le Titanic de Cameron. » n’a pas donné `emmanuel`, `macron` ni `lyon`. La même phrase avec majuscules, « Hier j'ai vu Emmanuel Macron à Lyon avec le Titanic de Cameron. », a donné `Emmanuel Macron` = PER et `Lyon` = LOC.
+
+3. Domaine. Le modèle a été entraîné sur Wikipédia et Wikinews, donc les textes familiers ou avec fautes sont moins bien traités.
+
+4. Troncature à 128 sous-mots. Un mot rogné reçoit O. Chiffres de `resultats/troncatures.txt`, comptés le 16/12 par `prepare.py` : train, 147 phrases au-dessus de 128 sous-mots, 140 phrases avec au moins un mot perdu, 2 927 mots perdus, 242 étiquettes d’entité détruites ; validation, 26 phrases au-dessus de 128 sous-mots, 26 phrases avec au moins un mot perdu, 424 mots perdus, 13 étiquettes d’entité détruites.
 
 ## Licence des données
 
