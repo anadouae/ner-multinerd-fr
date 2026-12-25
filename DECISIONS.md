@@ -272,7 +272,37 @@ Quoi : V2 et V3 ont été réentraînés sur le train seul, avec arrêt sur le F
 Pourquoi : l'essai du 22/12 fixait 3 époques. Ce n'était pas un choix prouvé par la validation. Le résultat retenu doit venir du modèle choisi sur la validation.
 Effet : README, courbes et fichiers `resultats/*_corrige*` portent ces mesures. Les notes V2 0,906 et V3 0,914 du 22/12 restent l'ancien essai, non retenu. V1 n'a pas été réentraîné. Les poids restent hors Git.
 
+## 2026-12-25 — Evaluation d'Aymane rejouee sur les modeles corriges
+Quoi : `resultats/erreurs.csv` du 21/12 est remplace par la sortie de `eval.py` sur `pred_v3_corrige.json` : 6006 lignes. `aymane.py` et `Guide_Aymane_tout_le_train.docx` notent V1 inchange, V2 epoque 7 et V3 epoque 5. `resultats/comparaison_categories.txt` porte V2 micro 0,913 et V3 micro 0,912.
+Pourquoi : le fichier d'erreurs du 21/12 et le guide du 22/12 decrivaient l'ancien essai. La note retenue est celle du 25/12.
+Effet : V3 retenu reste l'epoque 5, pas l'epoque 7. V1 n'a pas ete reentraine. `eval.py` n'a pas ete modifie.
+
 ## 2026-12-25 — API REST, journal sans la phrase, tests et Docker
 Quoi : `deploiement/api.py` expose `POST /predire` et une page simple. L'API refuse un texte vide, plus de 4 000 caractères, ou un caractère de contrôle. Le journal garde la longueur, pas la phrase. `tests/test_api.py` rejoue ces refus et, si les poids sont là, la phrase Marie Curie. `docker compose up` lance l'API ; les poids sont montés, pas copiés dans l'image.
 Pourquoi : le sujet valorise Docker, la journalisation et un petit jeu de tests d'API. Gradio et Streamlit restent les démos locales.
 Effet : le lancement Docker demande `NER_POIDS`. Le dépôt Hugging Face public n'est toujours pas le V3 corrigé du 25/12.
+
+## 2026-12-25 — Le protocole d'Aymane nomme pred_v1_complet.json
+Quoi : `resultats/protocole_evaluation.txt` citait `pred_v1.json` pour V1, alors que la note du 25/12 a été rejouée sur `pred_v1_complet.json` (13 701 313 o, micro 0,774). Le README disait aussi que V1 n'avait pas été recalculé le 25/12.
+Pourquoi : l'audit des tâches d'Aymane exige le nom du fichier réellement noté. `pred_v1.json` est l'ancien fichier à 20 000 phrases, micro 0,762.
+Effet : le protocole, le README et cette page nomment `pred_v1_complet.json`. Les scores V2 0,913 et V3 0,912 ne changent pas.
+
+## 2026-12-25 — Retrait des traces V2/V3 de l'essai a 3 epoques
+Quoi : suppression de `resultats/eval_v2_echelle_complet.txt`, `eval_v3_echelle_complet.txt`, `v2_journal_echelle_complet.txt`, `v3_journal_echelle_complet.txt`, `iob2_echelle_complet.txt`, `erreurs_v2_echelle_complet.csv` et `erreurs_v3_echelle_complet.csv`. Aucun fichier nomme `echec` n'existait. Les notes 0,906 et 0,914 etaient celles de l'ancien essai.
+Pourquoi : ces fichiers gardaient les scores de l'ancienne version a 3 epoques. Le resultat retenu est celui du 25/12.
+Effet : les mesures du 25/12, le code, l'API, Docker et les tests restent en place.
+
+## 2026-12-25 — Retrait des traces V1 de l'essai du 22/12
+Quoi : suppression de `resultats/eval_v1_echelle_complet.txt` (cree le 22/12/2026 13:46:44) et `resultats/v1_journal_echelle_complet.txt` (cree le 22/12/2026 13:47:55).
+Pourquoi : le demandeur ne veut plus aucune trace de l'ancienne version, meme pour V1.
+Effet : la note V1 retenue reste `eval_v1.txt` du 25/12, micro 0,774. Le code `v1_baseline.py` est conserve.
+
+## 2026-12-25 — Restauration de pred_v1_complet.json
+Quoi : `resultats/pred_v1_complet.json` a ete remis dans le depot. Git ne l'avait jamais suivi, car `.gitignore` ignore `resultats/pred_v*.json`. La copie restauree vient de `E:\ner_preuves_echelle_complet\fichiers\pred_v1_complet.json` : 13 701 313 octets, SHA-256 `ee4e29ec662378d2f09d6eb0aaabdbf379e724e44754e32cb7e0e7f897e4626e`. La meme empreinte est dans `E:\aymane_eval_corrige\resultats\pred_v1.json`.
+Pourquoi : ce fichier date du 22/12, mais c'est la source des mesures V1 du 25/12, micro 0,774.
+Effet : `.gitignore` garde l'exception `!resultats/pred_v1_complet.json`. Les autres `pred_v*.json` restent hors Git.
+
+## 2026-12-25 — Retrait des resultats dates du 22/12 ou avant
+Quoi : suppression des fichiers de `resultats/` dates du 22/12/2026 ou avant, hors `pred_v1_complet.json` restaure ensuite : `.gitkeep`, `chiffres_corpus.txt`, `demo_phrase_plan.txt`, `etape0_env.txt`, `transitions_iob2.txt`, `troncatures.txt`, `v1_journal.txt`, `v1_journal_mise_a_u_point.txt`, `v1_mesure_test.txt`, `v2_journal_mise_au_point.txt`, `v2_mesure_test.txt`, `v3_journal.txt`, `v3_journal_brut_pid199.txt`.
+Pourquoi : le demandeur ne veut plus de fichiers de resultats dates du 22/12 ou avant, sauf le code V1 et les mesures corrigees du 25/12.
+Effet : les mesures du 25/12 restent dans `resultats/`. `pred_v1_complet.json` reste la source V1, micro 0,774.

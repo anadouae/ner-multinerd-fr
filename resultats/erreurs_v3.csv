@@ -1,0 +1,6007 @@
+mot,attendu,predit,famille
+1931,RIEN,TIME,fausse alerte
+dystrophie,DIS,DIS,frontiere
+musculaire,DIS,DIS,frontiere
+champion,RIEN,EVE,fausse alerte
+de,RIEN,EVE,fausse alerte
+France,RIEN,EVE,fausse alerte
+de,RIEN,EVE,fausse alerte
+poursuite,RIEN,EVE,fausse alerte
+Cuenca,LOC,PER,mauvais type
+loi,TIME,RIEN,entite manquee
+des,TIME,RIEN,entite manquee
+huit,TIME,RIEN,entite manquee
+heures,TIME,RIEN,entite manquee
+1908,RIEN,TIME,fausse alerte
+1997,TIME,RIEN,entite manquee
+premier,LOC,TIME,mauvais type
+Empire,LOC,TIME,mauvais type
+avifaune,ANIM,RIEN,entite manquee
+espèces,ANIM,RIEN,entite manquee
+de,ANIM,RIEN,entite manquee
+mésanges,ANIM,RIEN,entite manquee
+bandes,FOOD,RIEN,entite manquee
+nombreuses,FOOD,RIEN,entite manquee
+mésanges,RIEN,ANIM,fausse alerte
+bleues,RIEN,ANIM,fausse alerte
+granivore,ANIM,RIEN,entite manquee
+rondes,FOOD,RIEN,entite manquee
+mixtes,FOOD,RIEN,entite manquee
+roitelet,RIEN,ANIM,fausse alerte
+mésange,RIEN,ANIM,fausse alerte
+charbonnière,RIEN,ANIM,fausse alerte
+mésange,RIEN,ANIM,fausse alerte
+à,RIEN,ANIM,fausse alerte
+longue,RIEN,ANIM,fausse alerte
+queue,RIEN,ANIM,fausse alerte
+immortelles,PLANT,RIEN,entite manquee
+peste,RIEN,DIS,fausse alerte
+1915,TIME,RIEN,entite manquee
+1917,TIME,RIEN,entite manquee
+suette,DIS,RIEN,entite manquee
+1800,RIEN,TIME,fausse alerte
+1807,RIEN,TIME,fausse alerte
+maladie,RIEN,DIS,fausse alerte
+infectieuse,RIEN,DIS,fausse alerte
+1802,RIEN,TIME,fausse alerte
+1851,RIEN,TIME,fausse alerte
+Verquigneul,LOC,ORG,mauvais type
+pommes,FOOD,RIEN,entite manquee
+de,FOOD,RIEN,entite manquee
+terre,FOOD,RIEN,entite manquee
+1918,TIME,RIEN,entite manquee
+1120,RIEN,TIME,fausse alerte
+Légende,MEDIA,RIEN,entite manquee
+dorée,MEDIA,RIEN,entite manquee
+1528,RIEN,TIME,fausse alerte
+Chevaux,ANIM,RIEN,entite manquee
+1914,RIEN,TIME,fausse alerte
+5,TIME,RIEN,entite manquee
+novembre,TIME,RIEN,entite manquee
+1874,RIEN,TIME,fausse alerte
+1873,TIME,RIEN,entite manquee
+1820,RIEN,TIME,fausse alerte
+1613,TIME,RIEN,entite manquee
+hiver,RIEN,TIME,fausse alerte
+1785,TIME,RIEN,entite manquee
+1809,TIME,RIEN,entite manquee
+1865,TIME,RIEN,entite manquee
+pédérastie,RIEN,DIS,fausse alerte
+majorité,TIME,TIME,frontiere
+sexuelle,TIME,TIME,frontiere
+Atago,LOC,LOC,frontiere
+planètes,CEL,RIEN,entite manquee
+gazeuses,CEL,RIEN,entite manquee
+Gilgamesh,PER,PER,frontiere
+Uruk,LOC,PER,mauvais type
+1847,RIEN,TIME,fausse alerte
+Didon,PER,MYTH,mauvais type
+sotho,MEDIA,LOC,mauvais type
+du,MEDIA,LOC,mauvais type
+Sud,MEDIA,LOC,mauvais type
+427,RIEN,TIME,fausse alerte
+347,RIEN,TIME,fausse alerte
+1596,RIEN,TIME,fausse alerte
+1650,RIEN,TIME,fausse alerte
+1825,RIEN,TIME,fausse alerte
+1887,RIEN,TIME,fausse alerte
+1898,RIEN,TIME,fausse alerte
+1925,RIEN,TIME,fausse alerte
+saké,FOOD,RIEN,entite manquee
+Yokosuka,VEHI,INST,mauvais type
+D,VEHI,INST,mauvais type
+4,VEHI,INST,mauvais type
+Y,VEHI,INST,mauvais type
+4,VEHI,INST,mauvais type
+Yokosuka,VEHI,INST,mauvais type
+MXY-7,VEHI,INST,mauvais type
+Ohka,VEHI,INST,mauvais type
+2009,TIME,RIEN,entite manquee
+2012,TIME,RIEN,entite manquee
+aquatiques,PLANT,RIEN,entite manquee
+plantes,RIEN,PLANT,fausse alerte
+herbacées,RIEN,PLANT,fausse alerte
+1215,RIEN,TIME,fausse alerte
+château,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Montségur,LOC,LOC,frontiere
+1847,RIEN,TIME,fausse alerte
+espalier,PLANT,RIEN,entite manquee
+sharka,DIS,DIS,frontiere
+1097,RIEN,TIME,fausse alerte
+1237,RIEN,TIME,fausse alerte
+European,RIEN,ORG,fausse alerte
+seed,RIEN,ORG,fausse alerte
+association,RIEN,ORG,fausse alerte
+1755,RIEN,TIME,fausse alerte
+1555,RIEN,TIME,fausse alerte
+décennie,TIME,TIME,frontiere
+2000,TIME,TIME,frontiere
+-,TIME,TIME,frontiere
+2009,TIME,TIME,frontiere
+1905,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1980,TIME,RIEN,entite manquee
+Forces,MEDIA,ORG,mauvais type
+aériennes,MEDIA,ORG,mauvais type
+françaises,MEDIA,ORG,mauvais type
+libres,MEDIA,ORG,mauvais type
+Mont-Blanc,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Cheilon,LOC,LOC,frontiere
+1750,RIEN,TIME,fausse alerte
+1794,RIEN,TIME,fausse alerte
+décades,RIEN,TIME,fausse alerte
+1548,RIEN,TIME,fausse alerte
+1557,RIEN,TIME,fausse alerte
+Franciscains,RIEN,ORG,fausse alerte
+1684,RIEN,TIME,fausse alerte
+ours,RIEN,ANIM,fausse alerte
+à,RIEN,ANIM,fausse alerte
+lunettes,RIEN,ANIM,fausse alerte
+tapir,RIEN,ANIM,fausse alerte
+des,RIEN,ANIM,fausse alerte
+montagnes,RIEN,ANIM,fausse alerte
+joumada,TIME,RIEN,entite manquee
+ath-thania,TIME,RIEN,entite manquee
+1917,RIEN,TIME,fausse alerte
+1841,RIEN,TIME,fausse alerte
+1779,RIEN,TIME,fausse alerte
+2011,TIME,RIEN,entite manquee
+jus,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+fruits,RIEN,FOOD,fausse alerte
+1859,TIME,RIEN,entite manquee
+1865,TIME,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1980,RIEN,TIME,fausse alerte
+années,RIEN,TIME,fausse alerte
+1990,RIEN,TIME,fausse alerte
+carnaval,EVE,LOC,mauvais type
+de,EVE,LOC,mauvais type
+Dunkerque,EVE,LOC,mauvais type
+1949,TIME,RIEN,entite manquee
+C.,ANIM,RIEN,entite manquee
+submersum,ANIM,RIEN,entite manquee
+Nelumbo,PLANT,ANIM,mauvais type
+1875,TIME,RIEN,entite manquee
+1777,RIEN,TIME,fausse alerte
+1778,TIME,RIEN,entite manquee
+1355,TIME,RIEN,entite manquee
+1357,TIME,RIEN,entite manquee
+Lumières,TIME,TIME,frontiere
+Place,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+la,LOC,LOC,frontiere
+Concorde,LOC,LOC,frontiere
+années,RIEN,TIME,fausse alerte
+1830,RIEN,TIME,fausse alerte
+1961,RIEN,TIME,fausse alerte
+Beverly,MEDIA,LOC,mauvais type
+Hills,MEDIA,LOC,mauvais type
+90210,MEDIA,LOC,mauvais type
+fromage,FOOD,FOOD,frontiere
+portugais,FOOD,FOOD,frontiere
+Thérèse,MYTH,PER,mauvais type
+d',MYTH,PER,mauvais type
+Avila,MYTH,PER,mauvais type
+Floc',PER,RIEN,entite manquee
+h,PER,RIEN,entite manquee
+1922,RIEN,TIME,fausse alerte
+2006,TIME,RIEN,entite manquee
+2017,TIME,RIEN,entite manquee
+541,RIEN,TIME,fausse alerte
+Cincinnatus,PER,LOC,mauvais type
+51,RIEN,TIME,fausse alerte
+av.,RIEN,TIME,fausse alerte
+J.,RIEN,TIME,fausse alerte
+-,RIEN,TIME,fausse alerte
+C.,RIEN,TIME,fausse alerte
+80,TIME,RIEN,entite manquee
+av.,TIME,RIEN,entite manquee
+J.,TIME,RIEN,entite manquee
+-,TIME,RIEN,entite manquee
+C.,TIME,RIEN,entite manquee
+59,RIEN,TIME,fausse alerte
+av.,RIEN,TIME,fausse alerte
+J.,RIEN,TIME,fausse alerte
+-,RIEN,TIME,fausse alerte
+C.,RIEN,TIME,fausse alerte
+330,RIEN,TIME,fausse alerte
+Stilicon,PER,LOC,mauvais type
+Aspar,PER,LOC,mauvais type
+Ricimer,PER,LOC,mauvais type
+400,RIEN,TIME,fausse alerte
+405,RIEN,TIME,fausse alerte
+434,RIEN,TIME,fausse alerte
+459,RIEN,TIME,fausse alerte
+1562,RIEN,TIME,fausse alerte
+1635,RIEN,TIME,fausse alerte
+année,RIEN,TIME,fausse alerte
+civile,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1930,TIME,RIEN,entite manquee
+escabèche,FOOD,RIEN,entite manquee
+soupe,RIEN,FOOD,fausse alerte
+à,RIEN,FOOD,fausse alerte
+l,RIEN,FOOD,fausse alerte
+',RIEN,FOOD,fausse alerte
+ail,RIEN,FOOD,fausse alerte
+concombre,RIEN,PLANT,fausse alerte
+1998,TIME,RIEN,entite manquee
+2011,TIME,RIEN,entite manquee
+période,TIME,RIEN,entite manquee
+prédynastique,TIME,RIEN,entite manquee
+1970,TIME,TIME,frontiere
+Confédération,LOC,RIEN,entite manquee
+suisse,LOC,RIEN,entite manquee
+1848,RIEN,TIME,fausse alerte
+49,TIME,RIEN,entite manquee
+av.,TIME,RIEN,entite manquee
+J.,TIME,RIEN,entite manquee
+-,TIME,RIEN,entite manquee
+C.,TIME,RIEN,entite manquee
+48,TIME,RIEN,entite manquee
+av.,TIME,RIEN,entite manquee
+J.,TIME,RIEN,entite manquee
+-,TIME,RIEN,entite manquee
+C.,TIME,RIEN,entite manquee
+47,TIME,RIEN,entite manquee
+av.,TIME,RIEN,entite manquee
+J.,TIME,RIEN,entite manquee
+-,TIME,RIEN,entite manquee
+C.,TIME,RIEN,entite manquee
+Nokia,INST,VEHI,mauvais type
+3310,INST,VEHI,mauvais type
+-,RIEN,TIME,fausse alerte
+3150,RIEN,TIME,fausse alerte
+constellation,CEL,RIEN,entite manquee
+étoiles,RIEN,CEL,fausse alerte
+filantes,RIEN,CEL,fausse alerte
+1266,RIEN,TIME,fausse alerte
+1268,RIEN,TIME,fausse alerte
+1830,TIME,RIEN,entite manquee
+400,TIME,RIEN,entite manquee
+000,TIME,RIEN,entite manquee
+av.,TIME,RIEN,entite manquee
+J.,TIME,RIEN,entite manquee
+-,TIME,RIEN,entite manquee
+C.,TIME,RIEN,entite manquee
+préhistorique,TIME,RIEN,entite manquee
+Gand,LOC,ORG,mauvais type
+1930,TIME,RIEN,entite manquee
+1818,RIEN,TIME,fausse alerte
+1822,RIEN,TIME,fausse alerte
+41,RIEN,TIME,fausse alerte
+1965,TIME,RIEN,entite manquee
+Wilhelmus,MEDIA,RIEN,entite manquee
+juin,TIME,TIME,frontiere
+2009,TIME,TIME,frontiere
+1963,RIEN,TIME,fausse alerte
+1994,TIME,RIEN,entite manquee
+1972,TIME,RIEN,entite manquee
+1973,TIME,RIEN,entite manquee
+1989,RIEN,TIME,fausse alerte
+1942,TIME,RIEN,entite manquee
+1950,TIME,RIEN,entite manquee
+1961,TIME,RIEN,entite manquee
+Limoges-Angoulême,RIEN,LOC,fausse alerte
+nébuleuse,CEL,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1860,TIME,RIEN,entite manquee
+1958,RIEN,TIME,fausse alerte
+1959,RIEN,TIME,fausse alerte
+2002,RIEN,TIME,fausse alerte
+2003,RIEN,TIME,fausse alerte
+2005,RIEN,TIME,fausse alerte
+2006,TIME,RIEN,entite manquee
+Fara,LOC,MYTH,mauvais type
+époque,RIEN,TIME,fausse alerte
+archaïque,RIEN,TIME,fausse alerte
+Lituanie,LOC,LOC,frontiere
+Phidias,PER,MYTH,mauvais type
+1895,TIME,RIEN,entite manquee
+août,TIME,TIME,frontiere
+1941,TIME,TIME,frontiere
+Abies,ANIM,RIEN,entite manquee
+firma,ANIM,RIEN,entite manquee
+Chamaecyparis,ANIM,RIEN,entite manquee
+obtusa,ANIM,RIEN,entite manquee
+Cryptomeria,PLANT,RIEN,entite manquee
+japonica,PLANT,RIEN,entite manquee
+Sciadopitys,PLANT,RIEN,entite manquee
+verticillata,PLANT,RIEN,entite manquee
+Trochodendron,PLANT,RIEN,entite manquee
+aralioides,PLANT,RIEN,entite manquee
+1997,RIEN,TIME,fausse alerte
+Ponthion,LOC,LOC,frontiere
+978,TIME,RIEN,entite manquee
+1027,TIME,RIEN,entite manquee
+1027,TIME,RIEN,entite manquee
+1033,TIME,RIEN,entite manquee
+cancers,RIEN,DIS,fausse alerte
+sucrée,FOOD,RIEN,entite manquee
+crème,RIEN,FOOD,fausse alerte
+fouettée,RIEN,FOOD,fausse alerte
+crème,RIEN,FOOD,fausse alerte
+fleurette,RIEN,FOOD,fausse alerte
+choux,RIEN,FOOD,fausse alerte
+à,RIEN,FOOD,fausse alerte
+la,RIEN,FOOD,fausse alerte
+crème,RIEN,FOOD,fausse alerte
+café,FOOD,RIEN,entite manquee
+chocolat,FOOD,RIEN,entite manquee
+2012,RIEN,TIME,fausse alerte
+citron,RIEN,PLANT,fausse alerte
+îles,FOOD,RIEN,entite manquee
+flottantes,FOOD,RIEN,entite manquee
+crème,RIEN,FOOD,fausse alerte
+anglaise,RIEN,FOOD,fausse alerte
+coulis,FOOD,FOOD,frontiere
+1979,RIEN,TIME,fausse alerte
+1980,RIEN,TIME,fausse alerte
+1893,RIEN,TIME,fausse alerte
+1893,RIEN,TIME,fausse alerte
+médiévale,TIME,TIME,frontiere
+Attila,PER,LOC,mauvais type
+1973,RIEN,TIME,fausse alerte
+Mosson,LOC,RIEN,entite manquee
+astre,CEL,RIEN,entite manquee
+France,LOC,LOC,frontiere
+1914,TIME,RIEN,entite manquee
+Waïfre,PER,RIEN,entite manquee
+1915,RIEN,TIME,fausse alerte
+Marmota,ANIM,RIEN,entite manquee
+monax,ANIM,RIEN,entite manquee
+épinard,RIEN,PLANT,fausse alerte
+dysmorphophobie,DIS,RIEN,entite manquee
+dépressives,RIEN,DIS,fausse alerte
+névrotiques,RIEN,DIS,fausse alerte
+houblon,PLANT,RIEN,entite manquee
+fenugrec,FOOD,RIEN,entite manquee
+compléments,RIEN,FOOD,fausse alerte
+alimentaires,RIEN,FOOD,fausse alerte
+gériatrie,RIEN,DIS,fausse alerte
+1630,TIME,RIEN,entite manquee
+1898,RIEN,TIME,fausse alerte
+1898,RIEN,TIME,fausse alerte
+1925,RIEN,TIME,fausse alerte
+1886,RIEN,TIME,fausse alerte
+1930,TIME,TIME,frontiere
+B-36,RIEN,VEHI,fausse alerte
+Io,CEL,PER,mauvais type
+1610,RIEN,TIME,fausse alerte
+Idiom,MEDIA,LOC,mauvais type
+Neutral,MEDIA,LOC,mauvais type
+1957,TIME,RIEN,entite manquee
+511,RIEN,TIME,fausse alerte
+1915,RIEN,TIME,fausse alerte
+1916,RIEN,TIME,fausse alerte
+1916,RIEN,TIME,fausse alerte
+1852,RIEN,TIME,fausse alerte
+Moselle,LOC,LOC,frontiere
+canalisée,LOC,LOC,frontiere
+Phalsbourg,LOC,MEDIA,mauvais type
+Toul-Rosières,LOC,MEDIA,mauvais type
+La,RIEN,MEDIA,fausse alerte
+Cuisine,RIEN,MEDIA,fausse alerte
+des,RIEN,MEDIA,fausse alerte
+mousquetaires,RIEN,MEDIA,fausse alerte
+La,ORG,ORG,frontiere
+Poste,ORG,ORG,frontiere
+Harvard,LOC,ORG,mauvais type
+Square,LOC,ORG,mauvais type
+1640,RIEN,TIME,fausse alerte
+1687,TIME,RIEN,entite manquee
+giroflier,PLANT,RIEN,entite manquee
+clou,RIEN,PLANT,fausse alerte
+de,RIEN,PLANT,fausse alerte
+girofle,RIEN,PLANT,fausse alerte
+noyer,RIEN,PLANT,fausse alerte
+1974,TIME,RIEN,entite manquee
+1977,RIEN,TIME,fausse alerte
+1998,RIEN,TIME,fausse alerte
+1684,TIME,RIEN,entite manquee
+2006,TIME,RIEN,entite manquee
+monotrope,PLANT,RIEN,entite manquee
+sucepin,PLANT,RIEN,entite manquee
+Commelina,PLANT,RIEN,entite manquee
+1944,RIEN,TIME,fausse alerte
+station,LOC,LOC,frontiere
+La,LOC,LOC,frontiere
+Chapelle,LOC,LOC,frontiere
+COP,RIEN,EVE,fausse alerte
+21,RIEN,EVE,fausse alerte
+1997,TIME,RIEN,entite manquee
+2006,TIME,RIEN,entite manquee
+Néfertari,PER,MYTH,mauvais type
+années,TIME,TIME,frontiere
+1960,TIME,TIME,frontiere
+sillon,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Bretagne,LOC,LOC,frontiere
+1860,RIEN,TIME,fausse alerte
+1932,RIEN,TIME,fausse alerte
+1981,TIME,RIEN,entite manquee
+Néfertari,PER,MYTH,mauvais type
+1918,TIME,RIEN,entite manquee
+1989,RIEN,TIME,fausse alerte
+Néfertari,PER,MYTH,mauvais type
+1948,RIEN,TIME,fausse alerte
+bœuf,FOOD,ANIM,mauvais type
+de,FOOD,ANIM,mauvais type
+Kōbe,FOOD,ANIM,mauvais type
+boeuf,RIEN,FOOD,fausse alerte
+Chiya,RIEN,FOOD,fausse alerte
+Circé,PER,MYTH,mauvais type
+Euryclée,PER,MYTH,mauvais type
+Ulysse,RIEN,MYTH,fausse alerte
+1925,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1830,TIME,RIEN,entite manquee
+mangouste,RIEN,ANIM,fausse alerte
+Gaffiot,RIEN,PER,fausse alerte
+1681,TIME,RIEN,entite manquee
+1704,TIME,RIEN,entite manquee
+Notre-Dame-de-Bonne-Nouvelle,RIEN,PER,fausse alerte
+ail,PLANT,RIEN,entite manquee
+échalote,PLANT,RIEN,entite manquee
+1855,TIME,RIEN,entite manquee
+1858,TIME,RIEN,entite manquee
+1857,TIME,RIEN,entite manquee
+banchan,FOOD,RIEN,entite manquee
+Ulmaceae,PLANT,RIEN,entite manquee
+Celtis,RIEN,PLANT,fausse alerte
+2008,TIME,RIEN,entite manquee
+plantes,PLANT,RIEN,entite manquee
+à,PLANT,RIEN,entite manquee
+fleurs,PLANT,RIEN,entite manquee
+département,LOC,LOC,frontiere
+des,LOC,LOC,frontiere
+Hauts-de-Seine,LOC,LOC,frontiere
+1968,RIEN,TIME,fausse alerte
+2010,RIEN,TIME,fausse alerte
+2012,RIEN,TIME,fausse alerte
+2009,RIEN,TIME,fausse alerte
+l',TIME,RIEN,entite manquee
+époque,TIME,RIEN,entite manquee
+moderne,TIME,RIEN,entite manquee
+1948,TIME,RIEN,entite manquee
+1960,TIME,RIEN,entite manquee
+MQM,RIEN,ORG,fausse alerte
+mont,LOC,LOC,frontiere
+Mycale,LOC,LOC,frontiere
+440,RIEN,TIME,fausse alerte
+av.,RIEN,TIME,fausse alerte
+J.,RIEN,TIME,fausse alerte
+-,RIEN,TIME,fausse alerte
+C.,RIEN,TIME,fausse alerte
+1979,RIEN,TIME,fausse alerte
+1962,RIEN,TIME,fausse alerte
+1962,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1970,TIME,RIEN,entite manquee
+1968,RIEN,TIME,fausse alerte
+1982,RIEN,TIME,fausse alerte
+1986,RIEN,TIME,fausse alerte
+Mars,INST,MEDIA,mauvais type
+Climate,INST,MEDIA,mauvais type
+Orbiter,INST,MEDIA,mauvais type
+Mars,VEHI,MEDIA,mauvais type
+Polar,VEHI,MEDIA,mauvais type
+Lander,VEHI,MEDIA,mauvais type
+1999,RIEN,TIME,fausse alerte
+COBE,INST,RIEN,entite manquee
+Europe,CEL,CEL,frontiere
+Jupiter,INST,CEL,mauvais type
+Europa,INST,CEL,mauvais type
+Orbiter,INST,CEL,mauvais type
+programme,MEDIA,MEDIA,frontiere
+New,MEDIA,MEDIA,frontiere
+Frontiers,MEDIA,MEDIA,frontiere
+programme,MEDIA,INST,mauvais type
+Discovery,MEDIA,INST,mauvais type
+InSight,INST,RIEN,entite manquee
+Juno,MYTH,INST,mauvais type
+New,INST,CEL,mauvais type
+Horizons,INST,CEL,mauvais type
+système,CEL,RIEN,entite manquee
+plutonien,CEL,RIEN,entite manquee
+Kepler,INST,INST,frontiere
+lune,RIEN,CEL,fausse alerte
+Juno,MYTH,RIEN,entite manquee
+Herschel,INST,INST,frontiere
+WMAP,INST,RIEN,entite manquee
+2001,RIEN,TIME,fausse alerte
+RHESSI,INST,RIEN,entite manquee
+2017,RIEN,TIME,fausse alerte
+SDO,INST,RIEN,entite manquee
+2010,RIEN,TIME,fausse alerte
+du,DIS,DIS,frontiere
+sein,DIS,DIS,frontiere
+de,DIS,DIS,frontiere
+la,DIS,DIS,frontiere
+prostate,DIS,DIS,frontiere
+cancer,RIEN,DIS,fausse alerte
+1985,TIME,RIEN,entite manquee
+2003,TIME,RIEN,entite manquee
+AFCN,RIEN,ORG,fausse alerte
+Saint,MYTH,MYTH,frontiere
+Antoine,MYTH,MYTH,frontiere
+Vesa,PER,LOC,mauvais type
+Toskala,PER,LOC,mauvais type
+Curtis,PER,LOC,mauvais type
+Joseph,PER,LOC,mauvais type
+oranges,PLANT,RIEN,entite manquee
+1838,TIME,RIEN,entite manquee
+1957,RIEN,TIME,fausse alerte
+Azotobacter,ANIM,RIEN,entite manquee
+Clostridium,BIO,RIEN,entite manquee
+Bacillus,BIO,RIEN,entite manquee
+Actinomycètes,RIEN,ANIM,fausse alerte
+Rhizobium,BIO,ANIM,mauvais type
+Bathymodiolus,ANIM,RIEN,entite manquee
+Photobacterium,ANIM,RIEN,entite manquee
+Rickettsia,BIO,RIEN,entite manquee
+préhistorique,TIME,TIME,frontiere
+jus,RIEN,FOOD,fausse alerte
+alcoolisés,RIEN,FOOD,fausse alerte
+Armfield,PER,RIEN,entite manquee
+Clarke,PER,RIEN,entite manquee
+normande,ANIM,RIEN,entite manquee
+1066,RIEN,TIME,fausse alerte
+1606,TIME,RIEN,entite manquee
+2025,RIEN,TIME,fausse alerte
+1863,TIME,RIEN,entite manquee
+1946,TIME,RIEN,entite manquee
+1968,TIME,RIEN,entite manquee
+1954,TIME,RIEN,entite manquee
+1962,TIME,RIEN,entite manquee
+1678,TIME,RIEN,entite manquee
+1771,TIME,RIEN,entite manquee
+1841,TIME,RIEN,entite manquee
+Poisson,PER,CEL,mauvais type
+avarice,DIS,RIEN,entite manquee
+constellation,RIEN,CEL,fausse alerte
+Institut,LOC,ORG,mauvais type
+Laue-Langevin,LOC,ORG,mauvais type
+thinite,TIME,RIEN,entite manquee
+Vienne,LOC,LOC,frontiere
+Simmering,LOC,LOC,frontiere
+2001,TIME,RIEN,entite manquee
+landes,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Lanvaux,LOC,LOC,frontiere
+Vénètes,RIEN,LOC,fausse alerte
+Diwan,ORG,RIEN,entite manquee
+forteresse,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+l’,LOC,LOC,frontiere
+Hermine,LOC,LOC,frontiere
+1454,TIME,RIEN,entite manquee
+1931,TIME,RIEN,entite manquee
+Soredic,ORG,PER,mauvais type
+1970,TIME,RIEN,entite manquee
+2005,TIME,RIEN,entite manquee
+2006,TIME,RIEN,entite manquee
+Marduk,MYTH,LOC,mauvais type
+chêne,RIEN,PLANT,fausse alerte
+vert,RIEN,PLANT,fausse alerte
+1998,RIEN,TIME,fausse alerte
+blé,RIEN,PLANT,fausse alerte
+orge,RIEN,PLANT,fausse alerte
+rouget,ANIM,RIEN,entite manquee
+de,ANIM,RIEN,entite manquee
+roche,ANIM,RIEN,entite manquee
+couscous,RIEN,FOOD,fausse alerte
+1975,RIEN,TIME,fausse alerte
+Alain,ORG,PER,mauvais type
+Afflelou,ORG,PER,mauvais type
+Clairmarais,LOC,LOC,frontiere
+1731,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1970,TIME,RIEN,entite manquee
+1990,TIME,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+2000,RIEN,TIME,fausse alerte
+poule,RIEN,ANIM,fausse alerte
+d',RIEN,ANIM,fausse alerte
+eau,RIEN,ANIM,fausse alerte
+Essex,VEHI,LOC,mauvais type
+2006,TIME,RIEN,entite manquee
+1987,RIEN,TIME,fausse alerte
+trouble,RIEN,DIS,fausse alerte
+mental,RIEN,DIS,fausse alerte
+siège,EVE,LOC,mauvais type
+de,EVE,LOC,mauvais type
+Vicksburg,EVE,LOC,mauvais type
+1761,RIEN,TIME,fausse alerte
+Hédas,LOC,LOC,frontiere
+Belin,RIEN,ORG,fausse alerte
+scarabée,ANIM,RIEN,entite manquee
+pique-prune,ANIM,RIEN,entite manquee
+Protohistoire,RIEN,TIME,fausse alerte
+Fourier,RIEN,PER,fausse alerte
+néogothique,RIEN,TIME,fausse alerte
+1863,RIEN,TIME,fausse alerte
+1871,RIEN,TIME,fausse alerte
+arum,PLANT,RIEN,entite manquee
+Zantedeschia,RIEN,PLANT,fausse alerte
+aethiopica,RIEN,PLANT,fausse alerte
+mars,TIME,TIME,frontiere
+2005,TIME,TIME,frontiere
+avril,TIME,TIME,frontiere
+2004,TIME,TIME,frontiere
+490,RIEN,TIME,fausse alerte
+café,FOOD,RIEN,entite manquee
+carnaval,RIEN,TIME,fausse alerte
+île,LOC,LOC,frontiere
+du,LOC,LOC,frontiere
+Cap,LOC,LOC,frontiere
+-,LOC,LOC,frontiere
+Breton,LOC,LOC,frontiere
+L',MEDIA,RIEN,entite manquee
+Art,MEDIA,RIEN,entite manquee
+de,MEDIA,RIEN,entite manquee
+la,MEDIA,RIEN,entite manquee
+supercherie,MEDIA,RIEN,entite manquee
+RSA,ORG,INST,mauvais type
+Security,ORG,INST,mauvais type
+Agamemnon,MYTH,PER,mauvais type
+1768,TIME,RIEN,entite manquee
+FKK,RIEN,ORG,fausse alerte
+années,TIME,RIEN,entite manquee
+1960,TIME,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1920,RIEN,TIME,fausse alerte
+1901,RIEN,TIME,fausse alerte
+absinthe,PLANT,RIEN,entite manquee
+herbe,RIEN,PLANT,fausse alerte
+amère,RIEN,PLANT,fausse alerte
+Stegnospermataceae,ANIM,RIEN,entite manquee
+Agdestis,RIEN,PLANT,fausse alerte
+cétacés,RIEN,ANIM,fausse alerte
+iOs,RIEN,INST,fausse alerte
+D,MEDIA,INST,mauvais type
+20,MEDIA,INST,mauvais type
+System,MEDIA,INST,mauvais type
+mars,TIME,TIME,frontiere
+2005,TIME,TIME,frontiere
+1797,RIEN,TIME,fausse alerte
+X,RIEN,BIO,fausse alerte
+ver,ANIM,RIEN,entite manquee
+à,ANIM,RIEN,entite manquee
+soie,ANIM,RIEN,entite manquee
+Tussah,ANIM,RIEN,entite manquee
+Antheraea,ANIM,RIEN,entite manquee
+1797,RIEN,TIME,fausse alerte
+A,RIEN,MEDIA,fausse alerte
+tombeau,RIEN,MEDIA,fausse alerte
+ouvert,RIEN,MEDIA,fausse alerte
+1797,RIEN,TIME,fausse alerte
+Ytterby,LOC,PER,mauvais type
+1990,TIME,RIEN,entite manquee
+président,PER,PER,frontiere
+Wilson,PER,PER,frontiere
+1691,TIME,RIEN,entite manquee
+1692,TIME,RIEN,entite manquee
+hystérie,RIEN,DIS,fausse alerte
+magique,RIEN,DIS,fausse alerte
+Chaco,LOC,RIEN,entite manquee
+1923,RIEN,TIME,fausse alerte
+1929,TIME,RIEN,entite manquee
+1933,TIME,RIEN,entite manquee
+1952,TIME,RIEN,entite manquee
+plaine,LOC,LOC,frontiere
+d',LOC,LOC,frontiere
+Argentan,LOC,LOC,frontiere
+2005,TIME,RIEN,entite manquee
+vignoble,FOOD,LOC,mauvais type
+de,FOOD,LOC,mauvais type
+Jurançon,FOOD,LOC,mauvais type
+McG,PER,RIEN,entite manquee
+2004,TIME,RIEN,entite manquee
+coup,MEDIA,EVE,mauvais type
+d,MEDIA,EVE,mauvais type
+',MEDIA,EVE,mauvais type
+État,MEDIA,EVE,mauvais type
+militaire,MEDIA,EVE,mauvais type
+de,MEDIA,EVE,mauvais type
+1967,MEDIA,EVE,mauvais type
+sel,RIEN,FOOD,fausse alerte
+SNPA,RIEN,ORG,fausse alerte
+maïs,PLANT,RIEN,entite manquee
+automne,RIEN,TIME,fausse alerte
+Empury,LOC,PER,mauvais type
+2009,TIME,RIEN,entite manquee
+Lectio,RIEN,MEDIA,fausse alerte
+divina,RIEN,MEDIA,fausse alerte
+2001,TIME,RIEN,entite manquee
+1966,RIEN,TIME,fausse alerte
+2009,TIME,RIEN,entite manquee
+miel,RIEN,FOOD,fausse alerte
+ovine,RIEN,ANIM,fausse alerte
+volaille,RIEN,ANIM,fausse alerte
+lac,LOC,LOC,frontiere
+des,LOC,LOC,frontiere
+Settons,LOC,LOC,frontiere
+période,TIME,TIME,frontiere
+paléo-babylonienne,TIME,TIME,frontiere
+1997,TIME,RIEN,entite manquee
+1955,TIME,RIEN,entite manquee
+Mitry-Mory,LOC,RIEN,entite manquee
+Montataire,LOC,RIEN,entite manquee
+Nanterre,LOC,RIEN,entite manquee
+Orange,LOC,RIEN,entite manquee
+Persan,LOC,RIEN,entite manquee
+Port-de-Bouc,LOC,RIEN,entite manquee
+Portes-lès-Valence,LOC,RIEN,entite manquee
+Romainville,LOC,RIEN,entite manquee
+Romilly-sur-Seine,LOC,RIEN,entite manquee
+Saint-Denis,LOC,RIEN,entite manquee
+Saint-Louis,LOC,RIEN,entite manquee
+Saint-Pierre-des-Corps,LOC,RIEN,entite manquee
+Trappes,LOC,RIEN,entite manquee
+Vaulx-en-Velin,LOC,RIEN,entite manquee
+Vénissieux,LOC,RIEN,entite manquee
+Villejuif,LOC,RIEN,entite manquee
+iguanes,ANIM,RIEN,entite manquee
+communs,ANIM,RIEN,entite manquee
+ibis,RIEN,ANIM,fausse alerte
+blancs,RIEN,ANIM,fausse alerte
+1844,RIEN,TIME,fausse alerte
+2014,TIME,RIEN,entite manquee
+LREM,RIEN,ORG,fausse alerte
+2016,RIEN,TIME,fausse alerte
+février,TIME,TIME,frontiere
+2010,TIME,TIME,frontiere
+1680,RIEN,TIME,fausse alerte
+moteurs,INST,ORG,mauvais type
+Viking,INST,ORG,mauvais type
+1961,TIME,RIEN,entite manquee
+Padre,PER,MYTH,mauvais type
+Pio,PER,MYTH,mauvais type
+Vie,MEDIA,RIEN,entite manquee
+des,MEDIA,RIEN,entite manquee
+hommes,MEDIA,RIEN,entite manquee
+illustres,MEDIA,RIEN,entite manquee
+chocolat,FOOD,RIEN,entite manquee
+bonbon,FOOD,RIEN,entite manquee
+cacahuète,RIEN,FOOD,fausse alerte
+sucette,FOOD,RIEN,entite manquee
+bonbon,RIEN,FOOD,fausse alerte
+2012,TIME,RIEN,entite manquee
+375,RIEN,TIME,fausse alerte
+371,RIEN,TIME,fausse alerte
+av.,RIEN,TIME,fausse alerte
+J.,RIEN,TIME,fausse alerte
+-,RIEN,TIME,fausse alerte
+C.,RIEN,TIME,fausse alerte
+220,RIEN,TIME,fausse alerte
+175,RIEN,TIME,fausse alerte
+178,RIEN,TIME,fausse alerte
+siège,EVE,LOC,mauvais type
+de,EVE,LOC,mauvais type
+Dubrovnik,EVE,LOC,mauvais type
+1991,RIEN,TIME,fausse alerte
+1992,RIEN,TIME,fausse alerte
+1887,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1950,TIME,RIEN,entite manquee
+1960,TIME,RIEN,entite manquee
+animaux,ANIM,RIEN,entite manquee
+ovule,RIEN,ANIM,fausse alerte
+reptile,ANIM,RIEN,entite manquee
+1967,TIME,RIEN,entite manquee
+Gouvernement,EVE,ORG,mauvais type
+plante,PLANT,RIEN,entite manquee
+citrouille,PLANT,RIEN,entite manquee
+1943,RIEN,TIME,fausse alerte
+Cette,TIME,RIEN,entite manquee
+fête,TIME,RIEN,entite manquee
+salade,FOOD,RIEN,entite manquee
+consoude,RIEN,PLANT,fausse alerte
+bovins,ANIM,RIEN,entite manquee
+chevaux,ANIM,RIEN,entite manquee
+Voïvodine,LOC,LOC,frontiere
+2002,RIEN,TIME,fausse alerte
+Véronique,PER,MYTH,mauvais type
+Oboi,PER,PER,frontiere
+1712,TIME,RIEN,entite manquee
+Yinreng,RIEN,PER,fausse alerte
+1125,RIEN,TIME,fausse alerte
+2008,RIEN,TIME,fausse alerte
+années,TIME,TIME,frontiere
+820,TIME,TIME,frontiere
+1792,RIEN,TIME,fausse alerte
+1948,RIEN,TIME,fausse alerte
+phytoplancton,PLANT,ANIM,mauvais type
+1989,TIME,RIEN,entite manquee
+1933,TIME,RIEN,entite manquee
+1948,TIME,RIEN,entite manquee
+1957,TIME,RIEN,entite manquee
+1961,TIME,RIEN,entite manquee
+1965,TIME,RIEN,entite manquee
+1973,TIME,RIEN,entite manquee
+1977,TIME,RIEN,entite manquee
+1981,TIME,RIEN,entite manquee
+1932,TIME,RIEN,entite manquee
+1933,TIME,RIEN,entite manquee
+1951,TIME,RIEN,entite manquee
+1954,TIME,RIEN,entite manquee
+1961,TIME,RIEN,entite manquee
+1965,TIME,RIEN,entite manquee
+1982,TIME,RIEN,entite manquee
+1987,TIME,RIEN,entite manquee
+1989,TIME,RIEN,entite manquee
+2009,TIME,RIEN,entite manquee
+2011,TIME,RIEN,entite manquee
+2016,TIME,RIEN,entite manquee
+gibier,ANIM,RIEN,entite manquee
+lapin,RIEN,ANIM,fausse alerte
+de,RIEN,ANIM,fausse alerte
+garenne,RIEN,ANIM,fausse alerte
+salade,FOOD,RIEN,entite manquee
+russe,FOOD,RIEN,entite manquee
+salade,FOOD,RIEN,entite manquee
+russe,FOOD,RIEN,entite manquee
+sauce,RIEN,FOOD,fausse alerte
+mayonnaise,RIEN,FOOD,fausse alerte
+mets,RIEN,FOOD,fausse alerte
+salade,FOOD,RIEN,entite manquee
+russe,FOOD,RIEN,entite manquee
+salade,RIEN,FOOD,fausse alerte
+russe,RIEN,FOOD,fausse alerte
+2008,TIME,RIEN,entite manquee
+1890,RIEN,TIME,fausse alerte
+III,RIEN,TIME,fausse alerte
+siècle,RIEN,TIME,fausse alerte
+avant,RIEN,TIME,fausse alerte
+J-C,RIEN,TIME,fausse alerte
+Azuré,RIEN,ANIM,fausse alerte
+murcian,RIEN,ANIM,fausse alerte
+1657,TIME,RIEN,entite manquee
+1743,RIEN,TIME,fausse alerte
+monastère,LOC,RIEN,entite manquee
+des,LOC,RIEN,entite manquee
+Déchaussées,LOC,RIEN,entite manquee
+royales,LOC,RIEN,entite manquee
+frères,RIEN,PER,fausse alerte
+Cervi,RIEN,PER,fausse alerte
+sel,RIEN,FOOD,fausse alerte
+époque,TIME,TIME,frontiere
+J,TIME,TIME,frontiere
+1900.0,TIME,TIME,frontiere
+J,TIME,RIEN,entite manquee
+2000.0,TIME,RIEN,entite manquee
+1664,RIEN,TIME,fausse alerte
+1946,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+2010,TIME,RIEN,entite manquee
+SBFM,RIEN,ORG,fausse alerte
+années,TIME,RIEN,entite manquee
+1890,TIME,RIEN,entite manquee
+1893,TIME,RIEN,entite manquee
+E.I.C.,RIEN,ORG,fausse alerte
+cheval,ANIM,RIEN,entite manquee
+bongo,RIEN,ANIM,fausse alerte
+croche,TIME,RIEN,entite manquee
+vache,ANIM,RIEN,entite manquee
+laitière,ANIM,RIEN,entite manquee
+impératrice,PER,PER,frontiere
+Eugénie,PER,PER,frontiere
+Comité,RIEN,ORG,fausse alerte
+pour,RIEN,ORG,fausse alerte
+le,RIEN,ORG,fausse alerte
+droit,RIEN,ORG,fausse alerte
+de,RIEN,ORG,fausse alerte
+vote,RIEN,ORG,fausse alerte
+des,RIEN,ORG,fausse alerte
+femmes,RIEN,ORG,fausse alerte
+1939,RIEN,TIME,fausse alerte
+Baise,RIEN,MEDIA,fausse alerte
+-moi,RIEN,MEDIA,fausse alerte
+1104,TIME,RIEN,entite manquee
+Anselme,PER,MYTH,mauvais type
+Saint,PER,MYTH,mauvais type
+Bernard,PER,MYTH,mauvais type
+octobre,TIME,RIEN,entite manquee
+2012,TIME,RIEN,entite manquee
+Pierre,PER,MYTH,mauvais type
+le,PER,MYTH,mauvais type
+Vénérable,PER,MYTH,mauvais type
+Paraclet,LOC,PER,mauvais type
+1800,TIME,RIEN,entite manquee
+Vasarely,PER,ORG,mauvais type
+Cossette,PER,ORG,mauvais type
+pastèque,PLANT,FOOD,mauvais type
+1927,TIME,RIEN,entite manquee
+Anticlée,PER,MYTH,mauvais type
+Abracadabrantès,RIEN,LOC,fausse alerte
+1472,TIME,RIEN,entite manquee
+1806,TIME,RIEN,entite manquee
+1907,RIEN,TIME,fausse alerte
+1487,TIME,RIEN,entite manquee
+Thadée,RIEN,PER,fausse alerte
+Groupe,LOC,ORG,mauvais type
+ESC,LOC,ORG,mauvais type
+Troyes,LOC,ORG,mauvais type
+1558,TIME,RIEN,entite manquee
+Tricorne,RIEN,MEDIA,fausse alerte
+médiévales,TIME,RIEN,entite manquee
+mets,RIEN,FOOD,fausse alerte
+1777,RIEN,TIME,fausse alerte
+2001,TIME,RIEN,entite manquee
+2002,TIME,RIEN,entite manquee
+2005,TIME,RIEN,entite manquee
+FSS,RIEN,ORG,fausse alerte
+ruines,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Saint-Paul,LOC,LOC,frontiere
+STDM,ORG,RIEN,entite manquee
+1919,TIME,RIEN,entite manquee
+1994,RIEN,TIME,fausse alerte
+baron,PER,PER,frontiere
+Nopcsa,PER,PER,frontiere
+1867,TIME,RIEN,entite manquee
+garance,PLANT,RIEN,entite manquee
+ver,RIEN,ANIM,fausse alerte
+à,RIEN,ANIM,fausse alerte
+soie,RIEN,ANIM,fausse alerte
+épillet,RIEN,FOOD,fausse alerte
+blé,RIEN,PLANT,fausse alerte
+blé,RIEN,PLANT,fausse alerte
+1995,TIME,RIEN,entite manquee
+ciguë,PLANT,RIEN,entite manquee
+aconitum,PLANT,RIEN,entite manquee
+Prusse,LOC,LOC,frontiere
+marinade,RIEN,FOOD,fausse alerte
+vignoble,FOOD,LOC,mauvais type
+de,FOOD,LOC,mauvais type
+Bourgogne,FOOD,LOC,mauvais type
+vignoble,FOOD,LOC,mauvais type
+de,FOOD,LOC,mauvais type
+Bordeaux,FOOD,LOC,mauvais type
+maïs,PLANT,RIEN,entite manquee
+manioc,RIEN,PLANT,fausse alerte
+bananes,RIEN,PLANT,fausse alerte
+plantains,RIEN,PLANT,fausse alerte
+Erato,ORG,PER,mauvais type
+1986,RIEN,TIME,fausse alerte
+avocat,RIEN,FOOD,fausse alerte
+Trois,MEDIA,RIEN,entite manquee
+morceaux,MEDIA,RIEN,entite manquee
+en,MEDIA,RIEN,entite manquee
+forme,MEDIA,RIEN,entite manquee
+de,MEDIA,RIEN,entite manquee
+poire,MEDIA,RIEN,entite manquee
+brimbelle,PLANT,RIEN,entite manquee
+myrtille,RIEN,PLANT,fausse alerte
+jonquille,RIEN,PLANT,fausse alerte
+tarpan,ANIM,RIEN,entite manquee
+race,ANIM,RIEN,entite manquee
+vosgienne,ANIM,RIEN,entite manquee
+munster,RIEN,FOOD,fausse alerte
+Primula,PLANT,RIEN,entite manquee
+vulgaris,PLANT,RIEN,entite manquee
+primevère,RIEN,PLANT,fausse alerte
+acaule,RIEN,PLANT,fausse alerte
+Primula,PLANT,RIEN,entite manquee
+vulgaris,PLANT,RIEN,entite manquee
+primevère,RIEN,PLANT,fausse alerte
+élevée,RIEN,PLANT,fausse alerte
+primevère,RIEN,PLANT,fausse alerte
+acaule,RIEN,PLANT,fausse alerte
+Primula,PLANT,RIEN,entite manquee
+vulgaris,PLANT,RIEN,entite manquee
+primevère,RIEN,ANIM,fausse alerte
+acaule,RIEN,ANIM,fausse alerte
+Santa,LOC,LOC,frontiere
+Rita,LOC,LOC,frontiere
+corps,CEL,RIEN,entite manquee
+célestes,CEL,RIEN,entite manquee
+satellite,RIEN,CEL,fausse alerte
+Primula,PLANT,RIEN,entite manquee
+vulgaris,PLANT,RIEN,entite manquee
+primevère,RIEN,PLANT,fausse alerte
+officinale,RIEN,PLANT,fausse alerte
+primevère,RIEN,PLANT,fausse alerte
+acaule,RIEN,PLANT,fausse alerte
+Primula,PLANT,RIEN,entite manquee
+vulgaris,PLANT,RIEN,entite manquee
+primevère,RIEN,PLANT,fausse alerte
+officinale,RIEN,PLANT,fausse alerte
+primevère,RIEN,PLANT,fausse alerte
+acaule,RIEN,PLANT,fausse alerte
+469,TIME,RIEN,entite manquee
+457,TIME,RIEN,entite manquee
+474,TIME,RIEN,entite manquee
+478,TIME,RIEN,entite manquee
+476,TIME,RIEN,entite manquee
+Per-Ingvar,PER,ORG,mauvais type
+Brånemark,PER,ORG,mauvais type
+mammifères,ANIM,RIEN,entite manquee
+marins,ANIM,RIEN,entite manquee
+1891,TIME,RIEN,entite manquee
+anthropomorphe,RIEN,ANIM,fausse alerte
+1195,RIEN,TIME,fausse alerte
+Bonaventure,PER,MYTH,mauvais type
+1978,RIEN,TIME,fausse alerte
+Pinus,PLANT,RIEN,entite manquee
+edulis,PLANT,RIEN,entite manquee
+Cylindropuntia,ANIM,PLANT,mauvais type
+MoMA,LOC,RIEN,entite manquee
+1973,RIEN,TIME,fausse alerte
+1930,RIEN,TIME,fausse alerte
+1841,TIME,RIEN,entite manquee
+1845,TIME,RIEN,entite manquee
+Tapinoma,ANIM,RIEN,entite manquee
+erraticum,ANIM,RIEN,entite manquee
+Camponotus,RIEN,ANIM,fausse alerte
+cruentatus,RIEN,ANIM,fausse alerte
+annuelle,RIEN,PLANT,fausse alerte
+embryon,RIEN,ANIM,fausse alerte
+ceps,FOOD,RIEN,entite manquee
+vigne,RIEN,PLANT,fausse alerte
+fromage,FOOD,FOOD,frontiere
+40,TIME,RIEN,entite manquee
+1944,TIME,RIEN,entite manquee
+Saint-Ruf,LOC,MYTH,mauvais type
+1981,TIME,RIEN,entite manquee
+1970,TIME,RIEN,entite manquee
+quartier,RIEN,LOC,fausse alerte
+de,RIEN,LOC,fausse alerte
+l',RIEN,LOC,fausse alerte
+Horloge,RIEN,LOC,fausse alerte
+Conference,ORG,ORG,frontiere
+Board,ORG,ORG,frontiere
+du,ORG,ORG,frontiere
+Canada,ORG,ORG,frontiere
+1980,RIEN,TIME,fausse alerte
+onomatopée,ANIM,ANIM,frontiere
+jument,ANIM,RIEN,entite manquee
+patou,ANIM,RIEN,entite manquee
+lamas,ANIM,RIEN,entite manquee
+intoxication,DIS,RIEN,entite manquee
+au,DIS,RIEN,entite manquee
+mercure,DIS,RIEN,entite manquee
+Alep,LOC,LOC,frontiere
+années,TIME,RIEN,entite manquee
+2000,TIME,RIEN,entite manquee
+mi-férié,TIME,RIEN,entite manquee
+férié,RIEN,TIME,fausse alerte
+Chemini,TIME,RIEN,entite manquee
+Atseret,TIME,RIEN,entite manquee
+Souccot,RIEN,TIME,fausse alerte
+Bède,MYTH,PER,mauvais type
+le,MYTH,PER,mauvais type
+Vénérable,MYTH,PER,mauvais type
+éjaculateurs,DIS,RIEN,entite manquee
+précoces,DIS,RIEN,entite manquee
+art,ANIM,RIEN,entite manquee
+équestre,ANIM,RIEN,entite manquee
+cheval,RIEN,ANIM,fausse alerte
+Allemands,RIEN,LOC,fausse alerte
+plantes,RIEN,FOOD,fausse alerte
+potagères,RIEN,FOOD,fausse alerte
+viande,FOOD,RIEN,entite manquee
+poisson,ANIM,RIEN,entite manquee
+pois,PLANT,RIEN,entite manquee
+poivron,PLANT,RIEN,entite manquee
+piment,PLANT,RIEN,entite manquee
+avocat,RIEN,FOOD,fausse alerte
+épi,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+maïs,RIEN,FOOD,fausse alerte
+olive,RIEN,PLANT,fausse alerte
+graine,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+tournesol,RIEN,FOOD,fausse alerte
+melon,PLANT,FOOD,mauvais type
+entrée,FOOD,RIEN,entite manquee
+orange,PLANT,FOOD,mauvais type
+pois,PLANT,FOOD,mauvais type
+chiche,PLANT,FOOD,mauvais type
+pois,RIEN,FOOD,fausse alerte
+cassé,RIEN,FOOD,fausse alerte
+topinambour,FOOD,PLANT,mauvais type
+flageolets,FOOD,RIEN,entite manquee
+haricot,RIEN,PLANT,fausse alerte
+vert,RIEN,PLANT,fausse alerte
+diabète,RIEN,DIS,fausse alerte
+obésité,RIEN,DIS,fausse alerte
+topinambour,FOOD,PLANT,mauvais type
+rutabaga,FOOD,RIEN,entite manquee
+crosne,FOOD,PLANT,mauvais type
+du,FOOD,PLANT,mauvais type
+Japon,FOOD,PLANT,mauvais type
+cerfeuil,FOOD,PLANT,mauvais type
+tubéreux,FOOD,PLANT,mauvais type
+xénarthres,ANIM,RIEN,entite manquee
+mammifères,ANIM,RIEN,entite manquee
+marins,ANIM,RIEN,entite manquee
+fleur,PLANT,RIEN,entite manquee
+d',PLANT,RIEN,entite manquee
+oranger,PLANT,RIEN,entite manquee
+358,RIEN,TIME,fausse alerte
+av.,RIEN,TIME,fausse alerte
+J.,RIEN,TIME,fausse alerte
+-,RIEN,TIME,fausse alerte
+C.,RIEN,TIME,fausse alerte
+1282,RIEN,TIME,fausse alerte
+Shoshinkai,MEDIA,EVE,mauvais type
+du,PER,PER,frontiere
+Paty,PER,PER,frontiere
+de,PER,PER,frontiere
+Clam,PER,PER,frontiere
+Picquart,PER,PER,frontiere
+années,RIEN,TIME,fausse alerte
+1960,RIEN,TIME,fausse alerte
+Généralité,ORG,LOC,mauvais type
+de,ORG,LOC,mauvais type
+Catalogne,ORG,LOC,mauvais type
+1936,RIEN,TIME,fausse alerte
+Aricia,ANIM,RIEN,entite manquee
+Eumedonia,RIEN,ANIM,fausse alerte
+Caracara,ANIM,LOC,mauvais type
+du,ANIM,LOC,mauvais type
+Nord,ANIM,LOC,mauvais type
+saint,MYTH,PER,mauvais type
+Pacôme,MYTH,PER,mauvais type
+350,RIEN,TIME,fausse alerte
+Citeaux,LOC,PER,mauvais type
+Anségise,MYTH,PER,mauvais type
+827,RIEN,TIME,fausse alerte
+70,TIME,RIEN,entite manquee
+115,TIME,RIEN,entite manquee
+Helianthemum,ANIM,RIEN,entite manquee
+nummularium,ANIM,RIEN,entite manquee
+géraniacées,PLANT,RIEN,entite manquee
+Erodium,PLANT,RIEN,entite manquee
+cicutarium,PLANT,RIEN,entite manquee
+Geranium,RIEN,PLANT,fausse alerte
+tuberosum,RIEN,PLANT,fausse alerte
+Geranium,RIEN,PLANT,fausse alerte
+sanguineum,RIEN,PLANT,fausse alerte
+côtes,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Meuse,LOC,LOC,frontiere
+1782,TIME,RIEN,entite manquee
+1854,TIME,RIEN,entite manquee
+Église,RIEN,ORG,fausse alerte
+catholique,RIEN,ORG,fausse alerte
+romaine,RIEN,ORG,fausse alerte
+1991,RIEN,TIME,fausse alerte
+août,RIEN,TIME,fausse alerte
+2007,RIEN,TIME,fausse alerte
+1499,RIEN,TIME,fausse alerte
+serpent,RIEN,ANIM,fausse alerte
+Markarfljót,LOC,RIEN,entite manquee
+1899,RIEN,TIME,fausse alerte
+insuffisance,DIS,RIEN,entite manquee
+respiratoire,DIS,RIEN,entite manquee
+1667,TIME,RIEN,entite manquee
+1670,TIME,RIEN,entite manquee
+1673,TIME,RIEN,entite manquee
+1731,TIME,RIEN,entite manquee
+1735,TIME,RIEN,entite manquee
+1747,TIME,RIEN,entite manquee
+1774,TIME,RIEN,entite manquee
+Alexandre,PER,PER,frontiere
+Babylone,LOC,PER,mauvais type
+310,RIEN,TIME,fausse alerte
+306,RIEN,TIME,fausse alerte
+Mars,MYTH,CEL,mauvais type
+ongulés,RIEN,ANIM,fausse alerte
+Artiodactyla,ANIM,RIEN,entite manquee
+Money,MEDIA,EVE,mauvais type
+in,MEDIA,EVE,mauvais type
+the,MEDIA,EVE,mauvais type
+Bank,MEDIA,EVE,mauvais type
+1960,TIME,TIME,frontiere
+États-Unis,LOC,ORG,mauvais type
+premier,PER,PER,frontiere
+Président,PER,PER,frontiere
+des,PER,PER,frontiere
+États-Unis,PER,PER,frontiere
+1998,RIEN,TIME,fausse alerte
+2001,RIEN,TIME,fausse alerte
+2005,TIME,RIEN,entite manquee
+2006,TIME,RIEN,entite manquee
+Capra,ANIM,RIEN,entite manquee
+Capra,ANIM,RIEN,entite manquee
+aegagrus,ANIM,RIEN,entite manquee
+markhor,ANIM,RIEN,entite manquee
+chèvre,RIEN,ANIM,fausse alerte
+domestique,RIEN,ANIM,fausse alerte
+chèvre,ANIM,RIEN,entite manquee
+Boer,ANIM,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1900,TIME,RIEN,entite manquee
+chèvre,RIEN,ANIM,fausse alerte
+Boer,RIEN,ANIM,fausse alerte
+années,RIEN,TIME,fausse alerte
+1930,RIEN,TIME,fausse alerte
+1402,RIEN,TIME,fausse alerte
+1928,RIEN,TIME,fausse alerte
+-,RIEN,TIME,fausse alerte
+52,RIEN,TIME,fausse alerte
+1950,TIME,RIEN,entite manquee
+Catalogne,LOC,LOC,frontiere
+1990,TIME,RIEN,entite manquee
+1979,TIME,RIEN,entite manquee
+1977,TIME,RIEN,entite manquee
+Camden,LOC,LOC,frontiere
+Io,CEL,LOC,mauvais type
+embouteillages,DIS,RIEN,entite manquee
+sonde,INST,INST,frontiere
+Galileo,INST,INST,frontiere
+1993,TIME,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1980,RIEN,TIME,fausse alerte
+carnaval,EVE,LOC,mauvais type
+de,EVE,LOC,mauvais type
+Notting,EVE,LOC,mauvais type
+Hill,EVE,LOC,mauvais type
+peste,RIEN,DIS,fausse alerte
+années,TIME,RIEN,entite manquee
+1910,TIME,RIEN,entite manquee
+narval,ANIM,RIEN,entite manquee
+orque,ANIM,RIEN,entite manquee
+rorqual,RIEN,ANIM,fausse alerte
+oiseaux,ANIM,RIEN,entite manquee
+de,ANIM,RIEN,entite manquee
+mer,ANIM,RIEN,entite manquee
+cleptoparasite,RIEN,ANIM,fausse alerte
+lamproies,RIEN,ANIM,fausse alerte
+Lagenorhynchus,RIEN,ANIM,fausse alerte
+obliquidens,RIEN,ANIM,fausse alerte
+années,RIEN,TIME,fausse alerte
+1870,RIEN,TIME,fausse alerte
+1945,TIME,RIEN,entite manquee
+1850,TIME,RIEN,entite manquee
+1477,RIEN,TIME,fausse alerte
+Nicolas,MYTH,PER,mauvais type
+de,MYTH,PER,mauvais type
+Myre,MYTH,PER,mauvais type
+années,TIME,RIEN,entite manquee
+1990,TIME,RIEN,entite manquee
+harfang,RIEN,ANIM,fausse alerte
+des,RIEN,ANIM,fausse alerte
+neiges,RIEN,ANIM,fausse alerte
+1941,TIME,RIEN,entite manquee
+-,TIME,RIEN,entite manquee
+600,TIME,RIEN,entite manquee
+-,TIME,RIEN,entite manquee
+501,TIME,RIEN,entite manquee
+1920,TIME,RIEN,entite manquee
+Arum,RIEN,PLANT,fausse alerte
+1880,RIEN,TIME,fausse alerte
+fête,TIME,RIEN,entite manquee
+nationale,TIME,RIEN,entite manquee
+française,TIME,RIEN,entite manquee
+14,RIEN,TIME,fausse alerte
+juillet,RIEN,TIME,fausse alerte
+14,RIEN,TIME,fausse alerte
+juillet,RIEN,TIME,fausse alerte
+Premier,ORG,EVE,mauvais type
+League,ORG,EVE,mauvais type
+2020,TIME,RIEN,entite manquee
+1714,TIME,RIEN,entite manquee
+1668,RIEN,TIME,fausse alerte
+chat,ANIM,RIEN,entite manquee
+Conspiration,RIEN,EVE,fausse alerte
+des,RIEN,EVE,fausse alerte
+poudres,RIEN,EVE,fausse alerte
+Barbe,PER,MYTH,mauvais type
+Noire,PER,MYTH,mauvais type
+1740,RIEN,TIME,fausse alerte
+1960,TIME,RIEN,entite manquee
+1970,TIME,TIME,frontiere
+1980,TIME,TIME,frontiere
+1933,TIME,RIEN,entite manquee
+1934,TIME,RIEN,entite manquee
+1956,TIME,RIEN,entite manquee
+Adam,PER,MYTH,mauvais type
+Atlas,LOC,LOC,frontiere
+vallée,LOC,LOC,frontiere
+du,LOC,LOC,frontiere
+Nil,LOC,LOC,frontiere
+cerf,ANIM,RIEN,entite manquee
+axis,ANIM,RIEN,entite manquee
+cervidé,RIEN,ANIM,fausse alerte
+1818,TIME,RIEN,entite manquee
+1970,TIME,RIEN,entite manquee
+1577,TIME,RIEN,entite manquee
+San,LOC,LOC,frontiere
+Julián,LOC,LOC,frontiere
+massif,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Transdanubie,LOC,LOC,frontiere
+île,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Csepel,LOC,LOC,frontiere
+cardiomyopathie,DIS,RIEN,entite manquee
+Magyar,ORG,LOC,mauvais type
+Államvasutak,ORG,LOC,mauvais type
+Leó,PER,RIEN,entite manquee
+Szilárd,PER,RIEN,entite manquee
+Ármin,PER,RIEN,entite manquee
+Vámbéry,PER,RIEN,entite manquee
+Mihály,PER,RIEN,entite manquee
+Vörösmarty,PER,RIEN,entite manquee
+1922,RIEN,TIME,fausse alerte
+1949,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1970,TIME,RIEN,entite manquee
+1963,RIEN,TIME,fausse alerte
+2003,RIEN,TIME,fausse alerte
+Port-aux-Français,LOC,LOC,frontiere
+1950,TIME,RIEN,entite manquee
+Japhet,PER,MYTH,mauvais type
+1762,RIEN,TIME,fausse alerte
+1765,RIEN,TIME,fausse alerte
+Roume,RIEN,PER,fausse alerte
+vinaigre,FOOD,RIEN,entite manquee
+massif,LOC,LOC,frontiere
+du,LOC,LOC,frontiere
+Kemberg,LOC,LOC,frontiere
+1807,TIME,RIEN,entite manquee
+1814,TIME,RIEN,entite manquee
+Ferry-Schutzenberger,RIEN,PER,fausse alerte
+Claire,PER,PER,frontiere
+et,PER,PER,frontiere
+Yvan,PER,PER,frontiere
+Goll,PER,PER,frontiere
+Phoenix,PLANT,ANIM,mauvais type
+dactylifera,PLANT,ANIM,mauvais type
+1970,TIME,RIEN,entite manquee
+poisson,TIME,ANIM,mauvais type
+d',TIME,ANIM,mauvais type
+avril,TIME,ANIM,mauvais type
+divers,RIEN,ORG,fausse alerte
+droite,RIEN,ORG,fausse alerte
+1947,TIME,RIEN,entite manquee
+1953,TIME,RIEN,entite manquee
+1982,TIME,RIEN,entite manquee
+rocher,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Gibraltar,LOC,LOC,frontiere
+1942,RIEN,TIME,fausse alerte
+Io,PER,MYTH,mauvais type
+2009,TIME,RIEN,entite manquee
+cap,RIEN,LOC,fausse alerte
+Lakinion,RIEN,LOC,fausse alerte
+congés,TIME,RIEN,entite manquee
+payés,TIME,RIEN,entite manquee
+temps,RIEN,TIME,fausse alerte
+de,RIEN,TIME,fausse alerte
+travail,RIEN,TIME,fausse alerte
+Slovaquie,LOC,ORG,mauvais type
+années,TIME,RIEN,entite manquee
+1920,TIME,RIEN,entite manquee
+saint-pierre,FOOD,RIEN,entite manquee
+doré,FOOD,RIEN,entite manquee
+raisin,RIEN,PLANT,fausse alerte
+blanc,RIEN,PLANT,fausse alerte
+Inspection,RIEN,ORG,fausse alerte
+des,RIEN,ORG,fausse alerte
+finances,RIEN,ORG,fausse alerte
+2010,RIEN,TIME,fausse alerte
+octobre,TIME,RIEN,entite manquee
+avril,TIME,RIEN,entite manquee
+1723,TIME,RIEN,entite manquee
+755,RIEN,TIME,fausse alerte
+1981,RIEN,TIME,fausse alerte
+1293,RIEN,TIME,fausse alerte
+1995,RIEN,TIME,fausse alerte
+Gileppe,LOC,LOC,frontiere
+référendum,EVE,MEDIA,mauvais type
+sur,EVE,MEDIA,mauvais type
+le,EVE,MEDIA,mauvais type
+traité,EVE,MEDIA,mauvais type
+de,EVE,MEDIA,mauvais type
+Maastricht,EVE,MEDIA,mauvais type
+1376,RIEN,TIME,fausse alerte
+congestion,DIS,RIEN,entite manquee
+cérébrale,DIS,RIEN,entite manquee
+1805,TIME,RIEN,entite manquee
+fusariose,DIS,RIEN,entite manquee
+Lulle,RIEN,PER,fausse alerte
+gare,LOC,RIEN,entite manquee
+SNCF,LOC,RIEN,entite manquee
+âge,TIME,RIEN,entite manquee
+d',TIME,RIEN,entite manquee
+or,TIME,RIEN,entite manquee
+Hombourg,LOC,LOC,frontiere
+1966,RIEN,TIME,fausse alerte
+1971,TIME,RIEN,entite manquee
+1977,TIME,RIEN,entite manquee
+1983,TIME,RIEN,entite manquee
+1995,TIME,RIEN,entite manquee
+campagne,MEDIA,EVE,mauvais type
+de,MEDIA,EVE,mauvais type
+Tunisie,MEDIA,EVE,mauvais type
+1993,RIEN,TIME,fausse alerte
+1787,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1960,TIME,RIEN,entite manquee
+Vespula,ANIM,RIEN,entite manquee
+vulgaris,ANIM,RIEN,entite manquee
+1989,RIEN,TIME,fausse alerte
+2007,RIEN,TIME,fausse alerte
+OTP,LOC,ORG,mauvais type
+BBU,LOC,RIEN,entite manquee
+CLJ,LOC,RIEN,entite manquee
+TSR,LOC,ORG,mauvais type
+produits,FOOD,RIEN,entite manquee
+alimentaires,FOOD,RIEN,entite manquee
+F.,RIEN,ANIM,fausse alerte
+graminearum,RIEN,ANIM,fausse alerte
+animaux,RIEN,ANIM,fausse alerte
+plantes,PLANT,RIEN,entite manquee
+herbacées,PLANT,RIEN,entite manquee
+Lilium,RIEN,PLANT,fausse alerte
+Lilium,RIEN,ANIM,fausse alerte
+arboricola,RIEN,ANIM,fausse alerte
+iris,RIEN,PLANT,fausse alerte
+fleur,RIEN,PLANT,fausse alerte
+décennie,TIME,TIME,frontiere
+2000,TIME,TIME,frontiere
+-,TIME,TIME,frontiere
+2009,TIME,TIME,frontiere
+notre,RIEN,TIME,fausse alerte
+ère,RIEN,TIME,fausse alerte
+terreur,TIME,RIEN,entite manquee
+sauce,FOOD,RIEN,entite manquee
+madère,FOOD,RIEN,entite manquee
+foie,RIEN,FOOD,fausse alerte
+gras,RIEN,FOOD,fausse alerte
+Paul,PER,MYTH,mauvais type
+le,PER,MYTH,mauvais type
+Silentiaire,PER,MYTH,mauvais type
+Ouni,PER,LOC,mauvais type
+1722,RIEN,TIME,fausse alerte
+Monde,RIEN,MEDIA,fausse alerte
+Problème,RIEN,MEDIA,fausse alerte
+synoptique,RIEN,MEDIA,fausse alerte
+1636,RIEN,TIME,fausse alerte
+1644,RIEN,TIME,fausse alerte
+1769,TIME,RIEN,entite manquee
+Z,INST,INST,frontiere
+80,INST,INST,frontiere
+de,INST,INST,frontiere
+Zilog,INST,INST,frontiere
+1910,TIME,RIEN,entite manquee
+syndrome,RIEN,DIS,fausse alerte
+inflammatoire,RIEN,DIS,fausse alerte
+intestinal,RIEN,DIS,fausse alerte
+1368,TIME,RIEN,entite manquee
+Moyen,RIEN,TIME,fausse alerte
+Âge,RIEN,TIME,fausse alerte
+San,LOC,PER,mauvais type
+Lorenzo,LOC,PER,mauvais type
+de,LOC,PER,mauvais type
+El,LOC,PER,mauvais type
+Escorial,LOC,PER,mauvais type
+Renaissance,TIME,TIME,frontiere
+Nout,MYTH,PER,mauvais type
+Geb,MYTH,PER,mauvais type
+truie,ANIM,RIEN,entite manquee
+mars,TIME,RIEN,entite manquee
+1989,TIME,RIEN,entite manquee
+2018,RIEN,TIME,fausse alerte
+1560,TIME,RIEN,entite manquee
+Union,LOC,ORG,mauvais type
+indochinoise,LOC,ORG,mauvais type
+française,LOC,ORG,mauvais type
+Pathet,ORG,LOC,mauvais type
+Lao,ORG,LOC,mauvais type
+fruit,FOOD,FOOD,frontiere
+Pierre,PER,MYTH,mauvais type
+le,PER,MYTH,mauvais type
+Vénérable,PER,MYTH,mauvais type
+Toussaint,TIME,RIEN,entite manquee
+1147,RIEN,TIME,fausse alerte
+mai,TIME,RIEN,entite manquee
+2017,TIME,RIEN,entite manquee
+ensoleillement,DIS,RIEN,entite manquee
+août,RIEN,TIME,fausse alerte
+2009,TIME,RIEN,entite manquee
+1936,TIME,RIEN,entite manquee
+1954,TIME,RIEN,entite manquee
+1975,TIME,RIEN,entite manquee
+île,LOC,LOC,frontiere
+Sainte-Marguerite,LOC,LOC,frontiere
+2014,RIEN,TIME,fausse alerte
+1988,TIME,RIEN,entite manquee
+In-oltre,RIEN,MEDIA,fausse alerte
+1921,TIME,RIEN,entite manquee
+1925,TIME,RIEN,entite manquee
+2011,TIME,RIEN,entite manquee
+1944,TIME,RIEN,entite manquee
+1971,TIME,RIEN,entite manquee
+1994,RIEN,TIME,fausse alerte
+2006,RIEN,TIME,fausse alerte
+2001,RIEN,TIME,fausse alerte
+Haut-Badakhchan,LOC,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1970,RIEN,TIME,fausse alerte
+Michelangelesque,PER,RIEN,entite manquee
+1950,RIEN,TIME,fausse alerte
+1954,TIME,RIEN,entite manquee
+Altaïr,CEL,MYTH,mauvais type
+Véga,CEL,MYTH,mauvais type
+1930,TIME,RIEN,entite manquee
+évêché,LOC,ORG,mauvais type
+de,LOC,ORG,mauvais type
+Verdun,LOC,ORG,mauvais type
+Retour,RIEN,MEDIA,fausse alerte
+de,RIEN,MEDIA,fausse alerte
+l,RIEN,MEDIA,fausse alerte
+',RIEN,MEDIA,fausse alerte
+U.R.S.S.,RIEN,MEDIA,fausse alerte
+1208,RIEN,TIME,fausse alerte
+eau,RIEN,FOOD,fausse alerte
+potable,RIEN,FOOD,fausse alerte
+lilas,PLANT,RIEN,entite manquee
+commun,PLANT,RIEN,entite manquee
+thyrses,RIEN,PLANT,fausse alerte
+Vendôme,LOC,LOC,frontiere
+1665,RIEN,TIME,fausse alerte
+1784,RIEN,TIME,fausse alerte
+1961,RIEN,TIME,fausse alerte
+2004,RIEN,TIME,fausse alerte
+Dolomites,LOC,LOC,frontiere
+famine,RIEN,DIS,fausse alerte
+Hylocereus,PLANT,ANIM,mauvais type
+fruits,FOOD,RIEN,entite manquee
+2005,RIEN,TIME,fausse alerte
+1794,TIME,RIEN,entite manquee
+Néolithique,RIEN,TIME,fausse alerte
+1926,TIME,RIEN,entite manquee
+1939,TIME,RIEN,entite manquee
+passereaux,ANIM,RIEN,entite manquee
+2020,RIEN,TIME,fausse alerte
+aigle,RIEN,ANIM,fausse alerte
+Combattant,ANIM,MEDIA,mauvais type
+varié,ANIM,MEDIA,mauvais type
+Cyanistes,ANIM,RIEN,entite manquee
+caeruleus,ANIM,RIEN,entite manquee
+Parus,ANIM,RIEN,entite manquee
+major,ANIM,RIEN,entite manquee
+),ANIM,RIEN,entite manquee
+Tyto,ANIM,RIEN,entite manquee
+alba,ANIM,RIEN,entite manquee
+1555,TIME,RIEN,entite manquee
+1676,TIME,RIEN,entite manquee
+1758,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1970,TIME,RIEN,entite manquee
+Galloanserae,ANIM,RIEN,entite manquee
+Néognathes,RIEN,LOC,fausse alerte
+fruits,FOOD,RIEN,entite manquee
+moineaux,RIEN,ANIM,fausse alerte
+trèfle,PLANT,PLANT,frontiere
+à,PLANT,PLANT,frontiere
+quatre,PLANT,PLANT,frontiere
+feuilles,PLANT,PLANT,frontiere
+baroque,TIME,TIME,frontiere
+2011,TIME,RIEN,entite manquee
+1634,TIME,RIEN,entite manquee
+2006,TIME,RIEN,entite manquee
+2005,TIME,RIEN,entite manquee
+troène,PLANT,FOOD,mauvais type
+XIX,RIEN,TIME,fausse alerte
+siècle,RIEN,TIME,fausse alerte
+1707,TIME,RIEN,entite manquee
+1900,TIME,RIEN,entite manquee
+1922,TIME,RIEN,entite manquee
+années,TIME,TIME,frontiere
+1970,TIME,TIME,frontiere
+années,RIEN,TIME,fausse alerte
+1950,RIEN,TIME,fausse alerte
+1957,RIEN,TIME,fausse alerte
+1960,RIEN,TIME,fausse alerte
+1829,RIEN,TIME,fausse alerte
+1886,RIEN,TIME,fausse alerte
+1953,TIME,RIEN,entite manquee
+Huila,LOC,LOC,frontiere
+café,FOOD,RIEN,entite manquee
+1807,RIEN,TIME,fausse alerte
+1813,TIME,RIEN,entite manquee
+1840,RIEN,TIME,fausse alerte
+1857,RIEN,TIME,fausse alerte
+général,RIEN,PER,fausse alerte
+Mosquera,RIEN,PER,fausse alerte
+1874,RIEN,TIME,fausse alerte
+1876,RIEN,TIME,fausse alerte
+1880,RIEN,TIME,fausse alerte
+1900,RIEN,TIME,fausse alerte
+1904,TIME,RIEN,entite manquee
+1914,TIME,RIEN,entite manquee
+1926,TIME,RIEN,entite manquee
+1926,RIEN,TIME,fausse alerte
+2010,RIEN,TIME,fausse alerte
+Leticia,RIEN,LOC,fausse alerte
+1936,RIEN,TIME,fausse alerte
+Front,TIME,ORG,mauvais type
+National,TIME,ORG,mauvais type
+1994,RIEN,TIME,fausse alerte
+curry,FOOD,PLANT,mauvais type
+cumin,PLANT,RIEN,entite manquee
+marinade,FOOD,RIEN,entite manquee
+poulet,ANIM,RIEN,entite manquee
+Excalibur,INST,RIEN,entite manquee
+hémorragie,DIS,DIS,frontiere
+attiré,DIS,RIEN,entite manquee
+par,DIS,RIEN,entite manquee
+gravité,DIS,RIEN,entite manquee
+vers,DIS,RIEN,entite manquee
+le,DIS,RIEN,entite manquee
+bas,DIS,RIEN,entite manquee
+du,DIS,RIEN,entite manquee
+corps,DIS,RIEN,entite manquee
+assise,RIEN,TIME,fausse alerte
+hypoxie,DIS,RIEN,entite manquee
+24,TIME,RIEN,entite manquee
+1894,TIME,RIEN,entite manquee
+28,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1980,TIME,RIEN,entite manquee
+1934,RIEN,TIME,fausse alerte
+Santiago,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Cuba,LOC,LOC,frontiere
+1891,RIEN,TIME,fausse alerte
+2007,TIME,RIEN,entite manquee
+1905,RIEN,TIME,fausse alerte
+juin,TIME,RIEN,entite manquee
+2016,TIME,RIEN,entite manquee
+décembre,RIEN,TIME,fausse alerte
+2015,RIEN,TIME,fausse alerte
+LIGO,RIEN,INST,fausse alerte
+1492,RIEN,TIME,fausse alerte
+1490,RIEN,TIME,fausse alerte
+1494,RIEN,TIME,fausse alerte
+âge,TIME,RIEN,entite manquee
+du,TIME,RIEN,entite manquee
+fer,TIME,RIEN,entite manquee
+âge,RIEN,TIME,fausse alerte
+du,RIEN,TIME,fausse alerte
+bronze,RIEN,TIME,fausse alerte
+médiévale,TIME,RIEN,entite manquee
+Robert,MYTH,PER,mauvais type
+de,MYTH,PER,mauvais type
+Molesme,MYTH,PER,mauvais type
+Guastalla,LOC,EVE,mauvais type
+Renaissance,TIME,RIEN,entite manquee
+1549,TIME,RIEN,entite manquee
+1751,TIME,RIEN,entite manquee
+Cité,LOC,MEDIA,mauvais type
+interdite,LOC,MEDIA,mauvais type
+1503,RIEN,TIME,fausse alerte
+1620,TIME,RIEN,entite manquee
+Solanacées,PLANT,RIEN,entite manquee
+pavot,RIEN,PLANT,fausse alerte
+à,RIEN,PLANT,fausse alerte
+opium,RIEN,PLANT,fausse alerte
+1803,RIEN,TIME,fausse alerte
+Paedophryne,ANIM,RIEN,entite manquee
+amauensis,ANIM,RIEN,entite manquee
+crocodile,RIEN,ANIM,fausse alerte
+Amphiuma,ANIM,RIEN,entite manquee
+salamandres,RIEN,ANIM,fausse alerte
+Amphiuma,ANIM,RIEN,entite manquee
+Necturus,RIEN,ANIM,fausse alerte
+Ichthyophis,ANIM,RIEN,entite manquee
+glutinosus,ANIM,RIEN,entite manquee
+Desmognathus,ANIM,RIEN,entite manquee
+welteri,ANIM,RIEN,entite manquee
+salamandre,RIEN,ANIM,fausse alerte
+Xenohyla,ANIM,RIEN,entite manquee
+truncata,ANIM,RIEN,entite manquee
+grenouille,RIEN,ANIM,fausse alerte
+arboricole,RIEN,ANIM,fausse alerte
+grenouilles,ANIM,RIEN,entite manquee
+vertes,ANIM,RIEN,entite manquee
+fleuve,LOC,LOC,frontiere
+Mississippi,LOC,LOC,frontiere
+2004,TIME,RIEN,entite manquee
+vivaneau,ANIM,RIEN,entite manquee
+rouge,ANIM,RIEN,entite manquee
+sériole,ANIM,RIEN,entite manquee
+2001,RIEN,TIME,fausse alerte
+1835,TIME,RIEN,entite manquee
+1990,RIEN,TIME,fausse alerte
+fruit,FOOD,FOOD,frontiere
+Rhône,LOC,LOC,frontiere
+1190,RIEN,TIME,fausse alerte
+abbaye,LOC,LOC,frontiere
+d',LOC,LOC,frontiere
+Ainay,LOC,LOC,frontiere
+années,RIEN,TIME,fausse alerte
+1960,RIEN,TIME,fausse alerte
+1967,RIEN,TIME,fausse alerte
+mouled,TIME,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1960,RIEN,TIME,fausse alerte
+1989,RIEN,TIME,fausse alerte
+1949,TIME,RIEN,entite manquee
+place,RIEN,EVE,fausse alerte
+Tian',RIEN,EVE,fausse alerte
+anmen,RIEN,EVE,fausse alerte
+région,LOC,LOC,frontiere
+spéciale,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Hong,LOC,LOC,frontiere
+Kong,LOC,LOC,frontiere
+KR,RIEN,VEHI,fausse alerte
+200,RIEN,VEHI,fausse alerte
+2004,RIEN,TIME,fausse alerte
+Guainía,LOC,LOC,frontiere
+carnaval,EVE,LOC,mauvais type
+de,EVE,LOC,mauvais type
+Dunkerque,EVE,LOC,mauvais type
+Peines,RIEN,MEDIA,fausse alerte
+d,RIEN,MEDIA,fausse alerte
+',RIEN,MEDIA,fausse alerte
+amour,RIEN,MEDIA,fausse alerte
+perdues,RIEN,MEDIA,fausse alerte
+département,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+la,LOC,LOC,frontiere
+Seine,LOC,LOC,frontiere
+2006,TIME,TIME,frontiere
+janvier,TIME,TIME,frontiere
+2007,TIME,TIME,frontiere
+Franklin,LOC,PER,mauvais type
+D.,LOC,PER,mauvais type
+Roosevelt,LOC,PER,mauvais type
+Prophète,RIEN,MEDIA,fausse alerte
+silicose,RIEN,DIS,fausse alerte
+1988,TIME,RIEN,entite manquee
+2017,TIME,RIEN,entite manquee
+1971,TIME,RIEN,entite manquee
+Penguins,RIEN,ORG,fausse alerte
+Hester,RIEN,LOC,fausse alerte
+ischémie,DIS,RIEN,entite manquee
+hêtre,RIEN,PLANT,fausse alerte
+style,TIME,TIME,frontiere
+Renaissance,TIME,TIME,frontiere
+1480,RIEN,TIME,fausse alerte
+1993,RIEN,TIME,fausse alerte
+1888,RIEN,TIME,fausse alerte
+plante,PLANT,RIEN,entite manquee
+ornementale,PLANT,RIEN,entite manquee
+rhododendron,ANIM,PLANT,mauvais type
+pontique,ANIM,PLANT,mauvais type
+2007,TIME,TIME,frontiere
+épice,FOOD,RIEN,entite manquee
+1974,TIME,RIEN,entite manquee
+Maldonne,RIEN,MEDIA,fausse alerte
+1997,RIEN,TIME,fausse alerte
+chienne,RIEN,ANIM,fausse alerte
+hyperplasie,DIS,DIS,frontiere
+congénitale,DIS,DIS,frontiere
+des,DIS,DIS,frontiere
+surrénales,DIS,DIS,frontiere
+primates,ANIM,RIEN,entite manquee
+os,RIEN,FOOD,fausse alerte
+clitoridien,RIEN,FOOD,fausse alerte
+os,RIEN,FOOD,fausse alerte
+pénien,RIEN,FOOD,fausse alerte
+catalepsie,RIEN,DIS,fausse alerte
+hystérie,RIEN,DIS,fausse alerte
+2009,TIME,RIEN,entite manquee
+1618,TIME,RIEN,entite manquee
+1648,TIME,RIEN,entite manquee
+1507,RIEN,TIME,fausse alerte
+2014,TIME,TIME,frontiere
+1544,RIEN,TIME,fausse alerte
+pavot,PLANT,RIEN,entite manquee
+peyotl,PLANT,RIEN,entite manquee
+précolombien,RIEN,TIME,fausse alerte
+1243,RIEN,TIME,fausse alerte
+1964,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1960,TIME,RIEN,entite manquee
+2007,RIEN,TIME,fausse alerte
+384,RIEN,TIME,fausse alerte
+av.,RIEN,TIME,fausse alerte
+J.,RIEN,TIME,fausse alerte
+-,RIEN,TIME,fausse alerte
+C.,RIEN,TIME,fausse alerte
+arbres,PLANT,RIEN,entite manquee
+plantes,RIEN,FOOD,fausse alerte
+potagères,RIEN,FOOD,fausse alerte
+1979,TIME,RIEN,entite manquee
+lignée,PLANT,RIEN,entite manquee
+verte,PLANT,RIEN,entite manquee
+plantes,PLANT,RIEN,entite manquee
+ligneuses,PLANT,RIEN,entite manquee
+halophyte,PLANT,RIEN,entite manquee
+tracheophyta,PLANT,RIEN,entite manquee
+pou,ANIM,RIEN,entite manquee
+du,ANIM,RIEN,entite manquee
+pubis,ANIM,RIEN,entite manquee
+phtiriase,RIEN,DIS,fausse alerte
+Maersk,ORG,LOC,mauvais type
+1157,RIEN,TIME,fausse alerte
+Cydonia,RIEN,FOOD,fausse alerte
+1789,RIEN,TIME,fausse alerte
+Saint-Louis,MYTH,LOC,mauvais type
+2006,RIEN,TIME,fausse alerte
+1871,TIME,RIEN,entite manquee
+Asclepias,ANIM,RIEN,entite manquee
+physocarpa,ANIM,RIEN,entite manquee
+1936,RIEN,TIME,fausse alerte
+chats,ANIM,RIEN,entite manquee
+domestiques,ANIM,RIEN,entite manquee
+chat,ANIM,RIEN,entite manquee
+chat-léopard,ANIM,RIEN,entite manquee
+herpès,RIEN,DIS,fausse alerte
+néonatal,RIEN,DIS,fausse alerte
+congénital,RIEN,DIS,fausse alerte
+préhistoire,TIME,LOC,mauvais type
+de,TIME,LOC,mauvais type
+la,TIME,LOC,mauvais type
+Chine,TIME,LOC,mauvais type
+sucre,FOOD,RIEN,entite manquee
+lait,FOOD,RIEN,entite manquee
+expresso,RIEN,FOOD,fausse alerte
+Cynanchum,ANIM,RIEN,entite manquee
+acutum,ANIM,RIEN,entite manquee
+1982,TIME,RIEN,entite manquee
+février,TIME,RIEN,entite manquee
+2000,TIME,RIEN,entite manquee
+mammifères,ANIM,RIEN,entite manquee
+embryon,ANIM,RIEN,entite manquee
+vertébré,RIEN,ANIM,fausse alerte
+Ssangyong,VEHI,LOC,mauvais type
+Rodius,VEHI,LOC,mauvais type
+Thalictrum,PLANT,ANIM,mauvais type
+Phalaris,RIEN,ANIM,fausse alerte
+aquatica,RIEN,ANIM,fausse alerte
+1936,TIME,RIEN,entite manquee
+1930,TIME,RIEN,entite manquee
+conus,ANIM,DIS,mauvais type
+textile,ANIM,DIS,mauvais type
+Trente,LOC,LOC,frontiere
+vertébrés,ANIM,RIEN,entite manquee
+1885,RIEN,TIME,fausse alerte
+homéostasie,RIEN,DIS,fausse alerte
+Israélites,TIME,LOC,mauvais type
+âge,RIEN,TIME,fausse alerte
+du,RIEN,TIME,fausse alerte
+fer,RIEN,TIME,fausse alerte
+Cantal,LOC,LOC,frontiere
+Buṣeirah,RIEN,LOC,fausse alerte
+2002,TIME,RIEN,entite manquee
+2007,TIME,RIEN,entite manquee
+2007,TIME,RIEN,entite manquee
+2012,TIME,RIEN,entite manquee
+1997,RIEN,TIME,fausse alerte
+Sîn,MYTH,MYTH,frontiere
+Harran,LOC,MYTH,mauvais type
+cacao,RIEN,FOOD,fausse alerte
+saturnisme,DIS,RIEN,entite manquee
+chocolat,RIEN,FOOD,fausse alerte
+1523,RIEN,TIME,fausse alerte
+1490,RIEN,TIME,fausse alerte
+baleine,ANIM,ANIM,frontiere
+Qasim,PER,RIEN,entite manquee
+Amin,PER,RIEN,entite manquee
+1899,TIME,RIEN,entite manquee
+1876,TIME,RIEN,entite manquee
+1963,TIME,RIEN,entite manquee
+Iliouchine,VEHI,INST,mauvais type
+Il-2,VEHI,INST,mauvais type
+laits,FOOD,RIEN,entite manquee
+crus,FOOD,RIEN,entite manquee
+lait,RIEN,FOOD,fausse alerte
+maternisé,RIEN,FOOD,fausse alerte
+boissons,RIEN,FOOD,fausse alerte
+végétales,RIEN,FOOD,fausse alerte
+chou,FOOD,RIEN,entite manquee
+fruits,RIEN,FOOD,fausse alerte
+secs,RIEN,FOOD,fausse alerte
+Angleterre,LOC,ORG,mauvais type
+fractures,DIS,RIEN,entite manquee
+de,DIS,RIEN,entite manquee
+la,DIS,RIEN,entite manquee
+hanche,DIS,RIEN,entite manquee
+lait,RIEN,FOOD,fausse alerte
+miel,FOOD,RIEN,entite manquee
+Championnats,EVE,EVE,frontiere
+du,EVE,EVE,frontiere
+monde,EVE,EVE,frontiere
+Osaka,LOC,EVE,mauvais type
+949,TIME,RIEN,entite manquee
+957,TIME,RIEN,entite manquee
+2013,TIME,RIEN,entite manquee
+2014,TIME,RIEN,entite manquee
+2015,TIME,RIEN,entite manquee
+âge,RIEN,TIME,fausse alerte
+du,RIEN,TIME,fausse alerte
+bronze,RIEN,TIME,fausse alerte
+Sauvenière,RIEN,LOC,fausse alerte
+1284,TIME,RIEN,entite manquee
+1457,TIME,RIEN,entite manquee
+1468,TIME,RIEN,entite manquee
+1460,TIME,RIEN,entite manquee
+1464,TIME,RIEN,entite manquee
+1931,TIME,RIEN,entite manquee
+1935,TIME,RIEN,entite manquee
+1827,TIME,RIEN,entite manquee
+Bousiris,LOC,MYTH,mauvais type
+1965,RIEN,TIME,fausse alerte
+Compagnie,ORG,ORG,frontiere
+du,ORG,ORG,frontiere
+Chemin,ORG,ORG,frontiere
+de,ORG,ORG,frontiere
+fer,ORG,ORG,frontiere
+de,ORG,ORG,frontiere
+Paris,ORG,ORG,frontiere
+à,ORG,ORG,frontiere
+Orléans,ORG,ORG,frontiere
+1871,RIEN,TIME,fausse alerte
+1968,RIEN,TIME,fausse alerte
+1839,RIEN,TIME,fausse alerte
+Bélier,CEL,CEL,frontiere
+1664,RIEN,TIME,fausse alerte
+2006,TIME,RIEN,entite manquee
+Bonhams,RIEN,ORG,fausse alerte
+1390,RIEN,TIME,fausse alerte
+1420,RIEN,TIME,fausse alerte
+1811,RIEN,TIME,fausse alerte
+Normand,RIEN,LOC,fausse alerte
+betterave,RIEN,PLANT,fausse alerte
+sucrière,RIEN,PLANT,fausse alerte
+sucre,RIEN,FOOD,fausse alerte
+roux,RIEN,FOOD,fausse alerte
+sucre,RIEN,FOOD,fausse alerte
+roux,RIEN,FOOD,fausse alerte
+Carcharhinidae,ANIM,RIEN,entite manquee
+faons,ANIM,RIEN,entite manquee
+1966,RIEN,TIME,fausse alerte
+confiserie,RIEN,FOOD,fausse alerte
+plaine,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Nullarbor,LOC,LOC,frontiere
+1221,RIEN,TIME,fausse alerte
+1793,TIME,RIEN,entite manquee
+1405,TIME,RIEN,entite manquee
+baroque,TIME,TIME,frontiere
+1966,TIME,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1970,RIEN,TIME,fausse alerte
+années,RIEN,TIME,fausse alerte
+1970,RIEN,TIME,fausse alerte
+FLP,RIEN,ORG,fausse alerte
+mahi-mahi,ANIM,RIEN,entite manquee
+thon,RIEN,FOOD,fausse alerte
+blanc,RIEN,FOOD,fausse alerte
+langoustes,ANIM,RIEN,entite manquee
+Scyllaridae,RIEN,ANIM,fausse alerte
+1987,TIME,RIEN,entite manquee
+1794,RIEN,TIME,fausse alerte
+médiéval,TIME,RIEN,entite manquee
+sténose,DIS,RIEN,entite manquee
+du,DIS,RIEN,entite manquee
+pylore,DIS,RIEN,entite manquee
+spina,DIS,RIEN,entite manquee
+bifida,DIS,RIEN,entite manquee
+Syndrome,DIS,DIS,frontiere
+47,DIS,DIS,frontiere
+",",DIS,DIS,frontiere
+XYY,DIS,DIS,frontiere
+Vitellaria,RIEN,PLANT,fausse alerte
+1835,RIEN,TIME,fausse alerte
+Radio,RIEN,ORG,fausse alerte
+F.R.E.I.,RIEN,ORG,fausse alerte
+47,DIS,RIEN,entite manquee
+",",DIS,RIEN,entite manquee
+XXY,DIS,RIEN,entite manquee
+47,DIS,RIEN,entite manquee
+",",DIS,RIEN,entite manquee
+XYY,DIS,RIEN,entite manquee
+47,DIS,TIME,mauvais type
+",",DIS,TIME,mauvais type
+XXX,DIS,TIME,mauvais type
+Tokyo,LOC,LOC,frontiere
+Soult,PER,PER,frontiere
+1497,RIEN,TIME,fausse alerte
+mythe,TIME,RIEN,entite manquee
+des,TIME,RIEN,entite manquee
+races,TIME,RIEN,entite manquee
+Déméter,MYTH,MEDIA,mauvais type
+fruit,RIEN,FOOD,fausse alerte
+1935,RIEN,TIME,fausse alerte
+Barnum,RIEN,PER,fausse alerte
+1900,RIEN,TIME,fausse alerte
+1903,RIEN,TIME,fausse alerte
+1981,TIME,RIEN,entite manquee
+Couronnes,RIEN,MEDIA,fausse alerte
+Sprague-Thomson,RIEN,ORG,fausse alerte
+1978,RIEN,TIME,fausse alerte
+apôtre,MYTH,MYTH,frontiere
+Pierre,MYTH,MYTH,frontiere
+2016,RIEN,TIME,fausse alerte
+1294,TIME,RIEN,entite manquee
+1378,RIEN,TIME,fausse alerte
+1418,RIEN,TIME,fausse alerte
+1991,TIME,RIEN,entite manquee
+1801,RIEN,TIME,fausse alerte
+ARPANET,INST,ORG,mauvais type
+1951,RIEN,TIME,fausse alerte
+IALA,RIEN,ORG,fausse alerte
+Moyen,RIEN,TIME,fausse alerte
+Âge,RIEN,TIME,fausse alerte
+1401,TIME,RIEN,entite manquee
+Louis,MYTH,PER,mauvais type
+IX,MYTH,PER,mauvais type
+1875,TIME,RIEN,entite manquee
+plantes,PLANT,FOOD,mauvais type
+à,PLANT,FOOD,mauvais type
+graines,PLANT,FOOD,mauvais type
+Thomas,MYTH,PER,mauvais type
+Becket,MYTH,PER,mauvais type
+ulcère,DIS,RIEN,entite manquee
+hémorragie,RIEN,DIS,fausse alerte
+digestive,RIEN,DIS,fausse alerte
+1802,RIEN,TIME,fausse alerte
+district,LOC,LOC,frontiere
+du,LOC,LOC,frontiere
+Jura-Nord,LOC,LOC,frontiere
+vaudois,LOC,LOC,frontiere
+1838,RIEN,TIME,fausse alerte
+1982,RIEN,TIME,fausse alerte
+hémoglobinopathie,DIS,RIEN,entite manquee
+1980,TIME,TIME,frontiere
+1959,RIEN,TIME,fausse alerte
+1903,RIEN,TIME,fausse alerte
+Ottaviani,PER,PER,frontiere
+1975,RIEN,TIME,fausse alerte
+arthrose,DIS,DIS,frontiere
+cervicale,DIS,DIS,frontiere
+mammifères,ANIM,RIEN,entite manquee
+marins,ANIM,RIEN,entite manquee
+lamantin,ANIM,RIEN,entite manquee
+dugong,ANIM,RIEN,entite manquee
+1926,RIEN,TIME,fausse alerte
+769,RIEN,TIME,fausse alerte
+857,RIEN,TIME,fausse alerte
+progéria,DIS,DIS,frontiere
+caries,RIEN,DIS,fausse alerte
+1757,TIME,RIEN,entite manquee
+d',PER,PER,frontiere
+Alembert,PER,PER,frontiere
+1890,RIEN,TIME,fausse alerte
+indiction,TIME,RIEN,entite manquee
+1878,RIEN,TIME,fausse alerte
+1925,TIME,RIEN,entite manquee
+2003,TIME,RIEN,entite manquee
+2004,RIEN,TIME,fausse alerte
+2010,TIME,RIEN,entite manquee
+Aiptasia,RIEN,ANIM,fausse alerte
+1919,RIEN,TIME,fausse alerte
+1874,RIEN,TIME,fausse alerte
+Pittsburgh,LOC,LOC,frontiere
+GMT,RIEN,TIME,fausse alerte
+1964,TIME,RIEN,entite manquee
+1968,RIEN,TIME,fausse alerte
+Sainte-Cécile,PER,TIME,mauvais type
+Parti,ORG,ORG,frontiere
+démocrate,ORG,ORG,frontiere
+Chicago,LOC,ORG,mauvais type
+compagnie,ORG,PER,mauvais type
+de,ORG,PER,mauvais type
+Jésus,ORG,PER,mauvais type
+1582,TIME,RIEN,entite manquee
+1887,RIEN,TIME,fausse alerte
+zèbre,ANIM,RIEN,entite manquee
+zèbre,ANIM,LOC,mauvais type
+de,ANIM,LOC,mauvais type
+Grévy,ANIM,LOC,mauvais type
+huile,RIEN,FOOD,fausse alerte
+d',RIEN,FOOD,fausse alerte
+olive,RIEN,FOOD,fausse alerte
+drupe,FOOD,RIEN,entite manquee
+fruit,RIEN,FOOD,fausse alerte
+olive,RIEN,FOOD,fausse alerte
+pruine,RIEN,FOOD,fausse alerte
+mésocarpe,RIEN,FOOD,fausse alerte
+huiles,FOOD,RIEN,entite manquee
+végétales,FOOD,RIEN,entite manquee
+alimentaires,FOOD,RIEN,entite manquee
+arachide,PLANT,FOOD,mauvais type
+tournesol,PLANT,FOOD,mauvais type
+hypotenseur,DIS,RIEN,entite manquee
+2006,TIME,RIEN,entite manquee
+huile,RIEN,FOOD,fausse alerte
+d',RIEN,FOOD,fausse alerte
+olive,RIEN,FOOD,fausse alerte
+soja,PLANT,RIEN,entite manquee
+tournesol,PLANT,RIEN,entite manquee
+1870,TIME,RIEN,entite manquee
+affaire,PER,PER,frontiere
+Mortara,PER,PER,frontiere
+14,TIME,RIEN,entite manquee
+juin,TIME,RIEN,entite manquee
+1903,RIEN,TIME,fausse alerte
+1957,RIEN,TIME,fausse alerte
+place,EVE,LOC,mauvais type
+Tian',EVE,LOC,mauvais type
+anmen,EVE,LOC,mauvais type
+1887,TIME,RIEN,entite manquee
+Socrate,PER,PER,frontiere
+le,PER,PER,frontiere
+Scolastique,PER,PER,frontiere
+Évagre,PER,PER,frontiere
+le,PER,PER,frontiere
+Scholastique,PER,PER,frontiere
+2002,TIME,RIEN,entite manquee
+Clavis,MEDIA,PER,mauvais type
+Patrum,MEDIA,PER,mauvais type
+Græcorum,MEDIA,PER,mauvais type
+État,LOC,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+2000,RIEN,TIME,fausse alerte
+février,TIME,RIEN,entite manquee
+1998,TIME,RIEN,entite manquee
+1823,TIME,RIEN,entite manquee
+1928,RIEN,TIME,fausse alerte
+1772,TIME,RIEN,entite manquee
+1781,TIME,RIEN,entite manquee
+1810,TIME,RIEN,entite manquee
+1842,TIME,RIEN,entite manquee
+1845,TIME,RIEN,entite manquee
+lipides,DIS,RIEN,entite manquee
+sériques,DIS,RIEN,entite manquee
+hypertension,RIEN,DIS,fausse alerte
+maladie,DIS,RIEN,entite manquee
+mort,RIEN,TIME,fausse alerte
+subite,RIEN,TIME,fausse alerte
+1919,TIME,RIEN,entite manquee
+farine,FOOD,FOOD,frontiere
+riz,PLANT,FOOD,mauvais type
+2013,RIEN,TIME,fausse alerte
+1990,TIME,RIEN,entite manquee
+chaîne,RIEN,LOC,fausse alerte
+Transantarctique,RIEN,LOC,fausse alerte
+1806,RIEN,TIME,fausse alerte
+œufs,FOOD,ANIM,mauvais type
+1415,TIME,RIEN,entite manquee
+Saint-Ignace,MYTH,TIME,mauvais type
+1802,RIEN,TIME,fausse alerte
+basilique,LOC,LOC,frontiere
+Saint-Pierre,LOC,LOC,frontiere
+Vatican,LOC,LOC,frontiere
+1558,TIME,RIEN,entite manquee
+L',RIEN,MEDIA,fausse alerte
+Idole,RIEN,MEDIA,fausse alerte
+1741,TIME,RIEN,entite manquee
+1655,TIME,RIEN,entite manquee
+dimanche,RIEN,TIME,fausse alerte
+semaine,RIEN,TIME,fausse alerte
+hémophiles,ANIM,RIEN,entite manquee
+bronchite,RIEN,DIS,fausse alerte
+chronique,RIEN,DIS,fausse alerte
+années,TIME,TIME,frontiere
+1050,TIME,TIME,frontiere
+province,LOC,LOC,frontiere
+d,LOC,LOC,frontiere
+',LOC,LOC,frontiere
+Erbil,LOC,LOC,frontiere
+1672,TIME,RIEN,entite manquee
+renoncule,PLANT,RIEN,entite manquee
+scélérate,PLANT,RIEN,entite manquee
+œsophagite,DIS,RIEN,entite manquee
+diarrhée,RIEN,DIS,fausse alerte
+période,RIEN,TIME,fausse alerte
+hellénistique,RIEN,TIME,fausse alerte
+Galanthus,PLANT,ANIM,mauvais type
+jour,RIEN,TIME,fausse alerte
+jour,RIEN,TIME,fausse alerte
+1916,TIME,RIEN,entite manquee
+Galanthus,PLANT,ANIM,mauvais type
+Acis,ANIM,RIEN,entite manquee
+semaine,TIME,TIME,frontiere
+1981,TIME,RIEN,entite manquee
+2002,TIME,RIEN,entite manquee
+Tullum,RIEN,LOC,fausse alerte
+612,RIEN,TIME,fausse alerte
+valvulopathies,RIEN,DIS,fausse alerte
+cardiaques,RIEN,DIS,fausse alerte
+1947,RIEN,TIME,fausse alerte
+1957,RIEN,TIME,fausse alerte
+Gudin,PER,LOC,mauvais type
+janvier,TIME,TIME,frontiere
+2013,TIME,TIME,frontiere
+Pellevoisin,LOC,LOC,frontiere
+1977,TIME,RIEN,entite manquee
+Intermeco,MEDIA,RIEN,entite manquee
+Louis,MYTH,PER,mauvais type
+de,MYTH,PER,mauvais type
+Gonzague,MYTH,PER,mauvais type
+1538,RIEN,TIME,fausse alerte
+1995,RIEN,TIME,fausse alerte
+2001,RIEN,TIME,fausse alerte
+13,CEL,TIME,mauvais type
+octobre,CEL,TIME,mauvais type
+1990,CEL,TIME,mauvais type
+1513,RIEN,TIME,fausse alerte
+UMP,ORG,ORG,frontiere
+Rhône,LOC,ORG,mauvais type
+janvier,TIME,RIEN,entite manquee
+2013,TIME,RIEN,entite manquee
+1966,RIEN,TIME,fausse alerte
+Sacem,RIEN,ORG,fausse alerte
+Sacem,RIEN,ORG,fausse alerte
+1856,TIME,RIEN,entite manquee
+1869,RIEN,TIME,fausse alerte
+1874,TIME,RIEN,entite manquee
+hiboux,ANIM,RIEN,entite manquee
+grand,ANIM,RIEN,entite manquee
+-,ANIM,RIEN,entite manquee
+duc,ANIM,RIEN,entite manquee
+1985,RIEN,TIME,fausse alerte
+1964,RIEN,TIME,fausse alerte
+1989,RIEN,TIME,fausse alerte
+président,PER,PER,frontiere
+Clinton,PER,PER,frontiere
+1970,RIEN,TIME,fausse alerte
+Mk-12,RIEN,INST,fausse alerte
+piment,PLANT,LOC,mauvais type
+de,PLANT,LOC,mauvais type
+la,PLANT,LOC,mauvais type
+Jamaïque,PLANT,LOC,mauvais type
+muscade,PLANT,RIEN,entite manquee
+poivre,FOOD,RIEN,entite manquee
+roi,PER,LOC,mauvais type
+d',PER,LOC,mauvais type
+Espagne,PER,LOC,mauvais type
+1492,RIEN,TIME,fausse alerte
+1958,TIME,RIEN,entite manquee
+Have,VEHI,MEDIA,mauvais type
+Blue,VEHI,MEDIA,mauvais type
+constellation,CEL,RIEN,entite manquee
+Pâques,TIME,LOC,mauvais type
+archange,MYTH,MYTH,frontiere
+Michel,MYTH,MYTH,frontiere
+1896,RIEN,TIME,fausse alerte
+autoroute,LOC,LOC,frontiere
+A,LOC,LOC,frontiere
+72,LOC,LOC,frontiere
+Hymne,MEDIA,ORG,mauvais type
+de,MEDIA,ORG,mauvais type
+l',MEDIA,ORG,mauvais type
+Union,MEDIA,ORG,mauvais type
+soviétique,MEDIA,ORG,mauvais type
+2009,TIME,RIEN,entite manquee
+2012,TIME,RIEN,entite manquee
+1740,RIEN,TIME,fausse alerte
+1758,RIEN,TIME,fausse alerte
+les,MEDIA,RIEN,entite manquee
+Particules,MEDIA,RIEN,entite manquee
+élémentaires,MEDIA,RIEN,entite manquee
+1818,RIEN,TIME,fausse alerte
+années,RIEN,TIME,fausse alerte
+1950,RIEN,TIME,fausse alerte
+1960,RIEN,TIME,fausse alerte
+Mékong,LOC,LOC,frontiere
+1860,RIEN,TIME,fausse alerte
+1626,RIEN,TIME,fausse alerte
+ménagerie,LOC,ANIM,mauvais type
+royale,LOC,ANIM,mauvais type
+de,LOC,ANIM,mauvais type
+Versailles,LOC,ANIM,mauvais type
+1793,RIEN,TIME,fausse alerte
+1813,TIME,RIEN,entite manquee
+1895,TIME,RIEN,entite manquee
+1986,TIME,RIEN,entite manquee
+crise,TIME,TIME,frontiere
+économique,TIME,TIME,frontiere
+des,TIME,TIME,frontiere
+années,TIME,TIME,frontiere
+1930,TIME,TIME,frontiere
+1920,TIME,RIEN,entite manquee
+1932,TIME,RIEN,entite manquee
+obèse,DIS,RIEN,entite manquee
+Loi,EVE,MEDIA,mauvais type
+sur,EVE,MEDIA,mauvais type
+les,EVE,MEDIA,mauvais type
+boissons,EVE,MEDIA,mauvais type
+alcooliques,EVE,MEDIA,mauvais type
+1991,TIME,RIEN,entite manquee
+1998,TIME,RIEN,entite manquee
+1997,TIME,RIEN,entite manquee
+Desmana,RIEN,ANIM,fausse alerte
+1897,RIEN,TIME,fausse alerte
+2004,TIME,RIEN,entite manquee
+géométridés,RIEN,ANIM,fausse alerte
+Máximo,PER,LOC,mauvais type
+Gómez,PER,LOC,mauvais type
+Saint-Savinien,LOC,RIEN,entite manquee
+pastel,PLANT,RIEN,entite manquee
+1429,RIEN,TIME,fausse alerte
+milieu,FOOD,LOC,mauvais type
+de,FOOD,LOC,mauvais type
+Bordet,FOOD,LOC,mauvais type
+et,FOOD,LOC,mauvais type
+Gengou,FOOD,LOC,mauvais type
+Saint-Sacrement,TIME,FOOD,mauvais type
+milieu,FOOD,LOC,mauvais type
+de,FOOD,LOC,mauvais type
+Bordet,FOOD,LOC,mauvais type
+et,FOOD,LOC,mauvais type
+Gengou,FOOD,LOC,mauvais type
+2001,TIME,RIEN,entite manquee
+infectieuses,RIEN,DIS,fausse alerte
+2003,TIME,RIEN,entite manquee
+PAC,RIEN,ORG,fausse alerte
+1965,RIEN,TIME,fausse alerte
+1969,RIEN,TIME,fausse alerte
+1995,RIEN,TIME,fausse alerte
+1994,RIEN,TIME,fausse alerte
+Lamiacées,PLANT,RIEN,entite manquee
+1797,TIME,RIEN,entite manquee
+1800,RIEN,TIME,fausse alerte
+1921,RIEN,TIME,fausse alerte
+POB,RIEN,ORG,fausse alerte
+1946,RIEN,TIME,fausse alerte
+astéroïdes,CEL,RIEN,entite manquee
+géocroiseurs,CEL,RIEN,entite manquee
+1982,RIEN,TIME,fausse alerte
+Bergistans,RIEN,LOC,fausse alerte
+années,RIEN,TIME,fausse alerte
+1980,RIEN,TIME,fausse alerte
+1755,TIME,RIEN,entite manquee
+1756,TIME,RIEN,entite manquee
+1989,TIME,RIEN,entite manquee
+2012,TIME,RIEN,entite manquee
+1931,TIME,RIEN,entite manquee
+congés,TIME,RIEN,entite manquee
+payés,TIME,RIEN,entite manquee
+Temps,TIME,MEDIA,mauvais type
+de,TIME,MEDIA,mauvais type
+travail,TIME,MEDIA,mauvais type
+2014,RIEN,TIME,fausse alerte
+74,TIME,RIEN,entite manquee
+1975,RIEN,TIME,fausse alerte
+1865,TIME,RIEN,entite manquee
+d',ANIM,RIEN,entite manquee
+ours,ANIM,RIEN,entite manquee
+Moyen,RIEN,TIME,fausse alerte
+Âge,RIEN,TIME,fausse alerte
+Rubus,PLANT,RIEN,entite manquee
+plante,RIEN,PLANT,fausse alerte
+dioïque,RIEN,PLANT,fausse alerte
+Padmasambhava,PER,RIEN,entite manquee
+1357,RIEN,TIME,fausse alerte
+1419,RIEN,TIME,fausse alerte
+feu,RIEN,DIS,fausse alerte
+bactérien,RIEN,DIS,fausse alerte
+années,RIEN,TIME,fausse alerte
+1960,RIEN,TIME,fausse alerte
+2001,TIME,RIEN,entite manquee
+2002,TIME,RIEN,entite manquee
+1635,RIEN,TIME,fausse alerte
+1636,RIEN,TIME,fausse alerte
+2007,TIME,RIEN,entite manquee
+île,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Buka,LOC,LOC,frontiere
+2009,TIME,RIEN,entite manquee
+patate,FOOD,RIEN,entite manquee
+douce,FOOD,RIEN,entite manquee
+mammifère,RIEN,ANIM,fausse alerte
+dingo,ANIM,RIEN,entite manquee
+thylacine,ANIM,RIEN,entite manquee
+La,LOC,EVE,mauvais type
+Nouvelle-Orléans,LOC,EVE,mauvais type
+maladie,RIEN,DIS,fausse alerte
+infectieuse,RIEN,DIS,fausse alerte
+zooplancton,ANIM,RIEN,entite manquee
+2016,TIME,RIEN,entite manquee
+1826,RIEN,TIME,fausse alerte
+asthme,DIS,RIEN,entite manquee
+cancer,DIS,RIEN,entite manquee
+néo-Zélandais,LOC,RIEN,entite manquee
+Lesseps,PER,RIEN,entite manquee
+1879,RIEN,TIME,fausse alerte
+Léto,MYTH,RIEN,entite manquee
+Artémis,MYTH,PER,mauvais type
+Marsyas,MYTH,PER,mauvais type
+Bundesschild,RIEN,ORG,fausse alerte
+Chiron,MYTH,PER,mauvais type
+lune,TIME,RIEN,entite manquee
+de,TIME,RIEN,entite manquee
+miel,TIME,RIEN,entite manquee
+1744,TIME,RIEN,entite manquee
+1737,TIME,RIEN,entite manquee
+1764,TIME,RIEN,entite manquee
+1513,RIEN,TIME,fausse alerte
+1760,TIME,RIEN,entite manquee
+AFPFL,RIEN,ORG,fausse alerte
+1958,TIME,RIEN,entite manquee
+1960,TIME,RIEN,entite manquee
+1992,TIME,RIEN,entite manquee
+lion,ANIM,RIEN,entite manquee
+bestiaire,RIEN,ANIM,fausse alerte
+oranger,RIEN,PLANT,fausse alerte
+1518,TIME,RIEN,entite manquee
+sucre,FOOD,RIEN,entite manquee
+1792,TIME,RIEN,entite manquee
+1817,RIEN,TIME,fausse alerte
+1820,RIEN,TIME,fausse alerte
+1810,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1830,TIME,RIEN,entite manquee
+1820,RIEN,TIME,fausse alerte
+1875,RIEN,TIME,fausse alerte
+1888,RIEN,TIME,fausse alerte
+1925,TIME,RIEN,entite manquee
+1929,TIME,RIEN,entite manquee
+1875,RIEN,TIME,fausse alerte
+1888,RIEN,TIME,fausse alerte
+1936,TIME,RIEN,entite manquee
+1936,TIME,RIEN,entite manquee
+1948,TIME,RIEN,entite manquee
+1952,TIME,RIEN,entite manquee
+1952,TIME,RIEN,entite manquee
+la,LOC,LOC,frontiere
+Havane,LOC,LOC,frontiere
+Tricontinentale,RIEN,ORG,fausse alerte
+de,RIEN,ORG,fausse alerte
+solidarité,RIEN,ORG,fausse alerte
+anti-impérialiste,RIEN,ORG,fausse alerte
+années,RIEN,TIME,fausse alerte
+1990,RIEN,TIME,fausse alerte
+1952,TIME,RIEN,entite manquee
+1957,TIME,RIEN,entite manquee
+1962,TIME,RIEN,entite manquee
+1963,TIME,RIEN,entite manquee
+2009,RIEN,TIME,fausse alerte
+Accept,ORG,PER,mauvais type
+2016,RIEN,TIME,fausse alerte
+Brachypodium,ANIM,PLANT,mauvais type
+pinnatum,ANIM,PLANT,mauvais type
+Festuca,PLANT,RIEN,entite manquee
+rubra,PLANT,RIEN,entite manquee
+Holcus,RIEN,PLANT,fausse alerte
+lanatus,RIEN,PLANT,fausse alerte
+Syqbus,RIEN,ORG,fausse alerte
+achromatopsie,DIS,RIEN,entite manquee
+gruyère,RIEN,FOOD,fausse alerte
+1992,RIEN,TIME,fausse alerte
+galerie,RIEN,LOC,fausse alerte
+des,RIEN,LOC,fausse alerte
+Dômes,RIEN,LOC,fausse alerte
+1914,RIEN,TIME,fausse alerte
+1918,RIEN,TIME,fausse alerte
+caséine,RIEN,FOOD,fausse alerte
+emmental,RIEN,FOOD,fausse alerte
+Flyers,RIEN,ORG,fausse alerte
+1937,TIME,RIEN,entite manquee
+raies,RIEN,ANIM,fausse alerte
+chewing-gum,FOOD,FOOD,frontiere
+paraplégiques,DIS,RIEN,entite manquee
+Glacière,LOC,LOC,frontiere
+1888,TIME,RIEN,entite manquee
+1854,TIME,RIEN,entite manquee
+Petite,LOC,LOC,frontiere
+écurie,LOC,LOC,frontiere
+du,LOC,LOC,frontiere
+château,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Versailles,LOC,LOC,frontiere
+crack,RIEN,FOOD,fausse alerte
+alcool,FOOD,RIEN,entite manquee
+psychodysleptique,RIEN,DIS,fausse alerte
+arbre,PLANT,RIEN,entite manquee
+Adansonia,PLANT,RIEN,entite manquee
+concentration,DIS,RIEN,entite manquee
+corpusculaire,DIS,RIEN,entite manquee
+moyenne,DIS,RIEN,entite manquee
+en,DIS,RIEN,entite manquee
+hémoglobine,DIS,RIEN,entite manquee
+hématocrite,RIEN,FOOD,fausse alerte
+maladie,DIS,PER,mauvais type
+de,DIS,PER,mauvais type
+Vaquez,DIS,PER,mauvais type
+syndrome,DIS,DIS,frontiere
+myéloprolifératif,DIS,DIS,frontiere
+Americans,ORG,RIEN,entite manquee
+Action,RIEN,MEDIA,fausse alerte
+Painting,RIEN,MEDIA,fausse alerte
+1526,TIME,RIEN,entite manquee
+Jean,PER,PER,frontiere
+Damascène,PER,PER,frontiere
+Samaël,MYTH,PER,mauvais type
+Cuigy,RIEN,PER,fausse alerte
+cétacés,RIEN,ANIM,fausse alerte
+Conspiration,RIEN,EVE,fausse alerte
+des,RIEN,EVE,fausse alerte
+poudres,RIEN,EVE,fausse alerte
+baleines,ANIM,RIEN,entite manquee
+à,ANIM,RIEN,entite manquee
+bosse,ANIM,RIEN,entite manquee
+rorqual,RIEN,ANIM,fausse alerte
+de,RIEN,ANIM,fausse alerte
+Sibbald,RIEN,ANIM,fausse alerte
+baleines,RIEN,ANIM,fausse alerte
+franches,RIEN,ANIM,fausse alerte
+1904,RIEN,TIME,fausse alerte
+1905,RIEN,TIME,fausse alerte
+Cayley,PER,RIEN,entite manquee
+1882,RIEN,TIME,fausse alerte
+1984,TIME,RIEN,entite manquee
+Alliés,RIEN,ORG,fausse alerte
+M,RIEN,CEL,fausse alerte
+46,RIEN,CEL,fausse alerte
+années,RIEN,TIME,fausse alerte
+1970,RIEN,TIME,fausse alerte
+Pangea,RIEN,INST,fausse alerte
+1817,TIME,RIEN,entite manquee
+1906,TIME,RIEN,entite manquee
+1947,TIME,RIEN,entite manquee
+2003,TIME,RIEN,entite manquee
+sécheresse,RIEN,DIS,fausse alerte
+puce,DIS,RIEN,entite manquee
+de,DIS,RIEN,entite manquee
+canard,DIS,RIEN,entite manquee
+larve,RIEN,ANIM,fausse alerte
+2013,TIME,RIEN,entite manquee
+1950,TIME,TIME,frontiere
+Scarpe,LOC,RIEN,entite manquee
+maladie,RIEN,DIS,fausse alerte
+inflammatoire,RIEN,DIS,fausse alerte
+chronique,RIEN,DIS,fausse alerte
+intestinale,RIEN,DIS,fausse alerte
+années,TIME,RIEN,entite manquee
+1960,TIME,RIEN,entite manquee
+1913,RIEN,TIME,fausse alerte
+1944,RIEN,TIME,fausse alerte
+Eldar,MYTH,ANIM,mauvais type
+1946,RIEN,TIME,fausse alerte
+La,LOC,LOC,frontiere
+Vieille-Église,LOC,LOC,frontiere
+Saint-Vincent,LOC,LOC,frontiere
+2005,RIEN,TIME,fausse alerte
+1904,RIEN,TIME,fausse alerte
+1992,RIEN,TIME,fausse alerte
+1955,TIME,RIEN,entite manquee
+porc,FOOD,ANIM,mauvais type
+riz,PLANT,RIEN,entite manquee
+blé,PLANT,RIEN,entite manquee
+complet,PLANT,RIEN,entite manquee
+crème,RIEN,FOOD,fausse alerte
+bananier,PLANT,RIEN,entite manquee
+riz,RIEN,PLANT,fausse alerte
+1928,RIEN,TIME,fausse alerte
+vinaigre,FOOD,RIEN,entite manquee
+porc,FOOD,RIEN,entite manquee
+raisin,RIEN,PLANT,fausse alerte
+sirop,FOOD,RIEN,entite manquee
+de,FOOD,RIEN,entite manquee
+glucose,FOOD,RIEN,entite manquee
+maltose,RIEN,FOOD,fausse alerte
+années,TIME,RIEN,entite manquee
+1980,TIME,RIEN,entite manquee
+1995,RIEN,TIME,fausse alerte
+1410,TIME,RIEN,entite manquee
+pélican,ANIM,RIEN,entite manquee
+1903,TIME,RIEN,entite manquee
+1875,RIEN,TIME,fausse alerte
+Jacques,PER,MYTH,mauvais type
+d,PER,MYTH,mauvais type
+’,PER,MYTH,mauvais type
+Alphée,PER,MYTH,mauvais type
+corallien,ANIM,RIEN,entite manquee
+1881,RIEN,TIME,fausse alerte
+2018,TIME,RIEN,entite manquee
+étoile,RIEN,CEL,fausse alerte
+simple,RIEN,CEL,fausse alerte
+2009,TIME,RIEN,entite manquee
+1469,RIEN,TIME,fausse alerte
+Angleterre,LOC,EVE,mauvais type
+1066,RIEN,TIME,fausse alerte
+1699,RIEN,TIME,fausse alerte
+1702,RIEN,TIME,fausse alerte
+Congo,LOC,EVE,mauvais type
+Congo,LOC,EVE,mauvais type
+1944,TIME,RIEN,entite manquee
+Général,PER,LOC,mauvais type
+de,PER,LOC,mauvais type
+Gaulle,PER,LOC,mauvais type
+place,RIEN,LOC,fausse alerte
+de,RIEN,LOC,fausse alerte
+l',RIEN,LOC,fausse alerte
+Hôtel-de-ville,RIEN,LOC,fausse alerte
+novembre,RIEN,TIME,fausse alerte
+2007,RIEN,TIME,fausse alerte
+chute,RIEN,DIS,fausse alerte
+de,RIEN,DIS,fausse alerte
+la,RIEN,DIS,fausse alerte
+pression,RIEN,DIS,fausse alerte
+artérielle,RIEN,DIS,fausse alerte
+1847,RIEN,TIME,fausse alerte
+Niobe,RIEN,MEDIA,fausse alerte
+2009,TIME,RIEN,entite manquee
+plantes,PLANT,RIEN,entite manquee
+vivaces,PLANT,RIEN,entite manquee
+l',RIEN,DIS,fausse alerte
+mantı,FOOD,RIEN,entite manquee
+börek,FOOD,RIEN,entite manquee
+baklava,FOOD,RIEN,entite manquee
+Sarma,FOOD,RIEN,entite manquee
+courgette,FOOD,PLANT,mauvais type
+chou,PLANT,RIEN,entite manquee
+1586,TIME,RIEN,entite manquee
+14,RIEN,TIME,fausse alerte
+août,RIEN,TIME,fausse alerte
+1955,TIME,RIEN,entite manquee
+1981,TIME,RIEN,entite manquee
+boisson,FOOD,FOOD,frontiere
+alcoolisée,FOOD,FOOD,frontiere
+1405,RIEN,TIME,fausse alerte
+seigle,PLANT,RIEN,entite manquee
+1701,RIEN,TIME,fausse alerte
+whisky,FOOD,RIEN,entite manquee
+grappa,FOOD,RIEN,entite manquee
+caramel,RIEN,FOOD,fausse alerte
+Nouvelles-Hébrides,LOC,RIEN,entite manquee
+crocodile,ANIM,RIEN,entite manquee
+des,ANIM,RIEN,entite manquee
+estuaires,ANIM,RIEN,entite manquee
+Olonne,LOC,MYTH,mauvais type
+1999,RIEN,TIME,fausse alerte
+collège,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Montaigu,LOC,LOC,frontiere
+1991,RIEN,TIME,fausse alerte
+Cas,PER,MEDIA,mauvais type
+Korematsu,PER,MEDIA,mauvais type
+maladie,DIS,RIEN,entite manquee
+syndrome,RIEN,DIS,fausse alerte
+éosinophilie–myalgie,RIEN,DIS,fausse alerte
+années,TIME,RIEN,entite manquee
+1960,TIME,RIEN,entite manquee
+sauvignon,PLANT,RIEN,entite manquee
+Sancerre,RIEN,FOOD,fausse alerte
+touraine-mesland,FOOD,RIEN,entite manquee
+anjou,RIEN,PLANT,fausse alerte
+obésité,RIEN,DIS,fausse alerte
+troubles,RIEN,DIS,fausse alerte
+du,RIEN,DIS,fausse alerte
+sommeil,RIEN,DIS,fausse alerte
+tumorales,DIS,DIS,frontiere
+2011,RIEN,TIME,fausse alerte
+Paul,PER,LOC,mauvais type
+Brousse,PER,LOC,mauvais type
+1940,RIEN,TIME,fausse alerte
+2004,RIEN,TIME,fausse alerte
+Firestorm,RIEN,MEDIA,fausse alerte
+années,RIEN,TIME,fausse alerte
+1930,RIEN,TIME,fausse alerte
+vers,TIME,TIME,frontiere
+1390,TIME,TIME,frontiere
+1527,TIME,RIEN,entite manquee
+Impératrice,RIEN,PER,fausse alerte
+1936,RIEN,TIME,fausse alerte
+1955,RIEN,TIME,fausse alerte
+1861,TIME,RIEN,entite manquee
+Impératrice,RIEN,PER,fausse alerte
+oignon,PLANT,RIEN,entite manquee
+tomate,PLANT,RIEN,entite manquee
+carvi,PLANT,RIEN,entite manquee
+harissa,FOOD,PLANT,mauvais type
+ail,PLANT,RIEN,entite manquee
+1977,TIME,RIEN,entite manquee
+poulet,ANIM,RIEN,entite manquee
+lapin,ANIM,RIEN,entite manquee
+végétaux,PLANT,RIEN,entite manquee
+1728,RIEN,TIME,fausse alerte
+obésité,RIEN,DIS,fausse alerte
+Barbouzes,RIEN,MEDIA,fausse alerte
+mobilité,DIS,DIS,frontiere
+réduite,DIS,DIS,frontiere
+2004,TIME,RIEN,entite manquee
+2,RIEN,TIME,fausse alerte
+mai,RIEN,TIME,fausse alerte
+Stöffler,PER,RIEN,entite manquee
+décembre,RIEN,TIME,fausse alerte
+2010,RIEN,TIME,fausse alerte
+bambou,RIEN,PLANT,fausse alerte
+novembre,RIEN,TIME,fausse alerte
+2011,RIEN,TIME,fausse alerte
+Incile,RIEN,LOC,fausse alerte
+maladies,DIS,RIEN,entite manquee
+respiratoires,DIS,RIEN,entite manquee
+maladies,RIEN,DIS,fausse alerte
+cardiovasculaires,RIEN,DIS,fausse alerte
+Dactylorhiza,PLANT,ANIM,mauvais type
+maculata,PLANT,ANIM,mauvais type
+Phalaenopsis,ANIM,RIEN,entite manquee
+amboinensis,ANIM,RIEN,entite manquee
+1750,RIEN,TIME,fausse alerte
+édulcorant,RIEN,FOOD,fausse alerte
+Onam,EVE,LOC,mauvais type
+1850,TIME,RIEN,entite manquee
+1862,TIME,RIEN,entite manquee
+1849,TIME,RIEN,entite manquee
+1848,RIEN,TIME,fausse alerte
+1949,TIME,RIEN,entite manquee
+1963,RIEN,TIME,fausse alerte
+US,EVE,ORG,mauvais type
+Pro,EVE,ORG,mauvais type
+châtaignes,PLANT,RIEN,entite manquee
+d',PLANT,RIEN,entite manquee
+eau,PLANT,RIEN,entite manquee
+râle,RIEN,ANIM,fausse alerte
+des,RIEN,ANIM,fausse alerte
+genêts,RIEN,ANIM,fausse alerte
+Sarda,ANIM,LOC,mauvais type
+inflammation,DIS,DIS,frontiere
+Faizabad,LOC,LOC,frontiere
+sucre,FOOD,RIEN,entite manquee
+infection,DIS,DIS,frontiere
+systémique,DIS,DIS,frontiere
+(,DIS,DIS,frontiere
+"""",DIS,DIS,frontiere
+sepsis,DIS,DIS,frontiere
+"""",DIS,DIS,frontiere
+),DIS,DIS,frontiere
+Romulus,MYTH,MYTH,frontiere
+et,MYTH,MYTH,frontiere
+Rémus,MYTH,MYTH,frontiere
+coagulation,DIS,RIEN,entite manquee
+intravasculaire,DIS,RIEN,entite manquee
+disséminée,DIS,RIEN,entite manquee
+état,RIEN,DIS,fausse alerte
+de,RIEN,DIS,fausse alerte
+choc,RIEN,DIS,fausse alerte
+1922,RIEN,TIME,fausse alerte
+curcuma,PLANT,RIEN,entite manquee
+tabac,PLANT,RIEN,entite manquee
+Séminaire,RIEN,EVE,fausse alerte
+international,RIEN,EVE,fausse alerte
+du,RIEN,EVE,fausse alerte
+jazz,RIEN,EVE,fausse alerte
+1890,TIME,RIEN,entite manquee
+canne,RIEN,PLANT,fausse alerte
+à,RIEN,PLANT,fausse alerte
+sucre,RIEN,PLANT,fausse alerte
+peste,DIS,RIEN,entite manquee
+1625,TIME,RIEN,entite manquee
+1630,TIME,RIEN,entite manquee
+1636,TIME,RIEN,entite manquee
+1642,TIME,RIEN,entite manquee
+1648,TIME,RIEN,entite manquee
+1652,TIME,RIEN,entite manquee
+communauté,LOC,LOC,frontiere
+d',LOC,LOC,frontiere
+agglomération,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Cergy-Pontoise,LOC,LOC,frontiere
+2008,TIME,RIEN,entite manquee
+2004,TIME,RIEN,entite manquee
+amphibiens,RIEN,ANIM,fausse alerte
+pic,RIEN,ANIM,fausse alerte
+épeichette,RIEN,ANIM,fausse alerte
+autour,ANIM,RIEN,entite manquee
+des,ANIM,RIEN,entite manquee
+palombes,ANIM,RIEN,entite manquee
+grenouille,ANIM,RIEN,entite manquee
+sécheresse,DIS,RIEN,entite manquee
+période,RIEN,TIME,fausse alerte
+estivale,RIEN,TIME,fausse alerte
+1960,TIME,RIEN,entite manquee
+1979,TIME,RIEN,entite manquee
+1992,TIME,RIEN,entite manquee
+1963,RIEN,TIME,fausse alerte
+1939,RIEN,TIME,fausse alerte
+liquides,FOOD,RIEN,entite manquee
+ioniques,FOOD,RIEN,entite manquee
+refroidissement,FOOD,RIEN,entite manquee
+insuffisance,DIS,DIS,frontiere
+rénale,DIS,DIS,frontiere
+aiguë,DIS,DIS,frontiere
+natrémie,RIEN,DIS,fausse alerte
+canne,PLANT,RIEN,entite manquee
+à,PLANT,RIEN,entite manquee
+sucre,PLANT,RIEN,entite manquee
+1962,TIME,RIEN,entite manquee
+end-of-file,DIS,RIEN,entite manquee
+1911,RIEN,TIME,fausse alerte
+archipel,LOC,LOC,frontiere
+des,LOC,LOC,frontiere
+îles,LOC,LOC,frontiere
+Salomon,LOC,LOC,frontiere
+415,RIEN,TIME,fausse alerte
+chamelle,FOOD,ANIM,mauvais type
+brebis,FOOD,RIEN,entite manquee
+jument,RIEN,ANIM,fausse alerte
+466,TIME,RIEN,entite manquee
+484,TIME,RIEN,entite manquee
+547,TIME,RIEN,entite manquee
+1961,RIEN,TIME,fausse alerte
+mangoustes,ANIM,RIEN,entite manquee
+astéroïde,CEL,RIEN,entite manquee
+1900,RIEN,TIME,fausse alerte
+1915,RIEN,TIME,fausse alerte
+1968,RIEN,TIME,fausse alerte
+2003,RIEN,TIME,fausse alerte
+411,TIME,RIEN,entite manquee
+1982,TIME,RIEN,entite manquee
+1336,TIME,RIEN,entite manquee
+Harlan,PER,PER,frontiere
+1948,TIME,RIEN,entite manquee
+guerre,EVE,EVE,frontiere
+du,EVE,EVE,frontiere
+Golfe,EVE,EVE,frontiere
+1995,RIEN,TIME,fausse alerte
+mont,LOC,LOC,frontiere
+Revard,LOC,LOC,frontiere
+1979,TIME,RIEN,entite manquee
+Gesse,PLANT,ANIM,mauvais type
+des,PLANT,ANIM,mauvais type
+marais,PLANT,ANIM,mauvais type
+Heathrow,LOC,LOC,frontiere
+années,RIEN,TIME,fausse alerte
+1920,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1950,TIME,RIEN,entite manquee
+Talmudique,RIEN,PER,fausse alerte
+1850,RIEN,TIME,fausse alerte
+916,RIEN,TIME,fausse alerte
+1107,TIME,RIEN,entite manquee
+1123,TIME,RIEN,entite manquee
+1145,TIME,RIEN,entite manquee
+Saint-Ferréol,LOC,RIEN,entite manquee
+Seythenex,LOC,RIEN,entite manquee
+Manigod,LOC,RIEN,entite manquee
+Saint-Jean-de-Sixt,LOC,RIEN,entite manquee
+Les,LOC,RIEN,entite manquee
+Villards-sur-Thônes,LOC,RIEN,entite manquee
+Lathuile,LOC,RIEN,entite manquee
+Thônes,LOC,RIEN,entite manquee
+Veyrier-du-Lac,LOC,RIEN,entite manquee
+Serraval,LOC,RIEN,entite manquee
+1848,RIEN,TIME,fausse alerte
+Rāma,MYTH,PER,mauvais type
+courge,RIEN,PLANT,fausse alerte
+d',RIEN,PLANT,fausse alerte
+hiver,RIEN,PLANT,fausse alerte
+sporophyte,PLANT,RIEN,entite manquee
+gamétophyte,PLANT,RIEN,entite manquee
+sporophyte,PLANT,RIEN,entite manquee
+embryon,RIEN,ANIM,fausse alerte
+granivore,ANIM,RIEN,entite manquee
+animaux,RIEN,ANIM,fausse alerte
+1829,TIME,RIEN,entite manquee
+1672,TIME,RIEN,entite manquee
+printemps,RIEN,TIME,fausse alerte
+hirondelles,RIEN,ANIM,fausse alerte
+européennes,RIEN,ANIM,fausse alerte
+1822,RIEN,TIME,fausse alerte
+insectivore,RIEN,ANIM,fausse alerte
+1936,TIME,RIEN,entite manquee
+Théorie,RIEN,MEDIA,fausse alerte
+générale,RIEN,MEDIA,fausse alerte
+de,RIEN,MEDIA,fausse alerte
+l',RIEN,MEDIA,fausse alerte
+emploi,RIEN,MEDIA,fausse alerte
+",",RIEN,MEDIA,fausse alerte
+de,RIEN,MEDIA,fausse alerte
+l',RIEN,MEDIA,fausse alerte
+intérêt,RIEN,MEDIA,fausse alerte
+et,RIEN,MEDIA,fausse alerte
+de,RIEN,MEDIA,fausse alerte
+la,RIEN,MEDIA,fausse alerte
+monnaie,RIEN,MEDIA,fausse alerte
+gnou,ANIM,RIEN,entite manquee
+bison,ANIM,ANIM,frontiere
+d',ANIM,ANIM,frontiere
+Amérique,ANIM,ANIM,frontiere
+du,ANIM,ANIM,frontiere
+Nord,ANIM,ANIM,frontiere
+1942,TIME,RIEN,entite manquee
+Institut,ORG,LOC,mauvais type
+polytechnique,ORG,LOC,mauvais type
+de,ORG,LOC,mauvais type
+Grenoble,ORG,LOC,mauvais type
+myxines,ANIM,RIEN,entite manquee
+crise,RIEN,DIS,fausse alerte
+cardiaque,RIEN,DIS,fausse alerte
+Amaro,FOOD,RIEN,entite manquee
+lucano,FOOD,RIEN,entite manquee
+1894,RIEN,TIME,fausse alerte
+Quest,VEHI,RIEN,entite manquee
+1555,RIEN,TIME,fausse alerte
+Apogonidae,RIEN,ANIM,fausse alerte
+1955,RIEN,TIME,fausse alerte
+1992,RIEN,TIME,fausse alerte
+Dunkleosteus,ANIM,RIEN,entite manquee
+terrelli,ANIM,RIEN,entite manquee
+poisson,RIEN,ANIM,fausse alerte
+Scott,LOC,ORG,mauvais type
+Polar,LOC,ORG,mauvais type
+Research,LOC,ORG,mauvais type
+Institute,LOC,ORG,mauvais type
+1796,TIME,RIEN,entite manquee
+1805,TIME,RIEN,entite manquee
+1852,TIME,RIEN,entite manquee
+Poissons,CEL,ANIM,mauvais type
+primaire,EVE,ORG,mauvais type
+présidentielle,EVE,ORG,mauvais type
+des,EVE,ORG,mauvais type
+Républicains,EVE,ORG,mauvais type
+de,EVE,ORG,mauvais type
+2016,EVE,ORG,mauvais type
+2004,TIME,RIEN,entite manquee
+Malbim,PER,RIEN,entite manquee
+Rimski,PER,PER,frontiere
+-,PER,PER,frontiere
+Korsakov,PER,PER,frontiere
+1933,TIME,RIEN,entite manquee
+1968,TIME,RIEN,entite manquee
+1968,RIEN,TIME,fausse alerte
+1921,RIEN,TIME,fausse alerte
+1822,TIME,RIEN,entite manquee
+médiévale,TIME,RIEN,entite manquee
+LREM,RIEN,ORG,fausse alerte
+Apriès,PER,LOC,mauvais type
+Djéser,PER,LOC,mauvais type
+Abousir,LOC,LOC,frontiere
+Amon,MYTH,MYTH,frontiere
+Siamon,PER,MYTH,mauvais type
+Ptah,MYTH,LOC,mauvais type
+Mérenptah,PER,LOC,mauvais type
+1907,RIEN,TIME,fausse alerte
+1308,RIEN,TIME,fausse alerte
+avril,TIME,RIEN,entite manquee
+2005,TIME,RIEN,entite manquee
+1808,RIEN,TIME,fausse alerte
+Tischendorf,RIEN,PER,fausse alerte
+1625,RIEN,TIME,fausse alerte
+1626,RIEN,TIME,fausse alerte
+1905,RIEN,TIME,fausse alerte
+dessert,RIEN,FOOD,fausse alerte
+laitières,ANIM,RIEN,entite manquee
+bovines,ANIM,RIEN,entite manquee
+élevage,RIEN,ANIM,fausse alerte
+caprin,RIEN,ANIM,fausse alerte
+Condrieu,FOOD,FOOD,frontiere
+(,FOOD,FOOD,frontiere
+AOC,FOOD,FOOD,frontiere
+),FOOD,FOOD,frontiere
+Château-grillet,RIEN,FOOD,fausse alerte
+Saint-joseph,RIEN,FOOD,fausse alerte
+jamun,PLANT,RIEN,entite manquee
+fruit,RIEN,FOOD,fausse alerte
+indien,RIEN,FOOD,fausse alerte
+Amphitrite,MYTH,PER,mauvais type
+2005,TIME,RIEN,entite manquee
+gare,LOC,LOC,frontiere
+centrale,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Mannheim,LOC,LOC,frontiere
+John,ORG,PER,mauvais type
+Deere,ORG,PER,mauvais type
+Elizabeth,LOC,LOC,frontiere
+City,LOC,LOC,frontiere
+1615,TIME,RIEN,entite manquee
+OMMS,ORG,RIEN,entite manquee
+lys,RIEN,PLANT,fausse alerte
+AMGE,ORG,PLANT,mauvais type
+gouvernement,LOC,LOC,frontiere
+d',LOC,LOC,frontiere
+Osaka,LOC,LOC,frontiere
+Hiraizumi,LOC,RIEN,entite manquee
+chaîne,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+montagnes,LOC,LOC,frontiere
+Ōu,LOC,LOC,frontiere
+Acacia,PLANT,RIEN,entite manquee
+koa,PLANT,RIEN,entite manquee
+"""",ANIM,PER,mauvais type
+Vanessa,ANIM,PER,mauvais type
+"""",ANIM,PER,mauvais type
+Fabricius,ANIM,PER,mauvais type
+",",ANIM,PER,mauvais type
+1807,ANIM,PER,mauvais type
+miso,FOOD,RIEN,entite manquee
+rāmen,FOOD,RIEN,entite manquee
+curry,RIEN,FOOD,fausse alerte
+beurre,RIEN,FOOD,fausse alerte
+bœuf,RIEN,FOOD,fausse alerte
+vallée,LOC,LOC,frontiere
+du,LOC,LOC,frontiere
+Rhône,LOC,LOC,frontiere
+graine,FOOD,RIEN,entite manquee
+nouvel,RIEN,TIME,fausse alerte
+an,RIEN,TIME,fausse alerte
+2003,RIEN,TIME,fausse alerte
+2001,TIME,RIEN,entite manquee
+2001,TIME,RIEN,entite manquee
+2004,TIME,RIEN,entite manquee
+2002,TIME,RIEN,entite manquee
+2012,TIME,RIEN,entite manquee
+2013,TIME,RIEN,entite manquee
+1995,TIME,RIEN,entite manquee
+2006,TIME,RIEN,entite manquee
+1340,TIME,RIEN,entite manquee
+peste,DIS,DIS,frontiere
+1987,RIEN,TIME,fausse alerte
+années,RIEN,TIME,fausse alerte
+1980,RIEN,TIME,fausse alerte
+cacao,FOOD,RIEN,entite manquee
+gruau,FOOD,FOOD,frontiere
+maïs,PLANT,FOOD,mauvais type
+atole,FOOD,RIEN,entite manquee
+champurrado,FOOD,RIEN,entite manquee
+chaud,FOOD,RIEN,entite manquee
+1828,TIME,RIEN,entite manquee
+1849,TIME,RIEN,entite manquee
+beurre,FOOD,RIEN,entite manquee
+de,FOOD,RIEN,entite manquee
+cacao,FOOD,RIEN,entite manquee
+Forastero,PLANT,FOOD,mauvais type
+sal,PLANT,RIEN,entite manquee
+noyaux,FOOD,RIEN,entite manquee
+mangue,FOOD,RIEN,entite manquee
+alcools,FOOD,RIEN,entite manquee
+fruits,FOOD,RIEN,entite manquee
+secs,FOOD,RIEN,entite manquee
+barre,FOOD,RIEN,entite manquee
+chocolatée,FOOD,RIEN,entite manquee
+fourrage,RIEN,FOOD,fausse alerte
+gianduja,RIEN,FOOD,fausse alerte
+2008,RIEN,TIME,fausse alerte
+2009,RIEN,TIME,fausse alerte
+chocolat,FOOD,RIEN,entite manquee
+noir,FOOD,RIEN,entite manquee
+obésité,DIS,RIEN,entite manquee
+chocolat,RIEN,FOOD,fausse alerte
+athérosclérose,DIS,RIEN,entite manquee
+cacao,RIEN,FOOD,fausse alerte
+pain,FOOD,PLANT,mauvais type
+de,FOOD,PLANT,mauvais type
+seigle,FOOD,PLANT,mauvais type
+épileptiques,DIS,RIEN,entite manquee
+chiot,RIEN,ANIM,fausse alerte
+chien,RIEN,ANIM,fausse alerte
+infarctus,RIEN,DIS,fausse alerte
+graine,FOOD,RIEN,entite manquee
+Terra,LOC,RIEN,entite manquee
+Amata,LOC,RIEN,entite manquee
+-,TIME,TIME,frontiere
+125,TIME,TIME,frontiere
+Narbonne,LOC,LOC,frontiere
+1967,RIEN,TIME,fausse alerte
+Boston,EVE,MEDIA,mauvais type
+Tea,EVE,MEDIA,mauvais type
+Party,EVE,MEDIA,mauvais type
+1933,RIEN,TIME,fausse alerte
+Saint-Jean-le-Rond,LOC,LOC,frontiere
+1765,TIME,RIEN,entite manquee
+1994,TIME,RIEN,entite manquee
+vins,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+table,RIEN,FOOD,fausse alerte
+vins,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+table,RIEN,FOOD,fausse alerte
+somites,RIEN,ANIM,fausse alerte
+ces,DIS,RIEN,entite manquee
+dystrophies,DIS,RIEN,entite manquee
+1966,RIEN,TIME,fausse alerte
+2002,TIME,RIEN,entite manquee
+1967,RIEN,TIME,fausse alerte
+animaux,ANIM,RIEN,entite manquee
+déficit,DIS,RIEN,entite manquee
+en,DIS,RIEN,entite manquee
+fructose-1,DIS,RIEN,entite manquee
+",",DIS,RIEN,entite manquee
+6-diphosphatase,DIS,RIEN,entite manquee
+intolérance,RIEN,DIS,fausse alerte
+héréditaire,RIEN,DIS,fausse alerte
+au,RIEN,DIS,fausse alerte
+fructose,RIEN,DIS,fausse alerte
+sirop,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+maïs,RIEN,FOOD,fausse alerte
+cancer,DIS,DIS,frontiere
+1985,TIME,RIEN,entite manquee
+1985,TIME,RIEN,entite manquee
+1994,RIEN,TIME,fausse alerte
+1839,RIEN,TIME,fausse alerte
+saint,MYTH,PER,mauvais type
+Firmin,MYTH,PER,mauvais type
+1485,TIME,RIEN,entite manquee
+1879,TIME,RIEN,entite manquee
+1941,TIME,RIEN,entite manquee
+hareng,RIEN,ANIM,fausse alerte
+1900,TIME,RIEN,entite manquee
+épidémie,RIEN,DIS,fausse alerte
+méningites,RIEN,DIS,fausse alerte
+bactériennes,RIEN,DIS,fausse alerte
+2014,TIME,RIEN,entite manquee
+2011,RIEN,TIME,fausse alerte
+1997,RIEN,TIME,fausse alerte
+vins,FOOD,LOC,mauvais type
+de,FOOD,LOC,mauvais type
+Jerez,FOOD,LOC,mauvais type
+merlot,PLANT,FOOD,mauvais type
+1905,TIME,RIEN,entite manquee
+rioja,FOOD,RIEN,entite manquee
+1939,RIEN,TIME,fausse alerte
+chablis,FOOD,RIEN,entite manquee
+sauternes,RIEN,FOOD,fausse alerte
+vins,FOOD,RIEN,entite manquee
+de,FOOD,RIEN,entite manquee
+table,FOOD,RIEN,entite manquee
+1989,TIME,RIEN,entite manquee
+txakoli,RIEN,ANIM,fausse alerte
+rioja,FOOD,RIEN,entite manquee
+vins,FOOD,RIEN,entite manquee
+rouges,FOOD,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1890,RIEN,TIME,fausse alerte
+architecture,RIEN,TIME,fausse alerte
+baroque,RIEN,TIME,fausse alerte
+baroque,RIEN,TIME,fausse alerte
+baroque,RIEN,TIME,fausse alerte
+640,TIME,RIEN,entite manquee
+642,TIME,RIEN,entite manquee
+2012,RIEN,TIME,fausse alerte
+1198,RIEN,TIME,fausse alerte
+Énergies,RIEN,ORG,fausse alerte
+citoyennes,RIEN,ORG,fausse alerte
+voïvodie,LOC,RIEN,entite manquee
+2005,RIEN,TIME,fausse alerte
+1530,RIEN,TIME,fausse alerte
+1590,RIEN,TIME,fausse alerte
+1547,RIEN,TIME,fausse alerte
+2008,RIEN,TIME,fausse alerte
+1981,RIEN,TIME,fausse alerte
+1992,TIME,RIEN,entite manquee
+XXe,RIEN,TIME,fausse alerte
+siècle,RIEN,TIME,fausse alerte
+mai,TIME,TIME,frontiere
+1992,TIME,TIME,frontiere
+Smolensk,LOC,LOC,frontiere
+mars,TIME,TIME,frontiere
+1994,TIME,TIME,frontiere
+Tell,LOC,LOC,frontiere
+Rimah,LOC,LOC,frontiere
+1262,RIEN,TIME,fausse alerte
+absinthe,FOOD,RIEN,entite manquee
+cognac,RIEN,FOOD,fausse alerte
+château,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Malromé,LOC,LOC,frontiere
+Papy,RIEN,MEDIA,fausse alerte
+fait,RIEN,MEDIA,fausse alerte
+de,RIEN,MEDIA,fausse alerte
+la,RIEN,MEDIA,fausse alerte
+résistance,RIEN,MEDIA,fausse alerte
+Nabuchodonosor,PER,LOC,mauvais type
+1867,RIEN,TIME,fausse alerte
+1858,RIEN,TIME,fausse alerte
+Moyen,TIME,LOC,mauvais type
+Empire,TIME,LOC,mauvais type
+mars,TIME,RIEN,entite manquee
+2009,TIME,RIEN,entite manquee
+1977,TIME,RIEN,entite manquee
+1940,RIEN,TIME,fausse alerte
+années,RIEN,TIME,fausse alerte
+1970,RIEN,TIME,fausse alerte
+1994,RIEN,TIME,fausse alerte
+année,TIME,TIME,frontiere
+2001,TIME,RIEN,entite manquee
+2006,TIME,RIEN,entite manquee
+mets,RIEN,FOOD,fausse alerte
+assiette,FOOD,RIEN,entite manquee
+anglaise,FOOD,RIEN,entite manquee
+déjeuner,RIEN,FOOD,fausse alerte
+1572,TIME,RIEN,entite manquee
+1625,TIME,RIEN,entite manquee
+étoile,RIEN,CEL,fausse alerte
+1603,RIEN,TIME,fausse alerte
+touriga,FOOD,RIEN,entite manquee
+nacional,FOOD,RIEN,entite manquee
+tinta,FOOD,ANIM,mauvais type
+negra,FOOD,ANIM,mauvais type
+mole,FOOD,ANIM,mauvais type
+sercial,FOOD,RIEN,entite manquee
+boal,FOOD,RIEN,entite manquee
+verdelho,FOOD,RIEN,entite manquee
+Porto,FOOD,LOC,mauvais type
+sercial,FOOD,RIEN,entite manquee
+bual,FOOD,RIEN,entite manquee
+verdelho,FOOD,RIEN,entite manquee
+blanc,FOOD,RIEN,entite manquee
+madère,RIEN,FOOD,fausse alerte
+Tinta,FOOD,ANIM,mauvais type
+negra,FOOD,ANIM,mauvais type
+mole,FOOD,ANIM,mauvais type
+touriga,FOOD,RIEN,entite manquee
+nacional,FOOD,RIEN,entite manquee
+tinta,FOOD,RIEN,entite manquee
+roriz,FOOD,RIEN,entite manquee
+vinaigre,FOOD,FOOD,frontiere
+spiritueux,RIEN,FOOD,fausse alerte
+Fernão,FOOD,LOC,mauvais type
+Pires,FOOD,LOC,mauvais type
+Rabo,FOOD,LOC,mauvais type
+de,FOOD,LOC,mauvais type
+Ovelha,FOOD,LOC,mauvais type
+Vital,FOOD,LOC,mauvais type
+Seara,RIEN,FOOD,fausse alerte
+nova,RIEN,FOOD,fausse alerte
+arinto,FOOD,RIEN,entite manquee
+fernão,FOOD,RIEN,entite manquee
+pires,FOOD,RIEN,entite manquee
+muscat,FOOD,PLANT,mauvais type
+d',FOOD,PLANT,mauvais type
+Alexandrie,FOOD,PLANT,mauvais type
+malvasia,RIEN,PLANT,fausse alerte
+fina,RIEN,PLANT,fausse alerte
+années,TIME,TIME,frontiere
+1730,TIME,TIME,frontiere
+2002,RIEN,TIME,fausse alerte
+1868,TIME,RIEN,entite manquee
+baroque,TIME,TIME,frontiere
+US,EVE,TIME,mauvais type
+Open,EVE,TIME,mauvais type
+2002,TIME,RIEN,entite manquee
+polydactylie,ANIM,DIS,mauvais type
+2002,TIME,RIEN,entite manquee
+LOOF,RIEN,ANIM,fausse alerte
+TICA,RIEN,ORG,fausse alerte
+saucisson,FOOD,RIEN,entite manquee
+vin,RIEN,FOOD,fausse alerte
+rouge,RIEN,FOOD,fausse alerte
+1462,RIEN,TIME,fausse alerte
+1925,RIEN,TIME,fausse alerte
+région,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Murcie,LOC,LOC,frontiere
+1297,TIME,RIEN,entite manquee
+1717,TIME,RIEN,entite manquee
+1991,TIME,RIEN,entite manquee
+2017,TIME,RIEN,entite manquee
+huile,FOOD,RIEN,entite manquee
+de,FOOD,RIEN,entite manquee
+lin,FOOD,RIEN,entite manquee
+époque,TIME,RIEN,entite manquee
+J,TIME,RIEN,entite manquee
+2000.0,TIME,RIEN,entite manquee
+s,RIEN,TIME,fausse alerte
+1856,RIEN,TIME,fausse alerte
+1880,RIEN,TIME,fausse alerte
+1937,RIEN,TIME,fausse alerte
+saint,MYTH,PER,mauvais type
+Louis,MYTH,PER,mauvais type
+1251,RIEN,TIME,fausse alerte
+French,RIEN,MEDIA,fausse alerte
+cancan,RIEN,MEDIA,fausse alerte
+saucisse,FOOD,LOC,mauvais type
+de,FOOD,LOC,mauvais type
+choux,FOOD,LOC,mauvais type
+d',FOOD,LOC,mauvais type
+Arconsat,FOOD,LOC,mauvais type
+1623,TIME,RIEN,entite manquee
+quartier,LOC,LOC,frontiere
+du,LOC,LOC,frontiere
+Marais,LOC,LOC,frontiere
+appendicite,RIEN,DIS,fausse alerte
+1566,RIEN,TIME,fausse alerte
+1554,RIEN,TIME,fausse alerte
+1280,RIEN,TIME,fausse alerte
+1348,RIEN,TIME,fausse alerte
+papillon,ANIM,MYTH,mauvais type
+Apollon,ANIM,MYTH,mauvais type
+Top,RIEN,MEDIA,fausse alerte
+50,RIEN,MEDIA,fausse alerte
+RPF,ORG,RIEN,entite manquee
+Wilhelmine,PER,PER,frontiere
+2013,TIME,RIEN,entite manquee
+Árbol,PLANT,LOC,mauvais type
+del,PLANT,LOC,mauvais type
+Tule,PLANT,LOC,mauvais type
+Pâris,PER,RIEN,entite manquee
+1825,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1920,TIME,RIEN,entite manquee
+1930,TIME,RIEN,entite manquee
+1926,TIME,RIEN,entite manquee
+1923,TIME,RIEN,entite manquee
+Halles,LOC,RIEN,entite manquee
+1971,TIME,RIEN,entite manquee
+1973,TIME,RIEN,entite manquee
+1977,TIME,RIEN,entite manquee
+1988,TIME,RIEN,entite manquee
+2005,RIEN,TIME,fausse alerte
+1548,RIEN,TIME,fausse alerte
+Alpes,LOC,LOC,frontiere
+1998,RIEN,TIME,fausse alerte
+2004,RIEN,TIME,fausse alerte
+vallée,LOC,LOC,frontiere
+du,LOC,LOC,frontiere
+Gange,LOC,LOC,frontiere
+Partition,EVE,ORG,mauvais type
+1975,TIME,RIEN,entite manquee
+mai,TIME,TIME,frontiere
+1995,TIME,TIME,frontiere
+8,TIME,TIME,frontiere
+février,TIME,TIME,frontiere
+2000,TIME,TIME,frontiere
+Lucerne,PLANT,LOC,mauvais type
+1991,TIME,RIEN,entite manquee
+1992,TIME,RIEN,entite manquee
+1993,TIME,RIEN,entite manquee
+CARE,ORG,RIEN,entite manquee
+zingibéracées,PLANT,RIEN,entite manquee
+1963,TIME,RIEN,entite manquee
+vivace,PLANT,RIEN,entite manquee
+café,FOOD,RIEN,entite manquee
+cardamome,RIEN,PLANT,fausse alerte
+amome,ANIM,RIEN,entite manquee
+cresson,RIEN,PLANT,fausse alerte
+BankAmericard,RIEN,ORG,fausse alerte
+VISA,RIEN,ORG,fausse alerte
+pudeur,DIS,RIEN,entite manquee
+sida,RIEN,DIS,fausse alerte
+2004,TIME,RIEN,entite manquee
+1930,TIME,RIEN,entite manquee
+Vingt,TIME,RIEN,entite manquee
+et,TIME,RIEN,entite manquee
+un,TIME,RIEN,entite manquee
+ans,TIME,RIEN,entite manquee
+après,TIME,RIEN,entite manquee
+1903,TIME,RIEN,entite manquee
+1957,RIEN,TIME,fausse alerte
+1920,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1980,TIME,RIEN,entite manquee
+1500,TIME,RIEN,entite manquee
+juillet,TIME,RIEN,entite manquee
+monde,RIEN,TIME,fausse alerte
+antique,RIEN,TIME,fausse alerte
+40,TIME,RIEN,entite manquee
+Patey,PER,RIEN,entite manquee
+1903,RIEN,TIME,fausse alerte
+1905,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1990,TIME,RIEN,entite manquee
+systémique,DIS,RIEN,entite manquee
+Arabesque,RIEN,MEDIA,fausse alerte
+soleil,CEL,RIEN,entite manquee
+psoriasis,RIEN,DIS,fausse alerte
+herpès,DIS,RIEN,entite manquee
+Saint,MYTH,PER,mauvais type
+Fiacre,MYTH,PER,mauvais type
+2003,RIEN,TIME,fausse alerte
+2004,TIME,RIEN,entite manquee
+fin,FOOD,LOC,mauvais type
+gras,FOOD,LOC,mauvais type
+du,FOOD,LOC,mauvais type
+Mézenc,FOOD,LOC,mauvais type
+fourrage,RIEN,FOOD,fausse alerte
+fruit,FOOD,RIEN,entite manquee
+oranger,RIEN,PLANT,fausse alerte
+LR,RIEN,ORG,fausse alerte
+Cybèle,MYTH,PER,mauvais type
+Ops,MYTH,PER,mauvais type
+la,LOC,LOC,frontiere
+Plaine,LOC,LOC,frontiere
+Saint-Denis,LOC,LOC,frontiere
+Phillies,ORG,RIEN,entite manquee
+Eagles,ORG,RIEN,entite manquee
+mantes,ANIM,RIEN,entite manquee
+mantes,ANIM,RIEN,entite manquee
+Blattodea,RIEN,ANIM,fausse alerte
+Zingiber,PLANT,RIEN,entite manquee
+plantes,PLANT,RIEN,entite manquee
+Zingiberaceae,PLANT,RIEN,entite manquee
+épice,FOOD,RIEN,entite manquee
+gingembre,RIEN,PLANT,fausse alerte
+hémorroïdes,RIEN,DIS,fausse alerte
+années,TIME,TIME,frontiere
+20,TIME,TIME,frontiere
+mars,TIME,TIME,frontiere
+2003,TIME,TIME,frontiere
+1842,TIME,RIEN,entite manquee
+1919,TIME,RIEN,entite manquee
+épice,RIEN,FOOD,fausse alerte
+Moyen,TIME,RIEN,entite manquee
+Âge,TIME,RIEN,entite manquee
+cannelle,RIEN,PLANT,fausse alerte
+octobre,TIME,TIME,frontiere
+1934,TIME,TIME,frontiere
+Pastéis,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+nata,RIEN,FOOD,fausse alerte
+1909,RIEN,TIME,fausse alerte
+Rhododendron,ANIM,PLANT,mauvais type
+ponticum,ANIM,PLANT,mauvais type
+Azalea,RIEN,PLANT,fausse alerte
+pontica,RIEN,PLANT,fausse alerte
+bouffées,DIS,DIS,frontiere
+délirantes,DIS,DIS,frontiere
+aiguës,DIS,DIS,frontiere
+Angoisses,RIEN,DIS,fausse alerte
+dépression,RIEN,DIS,fausse alerte
+IMDB,RIEN,ORG,fausse alerte
+mangrove,PLANT,RIEN,entite manquee
+1977,TIME,RIEN,entite manquee
+floraison,PLANT,RIEN,entite manquee
+safran,RIEN,PLANT,fausse alerte
+fabada,FOOD,PLANT,mauvais type
+asturiana,FOOD,PLANT,mauvais type
+goutte,RIEN,DIS,fausse alerte
+saflor,PLANT,RIEN,entite manquee
+safran,RIEN,PLANT,fausse alerte
+Gempe,LOC,RIEN,entite manquee
+US,EVE,TIME,mauvais type
+Open,EVE,TIME,mauvais type
+1810,RIEN,TIME,fausse alerte
+ATP,RIEN,ORG,fausse alerte
+bison,ANIM,RIEN,entite manquee
+pigeons,ANIM,RIEN,entite manquee
+migrateurs,ANIM,RIEN,entite manquee
+1937,TIME,RIEN,entite manquee
+Hammond,PER,RIEN,entite manquee
+Fanconi,DIS,DIS,frontiere
+eau,FOOD,RIEN,entite manquee
+de,FOOD,RIEN,entite manquee
+coco,FOOD,RIEN,entite manquee
+1798,TIME,RIEN,entite manquee
+plancton,RIEN,ANIM,fausse alerte
+martinet,ANIM,RIEN,entite manquee
+noir,ANIM,RIEN,entite manquee
+régime,RIEN,FOOD,fausse alerte
+alimentaire,RIEN,FOOD,fausse alerte
+pipistrelles,RIEN,ANIM,fausse alerte
+roussette,ANIM,RIEN,entite manquee
+molosses,ANIM,LOC,mauvais type
+du,ANIM,LOC,mauvais type
+Brésil,ANIM,LOC,mauvais type
+baobab,PLANT,RIEN,entite manquee
+arbres,PLANT,RIEN,entite manquee
+à,PLANT,RIEN,entite manquee
+saucisses,PLANT,RIEN,entite manquee
+cafard,RIEN,ANIM,fausse alerte
+1953,RIEN,TIME,fausse alerte
+La,MEDIA,RIEN,entite manquee
+Chauve-Souris,MEDIA,RIEN,entite manquee
+Johann,PER,PER,frontiere
+Strauss,PER,PER,frontiere
+Pasiphaé,MYTH,PER,mauvais type
+oiseaux,ANIM,RIEN,entite manquee
+marins,ANIM,RIEN,entite manquee
+Accipitriformes,RIEN,ANIM,fausse alerte
+Falconiformes,RIEN,ANIM,fausse alerte
+Titeuf,RIEN,MEDIA,fausse alerte
+années,RIEN,TIME,fausse alerte
+1930,RIEN,TIME,fausse alerte
+1702,TIME,RIEN,entite manquee
+Duphot,PER,PER,frontiere
+chartreuse,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Galluzzo,LOC,LOC,frontiere
+Florence,LOC,LOC,frontiere
+1799,RIEN,TIME,fausse alerte
+janvier,TIME,TIME,frontiere
+2005,TIME,TIME,frontiere
+1982,RIEN,TIME,fausse alerte
+IIe,TIME,RIEN,entite manquee
+siècle,TIME,RIEN,entite manquee
+IIIe,TIME,RIEN,entite manquee
+siècle,TIME,RIEN,entite manquee
+chaîne,LOC,LOC,frontiere
+des,LOC,LOC,frontiere
+Cardamomes,LOC,LOC,frontiere
+1797,RIEN,TIME,fausse alerte
+1814,RIEN,TIME,fausse alerte
+1841,RIEN,TIME,fausse alerte
+1966,RIEN,TIME,fausse alerte
+baroque,TIME,RIEN,entite manquee
+Carmarthen,LOC,LOC,frontiere
+1495,RIEN,TIME,fausse alerte
+1497,RIEN,TIME,fausse alerte
+1525,RIEN,TIME,fausse alerte
+1509,RIEN,TIME,fausse alerte
+1533,RIEN,TIME,fausse alerte
+1536,RIEN,TIME,fausse alerte
+bambous,RIEN,PLANT,fausse alerte
+herbacés,RIEN,PLANT,fausse alerte
+Olyreae,RIEN,PLANT,fausse alerte
+2015,TIME,RIEN,entite manquee
+2006,RIEN,TIME,fausse alerte
+Beckman,PER,ORG,mauvais type
+1995,TIME,RIEN,entite manquee
+Afsluitdijk,LOC,RIEN,entite manquee
+1932,RIEN,TIME,fausse alerte
+508,RIEN,TIME,fausse alerte
+508,RIEN,TIME,fausse alerte
+512,RIEN,TIME,fausse alerte
+blé,RIEN,PLANT,fausse alerte
+Aristagoras,RIEN,PER,fausse alerte
+1984,TIME,RIEN,entite manquee
+Christophe,MYTH,MYTH,frontiere
+de,MYTH,MYTH,frontiere
+Lycie,MYTH,MYTH,frontiere
+120,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+Benguela,LOC,RIEN,entite manquee
+wxWindows,RIEN,MEDIA,fausse alerte
+Paris,PER,PER,frontiere
+de,PER,PER,frontiere
+Meyzieu,PER,PER,frontiere
+École,LOC,ORG,mauvais type
+royale,LOC,ORG,mauvais type
+militaire,LOC,ORG,mauvais type
+1954,RIEN,TIME,fausse alerte
+1533,TIME,RIEN,entite manquee
+1953,RIEN,TIME,fausse alerte
+Auschwitz,LOC,LOC,frontiere
+Birkenau,LOC,LOC,frontiere
+L',RIEN,MEDIA,fausse alerte
+éclipse,RIEN,MEDIA,fausse alerte
+veillée,RIEN,TIME,fausse alerte
+de,RIEN,TIME,fausse alerte
+la,RIEN,TIME,fausse alerte
+cakes,FOOD,RIEN,entite manquee
+automne,RIEN,TIME,fausse alerte
+Fête,RIEN,TIME,fausse alerte
+de,RIEN,TIME,fausse alerte
+la,RIEN,TIME,fausse alerte
+châtaigne,RIEN,TIME,fausse alerte
+1970,RIEN,TIME,fausse alerte
+médiéval,RIEN,TIME,fausse alerte
+L,RIEN,MEDIA,fausse alerte
+',RIEN,MEDIA,fausse alerte
+Intrus,RIEN,MEDIA,fausse alerte
+RuneQuest,MEDIA,RIEN,entite manquee
+Magic,MEDIA,RIEN,entite manquee
+:,MEDIA,RIEN,entite manquee
+l',MEDIA,RIEN,entite manquee
+assemblée,MEDIA,RIEN,entite manquee
+thon,ANIM,FOOD,mauvais type
+rouge,ANIM,FOOD,mauvais type
+cétacés,ANIM,RIEN,entite manquee
+grands,ANIM,RIEN,entite manquee
+dauphins,ANIM,RIEN,entite manquee
+orques,ANIM,RIEN,entite manquee
+France,PER,ORG,mauvais type
+Gall,PER,ORG,mauvais type
+Orangina,FOOD,ORG,mauvais type
+Smaïn,PER,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1910,TIME,RIEN,entite manquee
+galaxie,RIEN,CEL,fausse alerte
+pâte,FOOD,RIEN,entite manquee
+farine,FOOD,RIEN,entite manquee
+margarine,FOOD,RIEN,entite manquee
+pâte,RIEN,FOOD,fausse alerte
+tourée,RIEN,FOOD,fausse alerte
+croissants,FOOD,RIEN,entite manquee
+palmiers,FOOD,RIEN,entite manquee
+chaussons,FOOD,RIEN,entite manquee
+aux,FOOD,RIEN,entite manquee
+pommes,FOOD,RIEN,entite manquee
+mille-feuille,FOOD,RIEN,entite manquee
+charcuterie,FOOD,RIEN,entite manquee
+pâtissière,FOOD,RIEN,entite manquee
+tourtes,FOOD,RIEN,entite manquee
+friand,FOOD,RIEN,entite manquee
+1223,RIEN,TIME,fausse alerte
+1860,TIME,RIEN,entite manquee
+1908,RIEN,TIME,fausse alerte
+1963,RIEN,TIME,fausse alerte
+1982,RIEN,TIME,fausse alerte
+secondes,RIEN,TIME,fausse alerte
+secondes,RIEN,TIME,fausse alerte
+Atoum,MYTH,LOC,mauvais type
+Atoum,MYTH,LOC,mauvais type
+Liliacées,PLANT,RIEN,entite manquee
+Asphodelus,PLANT,RIEN,entite manquee
+plante,RIEN,PLANT,fausse alerte
+herbacée,RIEN,PLANT,fausse alerte
+vivace,RIEN,PLANT,fausse alerte
+gonorrhée,DIS,RIEN,entite manquee
+Un,RIEN,MEDIA,fausse alerte
+monde,RIEN,MEDIA,fausse alerte
+sans,RIEN,MEDIA,fausse alerte
+fin,RIEN,MEDIA,fausse alerte
+EDHEC,ORG,RIEN,entite manquee
+1970,RIEN,TIME,fausse alerte
+1973,RIEN,TIME,fausse alerte
+JRG,RIEN,ORG,fausse alerte
+1914,RIEN,TIME,fausse alerte
+1920,RIEN,TIME,fausse alerte
+Shamrock,VEHI,MEDIA,mauvais type
+V,VEHI,MEDIA,mauvais type
+1989,TIME,RIEN,entite manquee
+2010,RIEN,TIME,fausse alerte
+corail,RIEN,ANIM,fausse alerte
+1981,TIME,RIEN,entite manquee
+2010,TIME,RIEN,entite manquee
+1894,TIME,RIEN,entite manquee
+1943,TIME,RIEN,entite manquee
+Nouméens,RIEN,LOC,fausse alerte
+14,TIME,RIEN,entite manquee
+juin,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1990,TIME,RIEN,entite manquee
+2008,TIME,RIEN,entite manquee
+2014,TIME,RIEN,entite manquee
+2014,TIME,RIEN,entite manquee
+1953,TIME,RIEN,entite manquee
+1985,TIME,RIEN,entite manquee
+1977,TIME,RIEN,entite manquee
+1986,TIME,RIEN,entite manquee
+2014,TIME,RIEN,entite manquee
+2001,TIME,RIEN,entite manquee
+Albufera,LOC,PLANT,mauvais type
+2007,TIME,RIEN,entite manquee
+2012,TIME,RIEN,entite manquee
+2017,TIME,RIEN,entite manquee
+2014,TIME,RIEN,entite manquee
+2017,TIME,RIEN,entite manquee
+1951,TIME,RIEN,entite manquee
+2011,TIME,RIEN,entite manquee
+anatidae,RIEN,ANIM,fausse alerte
+1989,TIME,RIEN,entite manquee
+2008,TIME,RIEN,entite manquee
+2004,TIME,RIEN,entite manquee
+2009,TIME,RIEN,entite manquee
+2014,TIME,RIEN,entite manquee
+sterne,ANIM,RIEN,entite manquee
+pierregarin,ANIM,RIEN,entite manquee
+sterne,ANIM,RIEN,entite manquee
+caugek,ANIM,RIEN,entite manquee
+mouette,ANIM,RIEN,entite manquee
+échasse,RIEN,ANIM,fausse alerte
+canard,RIEN,ANIM,fausse alerte
+marbré,RIEN,ANIM,fausse alerte
+1982,TIME,RIEN,entite manquee
+Rivière-salée,RIEN,LOC,fausse alerte
+années,RIEN,TIME,fausse alerte
+1960,RIEN,TIME,fausse alerte
+2009,TIME,RIEN,entite manquee
+crapaud,ANIM,RIEN,entite manquee
+commun,ANIM,RIEN,entite manquee
+crapaud,ANIM,RIEN,entite manquee
+calamite,ANIM,RIEN,entite manquee
+discoglossus,ANIM,RIEN,entite manquee
+pictus,ANIM,RIEN,entite manquee
+pélobate,RIEN,ANIM,fausse alerte
+cultripède,RIEN,ANIM,fausse alerte
+saison,RIEN,TIME,fausse alerte
+fraîche,RIEN,TIME,fausse alerte
+atherina,ANIM,RIEN,entite manquee
+boyeri,ANIM,RIEN,entite manquee
+valencia,ANIM,RIEN,entite manquee
+hispanica,ANIM,RIEN,entite manquee
+loche,ANIM,RIEN,entite manquee
+de,ANIM,RIEN,entite manquee
+rivière,ANIM,RIEN,entite manquee
+anguille,RIEN,ANIM,fausse alerte
+bar,RIEN,ANIM,fausse alerte
+commun,RIEN,ANIM,fausse alerte
+mulet,RIEN,ANIM,fausse alerte
+cabot,RIEN,ANIM,fausse alerte
+1840,TIME,RIEN,entite manquee
+1924,TIME,RIEN,entite manquee
+céréalières,RIEN,PLANT,fausse alerte
+2007,TIME,RIEN,entite manquee
+2005,TIME,RIEN,entite manquee
+2003,RIEN,TIME,fausse alerte
+2004,RIEN,TIME,fausse alerte
+1097,RIEN,TIME,fausse alerte
+jour,TIME,RIEN,entite manquee
+nuit,TIME,RIEN,entite manquee
+heures,RIEN,TIME,fausse alerte
+1363,TIME,RIEN,entite manquee
+1364,TIME,RIEN,entite manquee
+étoile,CEL,RIEN,entite manquee
+orangers,RIEN,PLANT,fausse alerte
+chênes,PLANT,RIEN,entite manquee
+verts,PLANT,RIEN,entite manquee
+pins,RIEN,PLANT,fausse alerte
+1073,RIEN,TIME,fausse alerte
+1450,RIEN,TIME,fausse alerte
+échassiers,RIEN,ANIM,fausse alerte
+perdrix,RIEN,ANIM,fausse alerte
+nouilles,FOOD,RIEN,entite manquee
+fideuá,FOOD,RIEN,entite manquee
+paella,RIEN,FOOD,fausse alerte
+tomates,PLANT,RIEN,entite manquee
+pommes,FOOD,RIEN,entite manquee
+de,FOOD,RIEN,entite manquee
+terre,FOOD,RIEN,entite manquee
+riz,RIEN,PLANT,fausse alerte
+XXe,RIEN,TIME,fausse alerte
+siècle,RIEN,TIME,fausse alerte
+1933,RIEN,TIME,fausse alerte
+années,RIEN,TIME,fausse alerte
+1970,RIEN,TIME,fausse alerte
+pin,PLANT,RIEN,entite manquee
+cornouiller,RIEN,PLANT,fausse alerte
+grenade,PLANT,RIEN,entite manquee
+lierre,RIEN,PLANT,fausse alerte
+pomme,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+pin,RIEN,FOOD,fausse alerte
+fruit,RIEN,FOOD,fausse alerte
+été,TIME,RIEN,entite manquee
+1930,TIME,RIEN,entite manquee
+XVIIIe,TIME,RIEN,entite manquee
+siècle,TIME,RIEN,entite manquee
+vallée,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+l,LOC,LOC,frontiere
+',LOC,LOC,frontiere
+Owens,LOC,LOC,frontiere
+années,TIME,RIEN,entite manquee
+1970,TIME,RIEN,entite manquee
+1980,TIME,TIME,frontiere
+1913,RIEN,TIME,fausse alerte
+1920,TIME,RIEN,entite manquee
+1930,TIME,RIEN,entite manquee
+typhus,DIS,DIS,frontiere
+exanthématique,DIS,DIS,frontiere
+1083,TIME,RIEN,entite manquee
+morbus,RIEN,DIS,fausse alerte
+lenticularis,RIEN,DIS,fausse alerte
+1926,RIEN,TIME,fausse alerte
+1932,RIEN,TIME,fausse alerte
+typhus,RIEN,DIS,fausse alerte
+typhus,RIEN,DIS,fausse alerte
+typhus,DIS,DIS,frontiere
+exanthématique,DIS,DIS,frontiere
+typhus,DIS,DIS,frontiere
+des,DIS,DIS,frontiere
+broussailles,DIS,DIS,frontiere
+Remington,ORG,INST,mauvais type
+Rand,ORG,INST,mauvais type
+hémochromatose,RIEN,DIS,fausse alerte
+génétique,RIEN,DIS,fausse alerte
+années,TIME,RIEN,entite manquee
+1970,TIME,RIEN,entite manquee
+Torah,MYTH,RIEN,entite manquee
+mammifère,RIEN,ANIM,fausse alerte
+1821,RIEN,TIME,fausse alerte
+Indien,RIEN,LOC,fausse alerte
+hyène,RIEN,ANIM,fausse alerte
+myélolipomes,DIS,RIEN,entite manquee
+helicobacter,ANIM,RIEN,entite manquee
+1974,TIME,RIEN,entite manquee
+1948,RIEN,TIME,fausse alerte
+ville,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Bruxelles,LOC,LOC,frontiere
+1982,TIME,RIEN,entite manquee
+insuffisance,RIEN,DIS,fausse alerte
+cardiaque,RIEN,DIS,fausse alerte
+Europe,LOC,ORG,mauvais type
+la,MEDIA,MEDIA,frontiere
+Vie,MEDIA,MEDIA,frontiere
+Nouvelle,MEDIA,MEDIA,frontiere
+chien,ANIM,RIEN,entite manquee
+objet,CEL,CEL,frontiere
+transneptunien,CEL,CEL,frontiere
+extrême,CEL,CEL,frontiere
+1930,TIME,RIEN,entite manquee
+1640,RIEN,TIME,fausse alerte
+1718,RIEN,TIME,fausse alerte
+1773,RIEN,TIME,fausse alerte
+1892,RIEN,TIME,fausse alerte
+Le,RIEN,MEDIA,fausse alerte
+Libéralisme,RIEN,MEDIA,fausse alerte
+américain,RIEN,MEDIA,fausse alerte
+années,TIME,TIME,frontiere
+séculaires,TIME,TIME,frontiere
+années,TIME,RIEN,entite manquee
+communes,TIME,RIEN,entite manquee
+bissextiles,RIEN,TIME,fausse alerte
+VHDL,MEDIA,RIEN,entite manquee
+1830,TIME,RIEN,entite manquee
+2007,TIME,RIEN,entite manquee
+1974,RIEN,TIME,fausse alerte
+biotine,FOOD,RIEN,entite manquee
+PETA,RIEN,ORG,fausse alerte
+bissextile,TIME,RIEN,entite manquee
+1700,RIEN,TIME,fausse alerte
+Indochine,MEDIA,EVE,mauvais type
+Tour,MEDIA,EVE,mauvais type
+88,MEDIA,EVE,mauvais type
+années,TIME,RIEN,entite manquee
+1980,TIME,RIEN,entite manquee
+équidé,RIEN,ANIM,fausse alerte
+Banksia,PLANT,RIEN,entite manquee
+ilicifolia,PLANT,RIEN,entite manquee
+banksia,RIEN,PLANT,fausse alerte
+à,RIEN,PLANT,fausse alerte
+feuilles,RIEN,PLANT,fausse alerte
+de,RIEN,PLANT,fausse alerte
+houx,RIEN,PLANT,fausse alerte
+Numides,LOC,ORG,mauvais type
+1534,TIME,RIEN,entite manquee
+Banksia,PLANT,RIEN,entite manquee
+cuneata,PLANT,RIEN,entite manquee
+Banksia,RIEN,ANIM,fausse alerte
+oligantha,RIEN,ANIM,fausse alerte
+1804,RIEN,TIME,fausse alerte
+1818,RIEN,TIME,fausse alerte
+fruit,FOOD,RIEN,entite manquee
+avocatier,FOOD,PLANT,mauvais type
+1927,RIEN,TIME,fausse alerte
+1901,TIME,RIEN,entite manquee
+1904,TIME,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1960,RIEN,TIME,fausse alerte
+origan,PLANT,RIEN,entite manquee
+crétois,PLANT,RIEN,entite manquee
+safran,RIEN,PLANT,fausse alerte
+amandier,RIEN,PLANT,fausse alerte
+cognassier,RIEN,PLANT,fausse alerte
+céleri,RIEN,PLANT,fausse alerte
+carotte,RIEN,PLANT,fausse alerte
+asperge,RIEN,PLANT,fausse alerte
+aneth,RIEN,PLANT,fausse alerte
+thym,RIEN,PLANT,fausse alerte
+menthe,RIEN,PLANT,fausse alerte
+années,RIEN,TIME,fausse alerte
+1900,RIEN,TIME,fausse alerte
+1854,RIEN,TIME,fausse alerte
+1904,RIEN,TIME,fausse alerte
+1568,RIEN,TIME,fausse alerte
+1591,RIEN,TIME,fausse alerte
+Saint-Lubin,PER,MYTH,mauvais type
+Ciudad,LOC,LOC,frontiere
+Real,LOC,LOC,frontiere
+médiévaux,TIME,RIEN,entite manquee
+Renaissance,RIEN,TIME,fausse alerte
+Annonciation,TIME,MYTH,mauvais type
+arbre,PLANT,RIEN,entite manquee
+1842,TIME,RIEN,entite manquee
+général,PER,PER,frontiere
+Prim,PER,PER,frontiere
+pomme,FOOD,RIEN,entite manquee
+à,FOOD,RIEN,entite manquee
+cuire,FOOD,RIEN,entite manquee
+citron,PLANT,RIEN,entite manquee
+lemon,RIEN,FOOD,fausse alerte
+pipin,RIEN,FOOD,fausse alerte
+pépins,FOOD,RIEN,entite manquee
+drupe,RIEN,FOOD,fausse alerte
+hiver,RIEN,TIME,fausse alerte
+Gala,FOOD,PLANT,mauvais type
+Braeburn,FOOD,PLANT,mauvais type
+Granny,FOOD,PLANT,mauvais type
+Smith,FOOD,PLANT,mauvais type
+Golden,FOOD,PLANT,mauvais type
+delicious,FOOD,PLANT,mauvais type
+Golden,FOOD,MEDIA,mauvais type
+Delicious,FOOD,MEDIA,mauvais type
+Granny,FOOD,PER,mauvais type
+Smith,FOOD,PER,mauvais type
+2013,TIME,RIEN,entite manquee
+pomme,FOOD,RIEN,entite manquee
+de,FOOD,RIEN,entite manquee
+table,FOOD,RIEN,entite manquee
+pomme,FOOD,RIEN,entite manquee
+à,FOOD,RIEN,entite manquee
+cuire,FOOD,RIEN,entite manquee
+dessert,RIEN,FOOD,fausse alerte
+cidre,RIEN,FOOD,fausse alerte
+vitamine,TIME,RIEN,entite manquee
+2002,RIEN,TIME,fausse alerte
+579,RIEN,TIME,fausse alerte
+Miss,ORG,INST,mauvais type
+Dior,ORG,INST,mauvais type
+Chérie,ORG,INST,mauvais type
+Maurice,RIEN,PER,fausse alerte
+Dubois,PER,PER,frontiere
+Worcester,LOC,FOOD,mauvais type
+séchée,FOOD,RIEN,entite manquee
+cidre,FOOD,RIEN,entite manquee
+piridion,FOOD,RIEN,entite manquee
+fruit,RIEN,FOOD,fausse alerte
+vrai-fruit,RIEN,FOOD,fausse alerte
+faux-fruit,RIEN,FOOD,fausse alerte
+Borough,LOC,LOC,frontiere
+royal,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Kensington,LOC,LOC,frontiere
+et,LOC,LOC,frontiere
+Chelsea,LOC,LOC,frontiere
+Maïa,MYTH,PER,mauvais type
+sel,FOOD,RIEN,entite manquee
+condiment,RIEN,FOOD,fausse alerte
+épice,RIEN,FOOD,fausse alerte
+1938,RIEN,TIME,fausse alerte
+La,LOC,LOC,frontiere
+Motte-Picquet,LOC,LOC,frontiere
+-,LOC,LOC,frontiere
+Grenelle,LOC,LOC,frontiere
+années,RIEN,TIME,fausse alerte
+1970,RIEN,TIME,fausse alerte
+1893,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1980,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1990,TIME,RIEN,entite manquee
+astéroïde,CEL,RIEN,entite manquee
+huiles,FOOD,RIEN,entite manquee
+végétales,FOOD,RIEN,entite manquee
+colza,FOOD,RIEN,entite manquee
+soja,PLANT,RIEN,entite manquee
+canola,FOOD,RIEN,entite manquee
+1992,TIME,RIEN,entite manquee
+Voïvodine,LOC,LOC,frontiere
+1944,RIEN,TIME,fausse alerte
+INRA,ORG,RIEN,entite manquee
+agriculture,RIEN,FOOD,fausse alerte
+biologique,RIEN,FOOD,fausse alerte
+Tantale,MYTH,PER,mauvais type
+Bahá,PER,TIME,mauvais type
+',PER,TIME,mauvais type
+u,PER,TIME,mauvais type
+',PER,TIME,mauvais type
+lláh,PER,TIME,mauvais type
+Adam,RIEN,PER,fausse alerte
+1882,TIME,RIEN,entite manquee
+1901,TIME,RIEN,entite manquee
+1911,TIME,RIEN,entite manquee
+1926,TIME,RIEN,entite manquee
+1936,TIME,RIEN,entite manquee
+Orsay,LOC,LOC,frontiere
+1960,TIME,RIEN,entite manquee
+oiseau,ANIM,ANIM,frontiere
+chanteur,ANIM,ANIM,frontiere
+nivôse,RIEN,TIME,fausse alerte
+1991,RIEN,TIME,fausse alerte
+1800,RIEN,TIME,fausse alerte
+1804,TIME,RIEN,entite manquee
+1912,TIME,RIEN,entite manquee
+scorbut,RIEN,DIS,fausse alerte
+béribéri,RIEN,DIS,fausse alerte
+Jubilé,PER,EVE,mauvais type
+Roger,PER,EVE,mauvais type
+-,PER,EVE,mauvais type
+Milla,PER,EVE,mauvais type
+potage,RIEN,FOOD,fausse alerte
+1983,TIME,RIEN,entite manquee
+eucalyptus,PLANT,PLANT,frontiere
+pauciflora,PLANT,PLANT,frontiere
+1970,TIME,RIEN,entite manquee
+1790,RIEN,TIME,fausse alerte
+121,TIME,RIEN,entite manquee
+SIGGRAPH,EVE,RIEN,entite manquee
+1978,RIEN,TIME,fausse alerte
+arbre,PLANT,RIEN,entite manquee
+1920,RIEN,TIME,fausse alerte
+famille,ANIM,RIEN,entite manquee
+de,ANIM,RIEN,entite manquee
+chauves-souris,ANIM,RIEN,entite manquee
+raisin,FOOD,PLANT,mauvais type
+de,FOOD,PLANT,mauvais type
+table,FOOD,PLANT,mauvais type
+noah,FOOD,RIEN,entite manquee
+Vitis,PLANT,FOOD,mauvais type
+labrusca,PLANT,FOOD,mauvais type
+Vitis,ANIM,RIEN,entite manquee
+aestivalis,ANIM,RIEN,entite manquee
+Vitis,RIEN,FOOD,fausse alerte
+vinifera,RIEN,FOOD,fausse alerte
+la,FOOD,FOOD,frontiere
+syrah,FOOD,FOOD,frontiere
+la,FOOD,RIEN,entite manquee
+mérille,FOOD,RIEN,entite manquee
+2006,RIEN,TIME,fausse alerte
+Incroyable,RIEN,MEDIA,fausse alerte
+talent,RIEN,MEDIA,fausse alerte
+chou-fleur,PLANT,RIEN,entite manquee
+kéfir,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+lait,RIEN,FOOD,fausse alerte
+1979,TIME,RIEN,entite manquee
+2005,TIME,RIEN,entite manquee
+2012,TIME,RIEN,entite manquee
+Radislav,PER,LOC,mauvais type
+Krstić,PER,LOC,mauvais type
+1250,TIME,TIME,frontiere
+avant,TIME,TIME,frontiere
+notre,TIME,TIME,frontiere
+ère,TIME,TIME,frontiere
+323,TIME,RIEN,entite manquee
+av.,TIME,RIEN,entite manquee
+J.,TIME,RIEN,entite manquee
+-,TIME,RIEN,entite manquee
+C.,TIME,RIEN,entite manquee
+centre,LOC,LOC,frontiere
+historique,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Cracovie,LOC,LOC,frontiere
+1978,RIEN,TIME,fausse alerte
+Heinkel,VEHI,INST,mauvais type
+He,VEHI,INST,mauvais type
+111,VEHI,INST,mauvais type
+Nowa,LOC,LOC,frontiere
+Huta,LOC,LOC,frontiere
+Pierre,MYTH,PER,mauvais type
+1871,RIEN,TIME,fausse alerte
+1914,RIEN,TIME,fausse alerte
+note-Jacques,RIEN,PER,fausse alerte
+Dubourg,RIEN,PER,fausse alerte
+1167,TIME,RIEN,entite manquee
+1194,TIME,RIEN,entite manquee
+1373,TIME,RIEN,entite manquee
+Moyen,RIEN,TIME,fausse alerte
+Âge,RIEN,TIME,fausse alerte
+Luc,MYTH,RIEN,entite manquee
+1992,TIME,RIEN,entite manquee
+1569,TIME,RIEN,entite manquee
+1627,TIME,RIEN,entite manquee
+1999,RIEN,TIME,fausse alerte
+2003,TIME,RIEN,entite manquee
+2006,TIME,RIEN,entite manquee
+Music,RIEN,MEDIA,fausse alerte
+for,RIEN,MEDIA,fausse alerte
+speeding,RIEN,MEDIA,fausse alerte
+Desmodontinae,ANIM,RIEN,entite manquee
+chauves,RIEN,ANIM,fausse alerte
+souris,RIEN,ANIM,fausse alerte
+moutarde,FOOD,PLANT,mauvais type
+aubépine,PLANT,RIEN,entite manquee
+âne,RIEN,ANIM,fausse alerte
+animal,RIEN,ANIM,fausse alerte
+1726,RIEN,TIME,fausse alerte
+1672,RIEN,TIME,fausse alerte
+2002,RIEN,TIME,fausse alerte
+2003,RIEN,TIME,fausse alerte
+années,RIEN,TIME,fausse alerte
+1960,RIEN,TIME,fausse alerte
+années,RIEN,TIME,fausse alerte
+1970,RIEN,TIME,fausse alerte
+Zébédée,PER,MYTH,mauvais type
+Marie-Madeleine,MYTH,RIEN,entite manquee
+1999,TIME,RIEN,entite manquee
+caryopse,RIEN,FOOD,fausse alerte
+pommes,RIEN,FOOD,fausse alerte
+1927,RIEN,TIME,fausse alerte
+1882,RIEN,TIME,fausse alerte
+1883,RIEN,TIME,fausse alerte
+cancer,RIEN,DIS,fausse alerte
+Sun,LOC,ORG,mauvais type
+Belt,LOC,ORG,mauvais type
+benjoin,PLANT,RIEN,entite manquee
+Southampton,LOC,ORG,mauvais type
+oiseau,ANIM,RIEN,entite manquee
+liver,RIEN,ANIM,fausse alerte
+bird,RIEN,ANIM,fausse alerte
+années,TIME,RIEN,entite manquee
+1970,TIME,RIEN,entite manquee
+1980,TIME,RIEN,entite manquee
+1925,RIEN,TIME,fausse alerte
+589,RIEN,TIME,fausse alerte
+720,RIEN,TIME,fausse alerte
+472,RIEN,TIME,fausse alerte
+Bonobo,ANIM,RIEN,entite manquee
+Chimpanzé,ANIM,RIEN,entite manquee
+nain,ANIM,RIEN,entite manquee
+animaux,ANIM,RIEN,entite manquee
+de,ANIM,RIEN,entite manquee
+compagnie,ANIM,RIEN,entite manquee
+Chimpanzé,RIEN,ANIM,fausse alerte
+commun,RIEN,ANIM,fausse alerte
+1492,RIEN,TIME,fausse alerte
+Kashima,ORG,LOC,mauvais type
+Antlers,ORG,LOC,mauvais type
+1959,TIME,RIEN,entite manquee
+cancers,DIS,RIEN,entite manquee
+prostate,DIS,RIEN,entite manquee
+estomac,DIS,RIEN,entite manquee
+poivre,FOOD,RIEN,entite manquee
+poivre,FOOD,FOOD,frontiere
+noir,FOOD,FOOD,frontiere
+palmier,PLANT,LOC,mauvais type
+de,PLANT,LOC,mauvais type
+Palmyre,PLANT,LOC,mauvais type
+décennie,TIME,RIEN,entite manquee
+2010,TIME,RIEN,entite manquee
+-,TIME,RIEN,entite manquee
+2019,TIME,RIEN,entite manquee
+notre,RIEN,TIME,fausse alerte
+ère,RIEN,TIME,fausse alerte
+1899,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1980,TIME,RIEN,entite manquee
+région,LOC,LOC,frontiere
+Bretagne,LOC,LOC,frontiere
+1995,TIME,RIEN,entite manquee
+1998,TIME,RIEN,entite manquee
+ayatollah,PER,PER,frontiere
+Kachani,PER,PER,frontiere
+1998,TIME,RIEN,entite manquee
+2001,TIME,RIEN,entite manquee
+2014,TIME,RIEN,entite manquee
+1996,TIME,RIEN,entite manquee
+pyramides,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Gizeh,LOC,LOC,frontiere
+Marie,MYTH,PER,mauvais type
+Madeleine,MYTH,PER,mauvais type
+années,RIEN,TIME,fausse alerte
+1950,RIEN,TIME,fausse alerte
+"""",MEDIA,MEDIA,frontiere
+Heroes,MEDIA,MEDIA,frontiere
+"""",MEDIA,MEDIA,frontiere
+1955,TIME,RIEN,entite manquee
+1963,TIME,RIEN,entite manquee
+printemps,TIME,RIEN,entite manquee
+1958,RIEN,TIME,fausse alerte
+1802,TIME,RIEN,entite manquee
+octobre,TIME,TIME,frontiere
+1958,TIME,TIME,frontiere
+1936,TIME,RIEN,entite manquee
+KCIA,RIEN,ORG,fausse alerte
+Aïd,RIEN,TIME,fausse alerte
+el-Kebir,RIEN,TIME,fausse alerte
+Aïd,RIEN,TIME,fausse alerte
+esseghir,RIEN,TIME,fausse alerte
+1986,RIEN,TIME,fausse alerte
+2012,TIME,RIEN,entite manquee
+Hossein,PER,PER,frontiere
+Boroujerdi,PER,PER,frontiere
+mars,TIME,RIEN,entite manquee
+1961,TIME,RIEN,entite manquee
+Hudson,LOC,LOC,frontiere
+grande,TIME,RIEN,entite manquee
+dépression,TIME,RIEN,entite manquee
+1940,RIEN,TIME,fausse alerte
+1944,RIEN,TIME,fausse alerte
+Rencontres,MEDIA,EVE,mauvais type
+internationales,MEDIA,EVE,mauvais type
+du,MEDIA,EVE,mauvais type
+documentaire,MEDIA,EVE,mauvais type
+de,MEDIA,EVE,mauvais type
+Montréal,MEDIA,EVE,mauvais type
+1998,RIEN,TIME,fausse alerte
+septembre,TIME,TIME,frontiere
+1198,TIME,TIME,frontiere
+2001,RIEN,TIME,fausse alerte
+vin,RIEN,FOOD,fausse alerte
+blancs,FOOD,RIEN,entite manquee
+rouges,FOOD,RIEN,entite manquee
+vins,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+consommation,RIEN,FOOD,fausse alerte
+courante,RIEN,FOOD,fausse alerte
+ONERA,RIEN,ORG,fausse alerte
+Pen,VEHI,MEDIA,mauvais type
+Duick,VEHI,MEDIA,mauvais type
+VI,VEHI,MEDIA,mauvais type
+1813,RIEN,TIME,fausse alerte
+1976,RIEN,TIME,fausse alerte
+été,TIME,RIEN,entite manquee
+1978,TIME,RIEN,entite manquee
+1947,TIME,RIEN,entite manquee
+1948,TIME,RIEN,entite manquee
+1977,TIME,RIEN,entite manquee
+1921,RIEN,TIME,fausse alerte
+2014,RIEN,TIME,fausse alerte
+sac,EVE,LOC,mauvais type
+de,EVE,LOC,mauvais type
+Magdebourg,EVE,LOC,mauvais type
+Rabat,LOC,LOC,frontiere
+huiles,FOOD,RIEN,entite manquee
+essentielles,FOOD,RIEN,entite manquee
+vinaigre,RIEN,FOOD,fausse alerte
+2002,RIEN,TIME,fausse alerte
+lymphomes,DIS,DIS,frontiere
+non,DIS,DIS,frontiere
+hogkiniens,DIS,DIS,frontiere
+cheval,ANIM,RIEN,entite manquee
+1860,TIME,RIEN,entite manquee
+café,FOOD,RIEN,entite manquee
+1864,RIEN,TIME,fausse alerte
+Zouaves,VEHI,LOC,mauvais type
+1850,TIME,RIEN,entite manquee
+tallipot,PLANT,RIEN,entite manquee
+1937,RIEN,TIME,fausse alerte
+1975,TIME,RIEN,entite manquee
+chou,FOOD,PLANT,mauvais type
+romanesco,FOOD,PLANT,mauvais type
+Déclaration,RIEN,MEDIA,fausse alerte
+universelle,RIEN,MEDIA,fausse alerte
+des,RIEN,MEDIA,fausse alerte
+droits,RIEN,MEDIA,fausse alerte
+de,RIEN,MEDIA,fausse alerte
+l',RIEN,MEDIA,fausse alerte
+homme,RIEN,MEDIA,fausse alerte
+1791,TIME,RIEN,entite manquee
+1948,RIEN,TIME,fausse alerte
+2004,TIME,RIEN,entite manquee
+2003,TIME,RIEN,entite manquee
+Planck,INST,INST,frontiere
+68000,INST,RIEN,entite manquee
+1872,TIME,RIEN,entite manquee
+1921,TIME,RIEN,entite manquee
+1954,TIME,RIEN,entite manquee
+1975,TIME,RIEN,entite manquee
+2006,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1950,TIME,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1950,RIEN,TIME,fausse alerte
+Moyen,RIEN,TIME,fausse alerte
+Âge,RIEN,TIME,fausse alerte
+Haïk,PER,MYTH,mauvais type
+1974,RIEN,TIME,fausse alerte
+1986,RIEN,TIME,fausse alerte
+1951,TIME,RIEN,entite manquee
+2004,TIME,RIEN,entite manquee
+semences,FOOD,FOOD,frontiere
+de,FOOD,FOOD,frontiere
+ferme,FOOD,FOOD,frontiere
+1961,RIEN,TIME,fausse alerte
+2006,TIME,RIEN,entite manquee
+1990,TIME,RIEN,entite manquee
+1956,TIME,RIEN,entite manquee
+1720,TIME,RIEN,entite manquee
+1945,TIME,RIEN,entite manquee
+1972,TIME,RIEN,entite manquee
+2003,TIME,RIEN,entite manquee
+Lumbres,LOC,LOC,frontiere
+The,PER,MEDIA,mauvais type
+1,PER,MEDIA,mauvais type
+-,PER,MEDIA,mauvais type
+2,PER,MEDIA,mauvais type
+-,PER,MEDIA,mauvais type
+3,PER,MEDIA,mauvais type
+Kid,PER,MEDIA,mauvais type
+cellule,DIS,DIS,frontiere
+nerveuse,DIS,DIS,frontiere
+cancéreuse,DIS,DIS,frontiere
+Sénat,ORG,RIEN,entite manquee
+Cinco,LOC,ORG,mauvais type
+Villas,LOC,ORG,mauvais type
+Huesca,LOC,FOOD,mauvais type
+migas,FOOD,RIEN,entite manquee
+de,FOOD,RIEN,entite manquee
+pastor,FOOD,RIEN,entite manquee
+ragoût,RIEN,FOOD,fausse alerte
+chorizo,RIEN,FOOD,fausse alerte
+bacalao,FOOD,RIEN,entite manquee
+al,FOOD,RIEN,entite manquee
+ajoarriero,FOOD,RIEN,entite manquee
+Samper,LOC,FOOD,mauvais type
+de,LOC,FOOD,mauvais type
+Calanda,LOC,FOOD,mauvais type
+Hecho,LOC,FOOD,mauvais type
+Biescas,LOC,FOOD,mauvais type
+El,LOC,FOOD,mauvais type
+Burgo,LOC,FOOD,mauvais type
+de,LOC,FOOD,mauvais type
+Ebro,LOC,FOOD,mauvais type
+Gistaín,LOC,FOOD,mauvais type
+vins,FOOD,LOC,mauvais type
+de,FOOD,LOC,mauvais type
+Somontano,FOOD,LOC,mauvais type
+Campo,FOOD,LOC,mauvais type
+de,FOOD,LOC,mauvais type
+Borja,FOOD,LOC,mauvais type
+Cariñena,FOOD,LOC,mauvais type
+Calatayud,FOOD,LOC,mauvais type
+autoroute,LOC,LOC,frontiere
+Saragosse-Somport,LOC,LOC,frontiere
+bétail,RIEN,ANIM,fausse alerte
+1950,TIME,RIEN,entite manquee
+mets,RIEN,FOOD,fausse alerte
+kimchi,FOOD,RIEN,entite manquee
+choucroute,FOOD,RIEN,entite manquee
+2007,RIEN,TIME,fausse alerte
+1803,RIEN,TIME,fausse alerte
+1886,RIEN,TIME,fausse alerte
+1973,TIME,RIEN,entite manquee
+1996,TIME,RIEN,entite manquee
+tournesol,PLANT,FOOD,mauvais type
+soja,PLANT,RIEN,entite manquee
+peste,DIS,RIEN,entite manquee
+1976,TIME,RIEN,entite manquee
+poisson,TIME,RIEN,entite manquee
+d',TIME,RIEN,entite manquee
+avril,TIME,RIEN,entite manquee
+année,RIEN,TIME,fausse alerte
+pleine,RIEN,TIME,fausse alerte
+lune,RIEN,TIME,fausse alerte
+rongeurs,ANIM,RIEN,entite manquee
+été,RIEN,TIME,fausse alerte
+1er,RIEN,TIME,fausse alerte
+juin,RIEN,TIME,fausse alerte
+vacances,TIME,TIME,frontiere
+juin,RIEN,TIME,fausse alerte
+2009,RIEN,TIME,fausse alerte
+chêne,PLANT,RIEN,entite manquee
+congés,RIEN,TIME,fausse alerte
+estivaux,RIEN,TIME,fausse alerte
+fruits,FOOD,RIEN,entite manquee
+pommes,RIEN,FOOD,fausse alerte
+fêtes,TIME,RIEN,entite manquee
+et,TIME,RIEN,entite manquee
+jours,TIME,RIEN,entite manquee
+fériés,TIME,RIEN,entite manquee
+fête,TIME,RIEN,entite manquee
+nationale,TIME,RIEN,entite manquee
+Osterbrunnen,TIME,RIEN,entite manquee
+1962,RIEN,TIME,fausse alerte
+2001,TIME,RIEN,entite manquee
+Sud,LOC,LOC,frontiere
+1960,TIME,TIME,frontiere
+1864,TIME,RIEN,entite manquee
+1879,TIME,RIEN,entite manquee
+1665,TIME,RIEN,entite manquee
+fête,RIEN,TIME,fausse alerte
+des,RIEN,TIME,fausse alerte
+morts,RIEN,TIME,fausse alerte
+journée,TIME,TIME,frontiere
+mondiale,TIME,TIME,frontiere
+sans,TIME,TIME,frontiere
+achat,TIME,TIME,frontiere
+constellation,CEL,CEL,frontiere
+Balance,CEL,CEL,frontiere
+Scorpion,CEL,CEL,frontiere
+Ophiuchus,CEL,CEL,frontiere
+animaux,ANIM,RIEN,entite manquee
+primates,RIEN,ANIM,fausse alerte
+colonne,LOC,PER,mauvais type
+de,LOC,PER,mauvais type
+Duilius,LOC,PER,mauvais type
+264,RIEN,TIME,fausse alerte
+240,RIEN,TIME,fausse alerte
+1936,TIME,RIEN,entite manquee
+étoile,RIEN,CEL,fausse alerte
+double,RIEN,CEL,fausse alerte
+Hara-Kiri,MEDIA,RIEN,entite manquee
+1966,RIEN,TIME,fausse alerte
+Bonaparte,PER,PER,frontiere
+31,TIME,RIEN,entite manquee
+décembre,TIME,RIEN,entite manquee
+Nitro,RIEN,INST,fausse alerte
+bois,RIEN,PLANT,fausse alerte
+de,RIEN,PLANT,fausse alerte
+feu,RIEN,PLANT,fausse alerte
+Timecode,RIEN,MEDIA,fausse alerte
+nanosecondes,TIME,RIEN,entite manquee
+printemps,RIEN,TIME,fausse alerte
+1582,RIEN,TIME,fausse alerte
+1948,TIME,RIEN,entite manquee
+mai,TIME,TIME,frontiere
+1945,TIME,TIME,frontiere
+immunodéprimés,DIS,RIEN,entite manquee
+zona,RIEN,DIS,fausse alerte
+contagieux,DIS,RIEN,entite manquee
+zona,RIEN,DIS,fausse alerte
+varicelle,RIEN,DIS,fausse alerte
+1898,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1950,TIME,RIEN,entite manquee
+beurre,RIEN,FOOD,fausse alerte
+19,TIME,RIEN,entite manquee
+1795,TIME,RIEN,entite manquee
+Caton,PER,LOC,mauvais type
+Champ,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Mars,LOC,LOC,frontiere
+Esquirol,PER,PER,frontiere
+1987,RIEN,TIME,fausse alerte
+système,CEL,RIEN,entite manquee
+jovien,CEL,RIEN,entite manquee
+Callisto,CEL,INST,mauvais type
+1999,RIEN,TIME,fausse alerte
+1792,RIEN,TIME,fausse alerte
+1806,RIEN,TIME,fausse alerte
+pleine,TIME,RIEN,entite manquee
+lune,TIME,RIEN,entite manquee
+1793,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1970,TIME,RIEN,entite manquee
+18,RIEN,TIME,fausse alerte
+février,RIEN,TIME,fausse alerte
+Danic,RIEN,PER,fausse alerte
+1990,RIEN,TIME,fausse alerte
+1940,RIEN,TIME,fausse alerte
+Marmoutier,LOC,PER,mauvais type
+2002,TIME,RIEN,entite manquee
+1400,RIEN,TIME,fausse alerte
+empereur,PER,PER,frontiere
+Sigismond,PER,PER,frontiere
+an,RIEN,TIME,fausse alerte
+XIV,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1970,TIME,RIEN,entite manquee
+3,TIME,RIEN,entite manquee
+brumaire,TIME,RIEN,entite manquee
+an,TIME,RIEN,entite manquee
+II,TIME,RIEN,entite manquee
+téliszalámi,FOOD,RIEN,entite manquee
+paprika,RIEN,PLANT,fausse alerte
+1400,TIME,RIEN,entite manquee
+jours,TIME,RIEN,entite manquee
+complémentaires,TIME,RIEN,entite manquee
+sanculotides,RIEN,TIME,fausse alerte
+1971,RIEN,TIME,fausse alerte
+1981,RIEN,TIME,fausse alerte
+Prahova,LOC,LOC,frontiere
+1799,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1980,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+2000,TIME,RIEN,entite manquee
+1919,TIME,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1970,RIEN,TIME,fausse alerte
+singe,RIEN,ANIM,fausse alerte
+des,RIEN,ANIM,fausse alerte
+marais,RIEN,ANIM,fausse alerte
+Potins,RIEN,MEDIA,fausse alerte
+de,RIEN,MEDIA,fausse alerte
+femmes,RIEN,MEDIA,fausse alerte
+1822,TIME,RIEN,entite manquee
+1851,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+2000,TIME,RIEN,entite manquee
+De,MEDIA,RIEN,entite manquee
+vous,MEDIA,RIEN,entite manquee
+à,MEDIA,RIEN,entite manquee
+elle,MEDIA,RIEN,entite manquee
+en,MEDIA,RIEN,entite manquee
+passant,MEDIA,RIEN,entite manquee
+par,MEDIA,RIEN,entite manquee
+moi,MEDIA,RIEN,entite manquee
+Je,MEDIA,RIEN,entite manquee
+suis,MEDIA,RIEN,entite manquee
+bien,MEDIA,RIEN,entite manquee
+14,RIEN,TIME,fausse alerte
+décembre,RIEN,TIME,fausse alerte
+Sarbacane,RIEN,MEDIA,fausse alerte
+années,RIEN,TIME,fausse alerte
+1970,RIEN,TIME,fausse alerte
+1474,RIEN,TIME,fausse alerte
+chaussée,LOC,LOC,frontiere
+d',LOC,LOC,frontiere
+Ounas,LOC,LOC,frontiere
+mort,PLANT,DIS,mauvais type
+cellulaire,PLANT,DIS,mauvais type
+1986,RIEN,TIME,fausse alerte
+Narcisse,MYTH,CEL,mauvais type
+France,LOC,LOC,frontiere
+2019,TIME,RIEN,entite manquee
+1924,RIEN,TIME,fausse alerte
+expédition,EVE,LOC,mauvais type
+d',EVE,LOC,mauvais type
+Espagne,EVE,LOC,mauvais type
+1871,RIEN,TIME,fausse alerte
+1991,TIME,RIEN,entite manquee
+2001,TIME,RIEN,entite manquee
+2004,TIME,RIEN,entite manquee
+2005,RIEN,TIME,fausse alerte
+MPF,ORG,RIEN,entite manquee
+Traité,MEDIA,RIEN,entite manquee
+de,MEDIA,RIEN,entite manquee
+la,MEDIA,RIEN,entite manquee
+nature,MEDIA,RIEN,entite manquee
+humaine,MEDIA,RIEN,entite manquee
+terre,CEL,RIEN,entite manquee
+stériles,RIEN,DIS,fausse alerte
+1778,RIEN,TIME,fausse alerte
+Fable,MEDIA,RIEN,entite manquee
+des,MEDIA,RIEN,entite manquee
+Abeilles,MEDIA,RIEN,entite manquee
+mars,TIME,TIME,frontiere
+2010,TIME,TIME,frontiere
+mars,TIME,RIEN,entite manquee
+2015,TIME,RIEN,entite manquee
+1552,RIEN,TIME,fausse alerte
+1855,TIME,RIEN,entite manquee
+1965,RIEN,TIME,fausse alerte
+1805,TIME,RIEN,entite manquee
+Lemaître,PER,PER,frontiere
+2003,TIME,RIEN,entite manquee
+1982,TIME,RIEN,entite manquee
+1994,TIME,RIEN,entite manquee
+2013,TIME,RIEN,entite manquee
+1695,RIEN,TIME,fausse alerte
+2001,TIME,RIEN,entite manquee
+Bobigny,LOC,LOC,frontiere
+2013,TIME,RIEN,entite manquee
+2011,RIEN,TIME,fausse alerte
+koa,PLANT,RIEN,entite manquee
+épicéa,RIEN,PLANT,fausse alerte
+années,TIME,RIEN,entite manquee
+1940,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1950,TIME,RIEN,entite manquee
+monocotylédone,PLANT,ANIM,mauvais type
+Jacques,PER,ORG,mauvais type
+Borel,PER,ORG,mauvais type
+International,PER,ORG,mauvais type
+1949,TIME,RIEN,entite manquee
+Gilardino,RIEN,PER,fausse alerte
+2018,TIME,RIEN,entite manquee
+bambou,PLANT,RIEN,entite manquee
+olivier,PLANT,RIEN,entite manquee
+avoine,RIEN,PLANT,fausse alerte
+1829,TIME,RIEN,entite manquee
+2002,RIEN,TIME,fausse alerte
+janvier,TIME,RIEN,entite manquee
+2013,TIME,RIEN,entite manquee
+17,TIME,RIEN,entite manquee
+septembre,TIME,RIEN,entite manquee
+septembre,RIEN,TIME,fausse alerte
+Ultras,RIEN,ORG,fausse alerte
+Cérès,CEL,LOC,mauvais type
+région,LOC,LOC,frontiere
+Aisén,LOC,LOC,frontiere
+del,LOC,LOC,frontiere
+General,LOC,LOC,frontiere
+Carlos,LOC,LOC,frontiere
+Ibáñez,LOC,LOC,frontiere
+del,LOC,LOC,frontiere
+Campo,LOC,LOC,frontiere
+pop-corn,FOOD,RIEN,entite manquee
+1994,RIEN,TIME,fausse alerte
+2004,RIEN,TIME,fausse alerte
+1785,RIEN,TIME,fausse alerte
+INSEAD,ORG,RIEN,entite manquee
+Capsicum,RIEN,PLANT,fausse alerte
+Helicobacter,BIO,ANIM,mauvais type
+pylori,BIO,ANIM,mauvais type
+décembre,TIME,RIEN,entite manquee
+1941,TIME,RIEN,entite manquee
+1977,TIME,RIEN,entite manquee
+nuage,RIEN,CEL,fausse alerte
+interstellaire,RIEN,CEL,fausse alerte
+1802,RIEN,TIME,fausse alerte
+1803,RIEN,TIME,fausse alerte
+1770,TIME,RIEN,entite manquee
+géantes,RIEN,CEL,fausse alerte
+gazeuses,RIEN,CEL,fausse alerte
+septembre,TIME,RIEN,entite manquee
+2011,TIME,RIEN,entite manquee
+1952,TIME,RIEN,entite manquee
+2001,TIME,RIEN,entite manquee
+2008,TIME,RIEN,entite manquee
+2014,TIME,RIEN,entite manquee
+Maastrichtien,RIEN,LOC,fausse alerte
+1857,TIME,RIEN,entite manquee
+1979,RIEN,TIME,fausse alerte
+1892,RIEN,TIME,fausse alerte
+2005,RIEN,TIME,fausse alerte
+Janata,ORG,PER,mauvais type
+Dal,ORG,PER,mauvais type
+Bratislava,LOC,ORG,mauvais type
+Euripe,LOC,LOC,frontiere
+911,RIEN,TIME,fausse alerte
+hêtre,RIEN,PLANT,fausse alerte
+européen,RIEN,PLANT,fausse alerte
+spartium,RIEN,PLANT,fausse alerte
+1574,TIME,RIEN,entite manquee
+2001,RIEN,TIME,fausse alerte
+huiles,FOOD,RIEN,entite manquee
+essentielles,FOOD,RIEN,entite manquee
+jus,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+fruits,RIEN,FOOD,fausse alerte
+ciste,PLANT,RIEN,entite manquee
+1748,RIEN,TIME,fausse alerte
+Jack,PER,MYTH,mauvais type
+l,PER,MYTH,mauvais type
+',PER,MYTH,mauvais type
+Éventreur,PER,MYTH,mauvais type
+Jack,PER,MEDIA,mauvais type
+l,PER,MEDIA,mauvais type
+',PER,MEDIA,mauvais type
+Éventreur,PER,MEDIA,mauvais type
+Lakshadweep,LOC,LOC,frontiere
+Guerre,EVE,EVE,frontiere
+anglo-américaine,EVE,EVE,frontiere
+de,EVE,EVE,frontiere
+1812,EVE,EVE,frontiere
+1973,TIME,RIEN,entite manquee
+courge,RIEN,PLANT,fausse alerte
+levain,FOOD,PLANT,mauvais type
+plantes,PLANT,RIEN,entite manquee
+herbacées,PLANT,RIEN,entite manquee
+2001,TIME,RIEN,entite manquee
+2036,RIEN,TIME,fausse alerte
+1980,RIEN,TIME,fausse alerte
+étoile,CEL,RIEN,entite manquee
+polaire,CEL,RIEN,entite manquee
+1400,RIEN,TIME,fausse alerte
+Viracocha,MYTH,CEL,mauvais type
+Inti,MYTH,CEL,mauvais type
+1923,RIEN,TIME,fausse alerte
+Focke-Achgelis,VEHI,INST,mauvais type
+Fa,VEHI,INST,mauvais type
+330,VEHI,INST,mauvais type
+chêne,PLANT,RIEN,entite manquee
+Nibelungen,MYTH,RIEN,entite manquee
+1804,TIME,RIEN,entite manquee
+Welsh,FOOD,RIEN,entite manquee
+rarebits,FOOD,RIEN,entite manquee
+fromage,RIEN,FOOD,fausse alerte
+lait,RIEN,FOOD,fausse alerte
+gâteaux,FOOD,RIEN,entite manquee
+gallois,FOOD,RIEN,entite manquee
+bara,RIEN,FOOD,fausse alerte
+brith,RIEN,FOOD,fausse alerte
+800,RIEN,TIME,fausse alerte
+Pannonie,LOC,LOC,frontiere
+1788,TIME,RIEN,entite manquee
+mélaniques,DIS,ANIM,mauvais type
+1829,TIME,RIEN,entite manquee
+tigre,RIEN,ANIM,fausse alerte
+1978,RIEN,TIME,fausse alerte
+sevrés,FOOD,RIEN,entite manquee
+lionceaux,RIEN,ANIM,fausse alerte
+VisiCalc,INST,MEDIA,mauvais type
+tuberculose,RIEN,DIS,fausse alerte
+lions,RIEN,ANIM,fausse alerte
+1800,TIME,RIEN,entite manquee
+1825,TIME,RIEN,entite manquee
+mammouth,ANIM,RIEN,entite manquee
+lion,RIEN,ANIM,fausse alerte
+des,RIEN,ANIM,fausse alerte
+cavernes,RIEN,ANIM,fausse alerte
+saint,MYTH,PER,mauvais type
+Josse,MYTH,PER,mauvais type
+2008,TIME,RIEN,entite manquee
+2012,TIME,RIEN,entite manquee
+septembre,TIME,TIME,frontiere
+1939,TIME,TIME,frontiere
+Panonychus,ANIM,RIEN,entite manquee
+ulmi,ANIM,RIEN,entite manquee
+DuPont,ORG,LOC,mauvais type
+Frag,RIEN,MEDIA,fausse alerte
+’,RIEN,MEDIA,fausse alerte
+den,RIEN,MEDIA,fausse alerte
+Abendwind,RIEN,MEDIA,fausse alerte
+Festival,MEDIA,EVE,mauvais type
+de,MEDIA,EVE,mauvais type
+la,MEDIA,EVE,mauvais type
+chanson,MEDIA,EVE,mauvais type
+de,MEDIA,EVE,mauvais type
+Sanremo,MEDIA,EVE,mauvais type
+Hexagone,RIEN,LOC,fausse alerte
+Tirez,RIEN,MEDIA,fausse alerte
+pas,RIEN,MEDIA,fausse alerte
+sur,RIEN,MEDIA,fausse alerte
+l',RIEN,MEDIA,fausse alerte
+ambulance,RIEN,MEDIA,fausse alerte
+1996,TIME,RIEN,entite manquee
+Parenthèses,MEDIA,RIEN,entite manquee
+1962,RIEN,TIME,fausse alerte
+Divan,MEDIA,RIEN,entite manquee
+2009,RIEN,TIME,fausse alerte
+Cocher,CEL,LOC,mauvais type
+Persée,CEL,LOC,mauvais type
+Baleine,CEL,LOC,mauvais type
+Éridan,CEL,LOC,mauvais type
+Orion,CEL,LOC,mauvais type
+2004,TIME,RIEN,entite manquee
+2005,TIME,RIEN,entite manquee
+1965,RIEN,TIME,fausse alerte
+continence,DIS,FOOD,mauvais type
+2015,RIEN,TIME,fausse alerte
+1983,TIME,RIEN,entite manquee
+1995,TIME,RIEN,entite manquee
+2014,RIEN,TIME,fausse alerte
+décennie,TIME,TIME,frontiere
+2010,TIME,TIME,frontiere
+-,TIME,TIME,frontiere
+2019,TIME,TIME,frontiere
+notre,RIEN,TIME,fausse alerte
+ère,RIEN,TIME,fausse alerte
+1440,RIEN,TIME,fausse alerte
+1938,TIME,RIEN,entite manquee
+1969,TIME,RIEN,entite manquee
+Devoir,RIEN,MEDIA,fausse alerte
+410,TIME,RIEN,entite manquee
+1890,TIME,RIEN,entite manquee
+1894,TIME,RIEN,entite manquee
+1903,TIME,RIEN,entite manquee
+1908,TIME,RIEN,entite manquee
+1909,TIME,RIEN,entite manquee
+1835,RIEN,TIME,fausse alerte
+1161,RIEN,TIME,fausse alerte
+1996,TIME,RIEN,entite manquee
+sauce,FOOD,RIEN,entite manquee
+tomate,FOOD,RIEN,entite manquee
+1800,TIME,RIEN,entite manquee
+1876,TIME,RIEN,entite manquee
+sucre,FOOD,RIEN,entite manquee
+Solanum,PLANT,RIEN,entite manquee
+lycopersicum,PLANT,RIEN,entite manquee
+ketchup,RIEN,FOOD,fausse alerte
+ketchup,RIEN,FOOD,fausse alerte
+ketchup,RIEN,FOOD,fausse alerte
+ketchup,RIEN,FOOD,fausse alerte
+église,LOC,LOC,frontiere
+Saint-Sauveur,LOC,LOC,frontiere
+Dinan,LOC,LOC,frontiere
+1793,TIME,RIEN,entite manquee
+Marius,MYTH,PER,mauvais type
+d',MYTH,PER,mauvais type
+Avenches,MYTH,PER,mauvais type
+V,MEDIA,RIEN,entite manquee
+1976,RIEN,TIME,fausse alerte
+1772,RIEN,TIME,fausse alerte
+2009,TIME,RIEN,entite manquee
+1844,TIME,RIEN,entite manquee
+1862,TIME,RIEN,entite manquee
+1492,TIME,RIEN,entite manquee
+demi,TIME,TIME,frontiere
+-,TIME,TIME,frontiere
+vie,TIME,TIME,frontiere
+fin,RIEN,TIME,fausse alerte
+du,RIEN,TIME,fausse alerte
+monde,RIEN,TIME,fausse alerte
+fin,RIEN,TIME,fausse alerte
+des,RIEN,TIME,fausse alerte
+temps,RIEN,TIME,fausse alerte
+résurrection,RIEN,TIME,fausse alerte
+1995,TIME,RIEN,entite manquee
+2020,TIME,RIEN,entite manquee
+1999,RIEN,TIME,fausse alerte
+Hamlet,MEDIA,PER,mauvais type
+1733,RIEN,TIME,fausse alerte
+1858,RIEN,TIME,fausse alerte
+débarquement,TIME,EVE,mauvais type
+allié,TIME,EVE,mauvais type
+en,TIME,EVE,mauvais type
+Normandie,TIME,EVE,mauvais type
+6,TIME,RIEN,entite manquee
+juin,TIME,RIEN,entite manquee
+1944,TIME,RIEN,entite manquee
+pointe,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+la,LOC,LOC,frontiere
+Percée,LOC,LOC,frontiere
+mirabelle,RIEN,PLANT,fausse alerte
+météoritique,CEL,RIEN,entite manquee
+éléphant,ANIM,RIEN,entite manquee
+1346,RIEN,TIME,fausse alerte
+1978,TIME,RIEN,entite manquee
+lait,FOOD,FOOD,frontiere
+2007,TIME,RIEN,entite manquee
+Agences,RIEN,ORG,fausse alerte
+de,RIEN,ORG,fausse alerte
+l',RIEN,ORG,fausse alerte
+eau,RIEN,ORG,fausse alerte
+1917,RIEN,TIME,fausse alerte
+blé,PLANT,FOOD,mauvais type
+tendre,PLANT,FOOD,mauvais type
+maïs,RIEN,PLANT,fausse alerte
+tournesol,RIEN,FOOD,fausse alerte
+fourrage,RIEN,FOOD,fausse alerte
+riz,PLANT,RIEN,entite manquee
+fleuve,LOC,LOC,frontiere
+Mississippi,LOC,LOC,frontiere
+1180,RIEN,TIME,fausse alerte
+1987,RIEN,TIME,fausse alerte
+Pole,PER,PER,frontiere
+1491,TIME,RIEN,entite manquee
+1556,TIME,RIEN,entite manquee
+2001,RIEN,TIME,fausse alerte
+cannabis,PLANT,RIEN,entite manquee
+DFDS,RIEN,ORG,fausse alerte
+1908,RIEN,TIME,fausse alerte
+Eisenhower,PER,LOC,mauvais type
+1956,RIEN,TIME,fausse alerte
+2003,TIME,RIEN,entite manquee
+Merrill,ORG,PER,mauvais type
+Lynch,ORG,PER,mauvais type
+1424,RIEN,TIME,fausse alerte
+900,RIEN,TIME,fausse alerte
+animaux,ANIM,RIEN,entite manquee
+1789,RIEN,TIME,fausse alerte
+2001,RIEN,TIME,fausse alerte
+1973,TIME,RIEN,entite manquee
+1247,TIME,RIEN,entite manquee
+1990,RIEN,TIME,fausse alerte
+Émirati,RIEN,LOC,fausse alerte
+1866,TIME,RIEN,entite manquee
+1983,RIEN,TIME,fausse alerte
+Charles,PER,LOC,mauvais type
+de,PER,LOC,mauvais type
+Gaulle,PER,LOC,mauvais type
+Jean,PER,LOC,mauvais type
+Mermoz,PER,LOC,mauvais type
+Monéteau,LOC,LOC,frontiere
+1856,RIEN,TIME,fausse alerte
+années,RIEN,TIME,fausse alerte
+2000,RIEN,TIME,fausse alerte
+Vénus,MYTH,CEL,mauvais type
+pulsars,CEL,RIEN,entite manquee
+milliseconde,CEL,RIEN,entite manquee
+Macrocheira,ANIM,RIEN,entite manquee
+kaempferi,ANIM,RIEN,entite manquee
+1947,RIEN,TIME,fausse alerte
+1965,RIEN,TIME,fausse alerte
+Hebdogiciel,MEDIA,RIEN,entite manquee
+1230,RIEN,TIME,fausse alerte
+1234,RIEN,TIME,fausse alerte
+carpe,RIEN,ANIM,fausse alerte
+Lazenay,LOC,LOC,frontiere
+1634,RIEN,TIME,fausse alerte
+1932,TIME,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1950,RIEN,TIME,fausse alerte
+France,LOC,PER,mauvais type
+sorbier,RIEN,PLANT,fausse alerte
+fruits,FOOD,RIEN,entite manquee
+sucre,FOOD,RIEN,entite manquee
+sucre,RIEN,FOOD,fausse alerte
+purée,RIEN,FOOD,fausse alerte
+citron,PLANT,RIEN,entite manquee
+abricot,RIEN,PLANT,fausse alerte
+châtaigne,RIEN,FOOD,fausse alerte
+framboise,RIEN,PLANT,fausse alerte
+orange,RIEN,PLANT,fausse alerte
+melon,RIEN,PLANT,fausse alerte
+myrtille,RIEN,PLANT,fausse alerte
+rhubarbe,RIEN,PLANT,fausse alerte
+2008,TIME,RIEN,entite manquee
+calmar,RIEN,ANIM,fausse alerte
+court,RIEN,ANIM,fausse alerte
+Amstrad,ORG,INST,mauvais type
+1983,TIME,RIEN,entite manquee
+1998,TIME,RIEN,entite manquee
+Brünn,LOC,ORG,mauvais type
+1869,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1960,TIME,RIEN,entite manquee
+1961,RIEN,TIME,fausse alerte
+centre,ORG,LOC,mauvais type
+Sanger,ORG,LOC,mauvais type
+NIH,ORG,RIEN,entite manquee
+2005,TIME,RIEN,entite manquee
+2006,TIME,RIEN,entite manquee
+2007,RIEN,TIME,fausse alerte
+gastro-entérite,RIEN,DIS,fausse alerte
+1954,TIME,RIEN,entite manquee
+1955,TIME,RIEN,entite manquee
+Tokyo,EVE,LOC,mauvais type
+RVN,LOC,ORG,mauvais type
+Doha,EVE,LOC,mauvais type
+1967,RIEN,TIME,fausse alerte
+1916,RIEN,TIME,fausse alerte
+1975,TIME,RIEN,entite manquee
+1982,TIME,RIEN,entite manquee
+Rachel,MEDIA,PER,mauvais type
+Summers,MEDIA,PER,mauvais type
+1780,TIME,RIEN,entite manquee
+1994,RIEN,TIME,fausse alerte
+1918,RIEN,TIME,fausse alerte
+stade,ANIM,RIEN,entite manquee
+nymphal,ANIM,RIEN,entite manquee
+carabes,ANIM,RIEN,entite manquee
+Chrysomelidae,ANIM,RIEN,entite manquee
+1941,TIME,RIEN,entite manquee
+1944,TIME,RIEN,entite manquee
+Soudan,LOC,LOC,frontiere
+français,LOC,LOC,frontiere
+1947,RIEN,TIME,fausse alerte
+1870,TIME,RIEN,entite manquee
+1860,RIEN,TIME,fausse alerte
+2014,TIME,RIEN,entite manquee
+région,LOC,LOC,frontiere
+Bretagne,LOC,LOC,frontiere
+2012,TIME,RIEN,entite manquee
+1998,TIME,RIEN,entite manquee
+hostie,FOOD,RIEN,entite manquee
+seigle,RIEN,PLANT,fausse alerte
+2011,TIME,RIEN,entite manquee
+1999,TIME,RIEN,entite manquee
+2016,TIME,RIEN,entite manquee
+2015,RIEN,TIME,fausse alerte
+1089,RIEN,TIME,fausse alerte
+liseron,PLANT,RIEN,entite manquee
+des,PLANT,RIEN,entite manquee
+haies,PLANT,RIEN,entite manquee
+Cattleya,PLANT,ANIM,mauvais type
+R,RIEN,MEDIA,fausse alerte
+&,RIEN,MEDIA,fausse alerte
+B,RIEN,MEDIA,fausse alerte
+beurre,RIEN,FOOD,fausse alerte
+moutarde,FOOD,RIEN,entite manquee
+condiment,RIEN,FOOD,fausse alerte
+années,TIME,RIEN,entite manquee
+1950,TIME,RIEN,entite manquee
+trouble,DIS,RIEN,entite manquee
+dissociatif,DIS,RIEN,entite manquee
+de,DIS,RIEN,entite manquee
+l',DIS,RIEN,entite manquee
+identité,DIS,RIEN,entite manquee
+maladie,RIEN,DIS,fausse alerte
+mentale,RIEN,DIS,fausse alerte
+années,TIME,RIEN,entite manquee
+1950,TIME,RIEN,entite manquee
+manioc,PLANT,RIEN,entite manquee
+néolithiques,RIEN,TIME,fausse alerte
+Muséum,LOC,LOC,frontiere
+américain,LOC,LOC,frontiere
+d',LOC,LOC,frontiere
+histoire,LOC,LOC,frontiere
+naturelle,LOC,LOC,frontiere
+New,LOC,LOC,frontiere
+York,LOC,LOC,frontiere
+herbacées,PLANT,RIEN,entite manquee
+plantes,PLANT,RIEN,entite manquee
+grimpantes,PLANT,RIEN,entite manquee
+persistantes,PLANT,RIEN,entite manquee
+Clematis,PLANT,RIEN,entite manquee
+armandii,PLANT,RIEN,entite manquee
+1946,RIEN,TIME,fausse alerte
+1962,TIME,RIEN,entite manquee
+tumeur,DIS,DIS,frontiere
+bénigne,DIS,DIS,frontiere
+Clarens,LOC,LOC,frontiere
+RAF,LOC,LOC,frontiere
+Mount,LOC,LOC,frontiere
+Pleasant,LOC,LOC,frontiere
+1786,RIEN,TIME,fausse alerte
+1956,RIEN,TIME,fausse alerte
+1983,TIME,RIEN,entite manquee
+1980,TIME,TIME,frontiere
+Colt,INST,PER,mauvais type
+Paterson,INST,PER,mauvais type
+2008,RIEN,TIME,fausse alerte
+minute,RIEN,TIME,fausse alerte
+Actas,RIEN,ORG,fausse alerte
+SynergySP,RIEN,ORG,fausse alerte
+Cluny,LOC,PER,mauvais type
+carmin,FOOD,RIEN,entite manquee
+1132,TIME,RIEN,entite manquee
+1137,RIEN,TIME,fausse alerte
+anaphase,TIME,RIEN,entite manquee
+mitose,RIEN,DIS,fausse alerte
+collapsus,DIS,RIEN,entite manquee
+diarrhée,RIEN,DIS,fausse alerte
+2004,RIEN,TIME,fausse alerte
+1378,RIEN,TIME,fausse alerte
+1393,RIEN,TIME,fausse alerte
+1912,RIEN,TIME,fausse alerte
+1882,RIEN,TIME,fausse alerte
+matelote,FOOD,RIEN,entite manquee
+baroque,TIME,RIEN,entite manquee
+1932,RIEN,TIME,fausse alerte
+1791,TIME,RIEN,entite manquee
+1793,TIME,RIEN,entite manquee
+1946,TIME,RIEN,entite manquee
+1946,RIEN,TIME,fausse alerte
+1837,TIME,RIEN,entite manquee
+Nanteuil,PER,LOC,mauvais type
+1855,TIME,RIEN,entite manquee
+1920,TIME,RIEN,entite manquee
+Bagne,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Saint,LOC,LOC,frontiere
+-,LOC,LOC,frontiere
+Laurent,LOC,LOC,frontiere
+-,LOC,LOC,frontiere
+du,LOC,LOC,frontiere
+-,LOC,LOC,frontiere
+Maroni,LOC,LOC,frontiere
+1981,TIME,RIEN,entite manquee
+1988,RIEN,TIME,fausse alerte
+grimpantes,PLANT,RIEN,entite manquee
+1952,RIEN,TIME,fausse alerte
+1958,RIEN,TIME,fausse alerte
+vivace,RIEN,PLANT,fausse alerte
+2003,RIEN,TIME,fausse alerte
+Ipomoea,PLANT,ANIM,mauvais type
+tricolor,PLANT,ANIM,mauvais type
+Musée,LOC,ORG,mauvais type
+social,LOC,ORG,mauvais type
+1925,RIEN,TIME,fausse alerte
+Pennsylvanie,LOC,LOC,frontiere
+1869,RIEN,TIME,fausse alerte
+1863,RIEN,TIME,fausse alerte
+Liberty,INST,LOC,mauvais type
+Bell,INST,LOC,mauvais type
+427,RIEN,TIME,fausse alerte
+av.,RIEN,TIME,fausse alerte
+J.,RIEN,TIME,fausse alerte
+-,RIEN,TIME,fausse alerte
+C.,RIEN,TIME,fausse alerte
+1915,RIEN,TIME,fausse alerte
+dysenterie,RIEN,DIS,fausse alerte
+bacillaire,RIEN,DIS,fausse alerte
+2006,TIME,RIEN,entite manquee
+Salama,RIEN,MEDIA,fausse alerte
+ya,RIEN,MEDIA,fausse alerte
+Salama,RIEN,MEDIA,fausse alerte
+André-Lurçat,PER,LOC,mauvais type
+1994,RIEN,TIME,fausse alerte
+Zeppelin,VEHI,INST,mauvais type
+1953,TIME,RIEN,entite manquee
+54,TIME,RIEN,entite manquee
+baroque,TIME,TIME,frontiere
+Boston,EVE,MEDIA,mauvais type
+Tea,EVE,MEDIA,mauvais type
+Party,EVE,MEDIA,mauvais type
+printemps,TIME,RIEN,entite manquee
+corps,CEL,RIEN,entite manquee
+primaire,CEL,RIEN,entite manquee
+1539,TIME,RIEN,entite manquee
+Selles-sur-Cher,FOOD,LOC,mauvais type
+Eisenstein,PER,RIEN,entite manquee
+980,TIME,RIEN,entite manquee
+Qanûn,RIEN,MEDIA,fausse alerte
+Lug,RIEN,ORG,fausse alerte
+comète,CEL,RIEN,entite manquee
+1577,RIEN,TIME,fausse alerte
+glouton,ANIM,RIEN,entite manquee
+serval,ANIM,RIEN,entite manquee
+gourmand,RIEN,FOOD,fausse alerte
+1645,RIEN,TIME,fausse alerte
+Nick,MYTH,PER,mauvais type
+Fury,MYTH,PER,mauvais type
+néoménies,TIME,RIEN,entite manquee
+adar,TIME,RIEN,entite manquee
+adar,TIME,RIEN,entite manquee
+2014,TIME,RIEN,entite manquee
+2015,TIME,RIEN,entite manquee
+2021,TIME,RIEN,entite manquee
+2022,TIME,RIEN,entite manquee
+année,RIEN,TIME,fausse alerte
+de,RIEN,TIME,fausse alerte
+chemitta,RIEN,TIME,fausse alerte
+Selles-sur-Cher,FOOD,LOC,mauvais type
+Vendée,LOC,LOC,frontiere
+sonde,INST,INST,frontiere
+Galileo,INST,INST,frontiere
+1997,RIEN,TIME,fausse alerte
+Églises,LOC,ORG,mauvais type
+wallonnes,LOC,ORG,mauvais type
+1787,RIEN,TIME,fausse alerte
+1789,RIEN,TIME,fausse alerte
+oranges,PLANT,RIEN,entite manquee
+citrons,PLANT,RIEN,entite manquee
+choux-fleurs,PLANT,RIEN,entite manquee
+artichauts,PLANT,RIEN,entite manquee
+1697,TIME,RIEN,entite manquee
+1685,TIME,RIEN,entite manquee
+Richemond,RIEN,VEHI,fausse alerte
+1691,TIME,RIEN,entite manquee
+1693,TIME,RIEN,entite manquee
+Rodrigues,LOC,LOC,frontiere
+1964,RIEN,TIME,fausse alerte
+337,RIEN,TIME,fausse alerte
+361,RIEN,TIME,fausse alerte
+gremolata,FOOD,RIEN,entite manquee
+ail,RIEN,PLANT,fausse alerte
+orange,RIEN,PLANT,fausse alerte
+citron,RIEN,PLANT,fausse alerte
+noix,RIEN,PLANT,fausse alerte
+de,RIEN,PLANT,fausse alerte
+muscade,RIEN,PLANT,fausse alerte
+2004,RIEN,TIME,fausse alerte
+années,TIME,TIME,frontiere
+1990,TIME,TIME,frontiere
+1788,RIEN,TIME,fausse alerte
+petite,RIEN,DIS,fausse alerte
+vérole,RIEN,DIS,fausse alerte
+1790,TIME,RIEN,entite manquee
+Serment,RIEN,TIME,fausse alerte
+du,RIEN,TIME,fausse alerte
+jeu,RIEN,TIME,fausse alerte
+de,RIEN,TIME,fausse alerte
+paume,RIEN,TIME,fausse alerte
+1802,TIME,RIEN,entite manquee
+caravagesques,TIME,RIEN,entite manquee
+Cène,RIEN,FOOD,fausse alerte
+posidonies,PLANT,DIS,mauvais type
+1977,RIEN,TIME,fausse alerte
+1981,TIME,RIEN,entite manquee
+Jonques,RIEN,MEDIA,fausse alerte
+de,RIEN,MEDIA,fausse alerte
+pêcheurs,RIEN,MEDIA,fausse alerte
+au,RIEN,MEDIA,fausse alerte
+crépuscule,RIEN,MEDIA,fausse alerte
+juillet,TIME,RIEN,entite manquee
+Nuit,RIEN,TIME,fausse alerte
+électronique,RIEN,TIME,fausse alerte
+2006,TIME,RIEN,entite manquee
+années,TIME,TIME,frontiere
+1940,TIME,TIME,frontiere
+"""",FOOD,RIEN,entite manquee
+cili,FOOD,RIEN,entite manquee
+padi,FOOD,RIEN,entite manquee
+"""",FOOD,RIEN,entite manquee
+piments,RIEN,PLANT,fausse alerte
+verts,RIEN,PLANT,fausse alerte
+"""",FOOD,RIEN,entite manquee
+sambal,FOOD,RIEN,entite manquee
+belacan,FOOD,RIEN,entite manquee
+"""",FOOD,RIEN,entite manquee
+L',FOOD,RIEN,entite manquee
+huile,FOOD,RIEN,entite manquee
+de,FOOD,RIEN,entite manquee
+noix,FOOD,RIEN,entite manquee
+de,FOOD,RIEN,entite manquee
+coco,FOOD,RIEN,entite manquee
+noix,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+coco,RIEN,FOOD,fausse alerte
+pandanus,PLANT,RIEN,entite manquee
+vanille,RIEN,FOOD,fausse alerte
+pains,FOOD,RIEN,entite manquee
+indiens,FOOD,RIEN,entite manquee
+"""",FOOD,FOOD,frontiere
+kaya,FOOD,FOOD,frontiere
+"""",FOOD,FOOD,frontiere
+noix,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+coco,RIEN,FOOD,fausse alerte
+ragout,RIEN,FOOD,fausse alerte
+kacang,FOOD,RIEN,entite manquee
+pool,FOOD,RIEN,entite manquee
+soupe,RIEN,FOOD,fausse alerte
+sagoutier,PLANT,ANIM,mauvais type
+concombres,ANIM,RIEN,entite manquee
+de,ANIM,RIEN,entite manquee
+mer,ANIM,RIEN,entite manquee
+poisson,RIEN,ANIM,fausse alerte
+tapioca,RIEN,FOOD,fausse alerte
+1931,RIEN,TIME,fausse alerte
+1978,TIME,RIEN,entite manquee
+1500,TIME,TIME,frontiere
+1854,TIME,RIEN,entite manquee
+1826,RIEN,TIME,fausse alerte
+1937,TIME,RIEN,entite manquee
+1888,TIME,RIEN,entite manquee
+1926,TIME,RIEN,entite manquee
+2009,TIME,RIEN,entite manquee
+juillet,RIEN,TIME,fausse alerte
+années,TIME,RIEN,entite manquee
+1960,TIME,RIEN,entite manquee
+1293,RIEN,TIME,fausse alerte
+1790,RIEN,TIME,fausse alerte
+mars,TIME,TIME,frontiere
+2002,TIME,TIME,frontiere
+1450,RIEN,TIME,fausse alerte
+1491,RIEN,TIME,fausse alerte
+plantes,PLANT,RIEN,entite manquee
+herbacées,PLANT,RIEN,entite manquee
+arbres,RIEN,PLANT,fausse alerte
+lianes,RIEN,PLANT,fausse alerte
+Gentianales,PLANT,RIEN,entite manquee
+Euasterid,RIEN,PLANT,fausse alerte
+2010,TIME,RIEN,entite manquee
+Cinéscénie,RIEN,LOC,fausse alerte
+2004,RIEN,TIME,fausse alerte
+Coffea,PLANT,RIEN,entite manquee
+liberica,PLANT,RIEN,entite manquee
+café,RIEN,FOOD,fausse alerte
+vert,RIEN,FOOD,fausse alerte
+voyage,TIME,RIEN,entite manquee
+nocturne,TIME,RIEN,entite manquee
+620,RIEN,TIME,fausse alerte
+paralysie,DIS,DIS,frontiere
+périodique,DIS,DIS,frontiere
+hypokaliémique,DIS,DIS,frontiere
+hyperkaliémie,RIEN,DIS,fausse alerte
+signe,DIS,PER,mauvais type
+de,DIS,PER,mauvais type
+Chvostek,DIS,PER,mauvais type
+1833,TIME,RIEN,entite manquee
+Sarpédon,MYTH,PER,mauvais type
+années,TIME,RIEN,entite manquee
+1970,TIME,RIEN,entite manquee
+1857,RIEN,TIME,fausse alerte
+1838,TIME,RIEN,entite manquee
+Gamla,LOC,RIEN,entite manquee
+stan,LOC,RIEN,entite manquee
+Mälaren,LOC,LOC,frontiere
+chien,ANIM,ANIM,frontiere
+de,ANIM,ANIM,frontiere
+chasse,ANIM,ANIM,frontiere
+1958,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1920,TIME,RIEN,entite manquee
+jersiaise,ANIM,RIEN,entite manquee
+jersiaise,ANIM,RIEN,entite manquee
+shorthorn,ANIM,RIEN,entite manquee
+durham,RIEN,ANIM,fausse alerte
+La,LOC,PER,mauvais type
+Tour,LOC,PER,mauvais type
+547,RIEN,TIME,fausse alerte
+561,RIEN,TIME,fausse alerte
+plantes,PLANT,RIEN,entite manquee
+aquatiques,PLANT,RIEN,entite manquee
+nénuphar,PLANT,RIEN,entite manquee
+blanc,PLANT,RIEN,entite manquee
+utriculaire,PLANT,RIEN,entite manquee
+commune,PLANT,RIEN,entite manquee
+peuplier,RIEN,PLANT,fausse alerte
+blanc,RIEN,PLANT,fausse alerte
+Hécate,MYTH,RIEN,entite manquee
+1996,RIEN,TIME,fausse alerte
+bovine,ANIM,ANIM,frontiere
+années,TIME,RIEN,entite manquee
+1940,TIME,RIEN,entite manquee
+Fribourgeois,RIEN,LOC,fausse alerte
+Dresde,LOC,LOC,frontiere
+1642,TIME,RIEN,entite manquee
+Descartes,PER,LOC,mauvais type
+glycines,PLANT,RIEN,entite manquee
+1837,TIME,RIEN,entite manquee
+1862,TIME,RIEN,entite manquee
+Congo,LOC,LOC,frontiere
+aurochs,ANIM,RIEN,entite manquee
+simmental,ANIM,FOOD,mauvais type
+abondance,ANIM,RIEN,entite manquee
+tarentaise,RIEN,ANIM,fausse alerte
+Josué,RIEN,PER,fausse alerte
+1940,RIEN,TIME,fausse alerte
+germe,ANIM,RIEN,entite manquee
+ovule,RIEN,FOOD,fausse alerte
+graine,RIEN,FOOD,fausse alerte
+roqueforts,FOOD,RIEN,entite manquee
+sevrage,FOOD,RIEN,entite manquee
+fruits,FOOD,RIEN,entite manquee
+rouges,FOOD,RIEN,entite manquee
+fraises,RIEN,FOOD,fausse alerte
+des,RIEN,FOOD,fausse alerte
+bois,RIEN,FOOD,fausse alerte
+fraises,RIEN,PLANT,fausse alerte
+des,RIEN,PLANT,fausse alerte
+jardins,RIEN,PLANT,fausse alerte
+1655,TIME,RIEN,entite manquee
+La,LOC,PER,mauvais type
+Châtre,LOC,PER,mauvais type
+1986,TIME,RIEN,entite manquee
+2007,TIME,RIEN,entite manquee
+2007,TIME,TIME,frontiere
+Front,LOC,ORG,mauvais type
+Populaire,LOC,ORG,mauvais type
+CNET,ORG,RIEN,entite manquee
+2023,RIEN,TIME,fausse alerte
+Voisin,PER,VEHI,mauvais type
+1971,RIEN,TIME,fausse alerte
+1588,TIME,RIEN,entite manquee
+Thomas,MYTH,PER,mauvais type
+Becket,MYTH,PER,mauvais type
+1989,TIME,RIEN,entite manquee
+1990,TIME,RIEN,entite manquee
+1998,TIME,RIEN,entite manquee
+1999,TIME,RIEN,entite manquee
+1844,TIME,RIEN,entite manquee
+1853,TIME,RIEN,entite manquee
+juin,TIME,TIME,frontiere
+1940,TIME,TIME,frontiere
+Cercidiphyllum,PLANT,RIEN,entite manquee
+japonicum,PLANT,RIEN,entite manquee
+Stewartia,RIEN,PLANT,fausse alerte
+pseudocamellia,RIEN,PLANT,fausse alerte
+1913,TIME,RIEN,entite manquee
+1918,TIME,RIEN,entite manquee
+vichyssoise,FOOD,RIEN,entite manquee
+velouté,RIEN,FOOD,fausse alerte
+pommes,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+terre,RIEN,FOOD,fausse alerte
+magret,FOOD,FOOD,frontiere
+canard,ANIM,FOOD,mauvais type
+veau,ANIM,RIEN,entite manquee
+abattage,RIEN,FOOD,fausse alerte
+viande,RIEN,FOOD,fausse alerte
+blanche,RIEN,FOOD,fausse alerte
+cancer,DIS,RIEN,entite manquee
+du,DIS,RIEN,entite manquee
+côlon,DIS,RIEN,entite manquee
+poumon,DIS,RIEN,entite manquee
+œsophage,DIS,RIEN,entite manquee
+foie,DIS,RIEN,entite manquee
+1935,TIME,RIEN,entite manquee
+Tæniasis,DIS,RIEN,entite manquee
+cestode,ANIM,RIEN,entite manquee
+taenia,RIEN,ANIM,fausse alerte
+saginata,RIEN,ANIM,fausse alerte
+anorexie,RIEN,DIS,fausse alerte
+porc,FOOD,RIEN,entite manquee
+viande,RIEN,FOOD,fausse alerte
+gibier,RIEN,ANIM,fausse alerte
+porc,FOOD,ANIM,mauvais type
+Grégoire,MYTH,PER,mauvais type
+III,MYTH,PER,mauvais type
+732,RIEN,TIME,fausse alerte
+végétariens,FOOD,RIEN,entite manquee
+cacherout,FOOD,RIEN,entite manquee
+halal,FOOD,RIEN,entite manquee
+cuisine,FOOD,RIEN,entite manquee
+bouddhiste,FOOD,RIEN,entite manquee
+végétaliens,RIEN,FOOD,fausse alerte
+14,RIEN,TIME,fausse alerte
+juillet,RIEN,TIME,fausse alerte
+1973,TIME,RIEN,entite manquee
+LREM,RIEN,ORG,fausse alerte
+1930,TIME,RIEN,entite manquee
+Grand,PER,LOC,mauvais type
+aumônier,PER,LOC,mauvais type
+de,PER,LOC,mauvais type
+France,PER,LOC,mauvais type
+1671,RIEN,TIME,fausse alerte
+Voïvodine,LOC,LOC,frontiere
+1772,RIEN,TIME,fausse alerte
+1740,TIME,RIEN,entite manquee
+peste,RIEN,DIS,fausse alerte
+1800,TIME,RIEN,entite manquee
+1805,TIME,RIEN,entite manquee
+La,RIEN,MEDIA,fausse alerte
+Valse,RIEN,MEDIA,fausse alerte
+des,RIEN,MEDIA,fausse alerte
+toréadors,RIEN,MEDIA,fausse alerte
+Protopterus,ANIM,RIEN,entite manquee
+annectens,ANIM,RIEN,entite manquee
+2008,TIME,RIEN,entite manquee
+base,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Kourou,LOC,LOC,frontiere
+1970,TIME,TIME,frontiere
+margarine,FOOD,RIEN,entite manquee
+beurre,FOOD,LOC,mauvais type
+Charentes-Poitou,FOOD,LOC,mauvais type
+thé,FOOD,RIEN,entite manquee
+fleuve,LOC,LOC,frontiere
+Tenryū,LOC,LOC,frontiere
+Hamamatsu,RIEN,LOC,fausse alerte
+beurre,RIEN,FOOD,fausse alerte
+1897,TIME,RIEN,entite manquee
+crème,RIEN,FOOD,fausse alerte
+beurre,RIEN,FOOD,fausse alerte
+1906,TIME,RIEN,entite manquee
+1992,RIEN,TIME,fausse alerte
+Makémaké,CEL,PER,mauvais type
+Hauméa,CEL,PER,mauvais type
+Pluton,RIEN,CEL,fausse alerte
+heure,TIME,RIEN,entite manquee
+globe,RIEN,CEL,fausse alerte
+paranoïaque,RIEN,DIS,fausse alerte
+quérulence,DIS,RIEN,entite manquee
+paranoïaques,RIEN,DIS,fausse alerte
+paranoïa,RIEN,DIS,fausse alerte
+trouble,RIEN,DIS,fausse alerte
+de,RIEN,DIS,fausse alerte
+la,RIEN,DIS,fausse alerte
+personnalité,RIEN,DIS,fausse alerte
+paranoïaque,RIEN,DIS,fausse alerte
+1999,TIME,RIEN,entite manquee
+1709,TIME,RIEN,entite manquee
+1726,TIME,RIEN,entite manquee
+beurre,FOOD,RIEN,entite manquee
+beurre,FOOD,RIEN,entite manquee
+farine,FOOD,RIEN,entite manquee
+sucre,FOOD,RIEN,entite manquee
+œufs,FOOD,RIEN,entite manquee
+décembre,TIME,RIEN,entite manquee
+1994,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1930,TIME,RIEN,entite manquee
+3,TIME,RIEN,entite manquee
+juin,TIME,RIEN,entite manquee
+Arema,RIEN,ORG,fausse alerte
+1991,TIME,RIEN,entite manquee
+1971,RIEN,TIME,fausse alerte
+"""",ANIM,ANIM,frontiere
+Androsace,ANIM,ANIM,frontiere
+vandelli,ANIM,ANIM,frontiere
+"""",ANIM,ANIM,frontiere
+"""",PLANT,ANIM,mauvais type
+Silene,PLANT,ANIM,mauvais type
+acaulis,PLANT,ANIM,mauvais type
+"""",PLANT,ANIM,mauvais type
+vallée,LOC,LOC,frontiere
+d',LOC,LOC,frontiere
+Ordesa,LOC,LOC,frontiere
+Ocelot,ANIM,PLANT,mauvais type
+Margay,ANIM,PLANT,mauvais type
+puissances,ORG,ORG,frontiere
+de,ORG,ORG,frontiere
+l',ORG,ORG,frontiere
+Axe,ORG,ORG,frontiere
+colonie,LOC,LOC,frontiere
+du,LOC,LOC,frontiere
+Natal,LOC,LOC,frontiere
+1931,TIME,RIEN,entite manquee
+Bordes,LOC,LOC,frontiere
+journée,TIME,LOC,mauvais type
+de,TIME,LOC,mauvais type
+la,TIME,LOC,mauvais type
+victoire,TIME,LOC,mauvais type
+en,TIME,LOC,mauvais type
+Europe,TIME,LOC,mauvais type
+type,DIS,RIEN,entite manquee
+I,DIS,RIEN,entite manquee
+troubles,DIS,RIEN,entite manquee
+neurologiques,DIS,RIEN,entite manquee
+retard,RIEN,DIS,fausse alerte
+mental,RIEN,DIS,fausse alerte
+alcool,RIEN,FOOD,fausse alerte
+anxieux,RIEN,DIS,fausse alerte
+anxiété,DIS,RIEN,entite manquee
+neurasthénie,DIS,RIEN,entite manquee
+dépression,RIEN,DIS,fausse alerte
+moyennes,LOC,LOC,frontiere
+Pennines,LOC,LOC,frontiere
+troubles,DIS,RIEN,entite manquee
+du,DIS,RIEN,entite manquee
+développement,DIS,RIEN,entite manquee
+troubles,RIEN,DIS,fausse alerte
+du,RIEN,DIS,fausse alerte
+spectre,RIEN,DIS,fausse alerte
+autistique,RIEN,DIS,fausse alerte
+trouble,RIEN,DIS,fausse alerte
+du,RIEN,DIS,fausse alerte
+déficit,RIEN,DIS,fausse alerte
+de,RIEN,DIS,fausse alerte
+l',RIEN,DIS,fausse alerte
+attention,RIEN,DIS,fausse alerte
+trouble,DIS,RIEN,entite manquee
+dysphorique,DIS,RIEN,entite manquee
+prémenstruel,DIS,RIEN,entite manquee
+trouble,RIEN,DIS,fausse alerte
+de,RIEN,DIS,fausse alerte
+la,RIEN,DIS,fausse alerte
+personnalité,RIEN,DIS,fausse alerte
+masochiste,RIEN,DIS,fausse alerte
+trouble,RIEN,DIS,fausse alerte
+de,RIEN,DIS,fausse alerte
+la,RIEN,DIS,fausse alerte
+personnalité,RIEN,DIS,fausse alerte
+sadique,RIEN,DIS,fausse alerte
+trouble,RIEN,DIS,fausse alerte
+de,RIEN,DIS,fausse alerte
+la,RIEN,DIS,fausse alerte
+personnalité,RIEN,DIS,fausse alerte
+passif-agressif,RIEN,DIS,fausse alerte
+trouble,DIS,DIS,frontiere
+des,DIS,DIS,frontiere
+conduites,DIS,DIS,frontiere
+personnalité,RIEN,DIS,fausse alerte
+antisociale,RIEN,DIS,fausse alerte
+cimetière,RIEN,LOC,fausse alerte
+Saint-Léon,RIEN,LOC,fausse alerte
+microtus,ANIM,RIEN,entite manquee
+abbreviatus,ANIM,RIEN,entite manquee
+campagnol,RIEN,ANIM,fausse alerte
+vodka,RIEN,FOOD,fausse alerte
+Philae,VEHI,INST,mauvais type
+rennes,RIEN,ANIM,fausse alerte
+comète,CEL,RIEN,entite manquee
+1969,RIEN,TIME,fausse alerte
+ensoleillé,DIS,RIEN,entite manquee
+1818,TIME,RIEN,entite manquee
+1822,TIME,RIEN,entite manquee
+2011,TIME,RIEN,entite manquee
+Marseille,LOC,LOC,frontiere
+1991,RIEN,TIME,fausse alerte
+2007,TIME,RIEN,entite manquee
+1980,TIME,RIEN,entite manquee
+1997,TIME,RIEN,entite manquee
+pomme,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+terre,RIEN,FOOD,fausse alerte
+1794,RIEN,TIME,fausse alerte
+se,TIME,LOC,mauvais type
+déchaîne,TIME,LOC,mauvais type
+en,TIME,LOC,mauvais type
+Italie,TIME,LOC,mauvais type
+1992,RIEN,TIME,fausse alerte
+arbre,PLANT,RIEN,entite manquee
+plante,RIEN,PLANT,fausse alerte
+herbacée,RIEN,PLANT,fausse alerte
+Pisans,LOC,EVE,mauvais type
+Yggdrasil,MYTH,PER,mauvais type
+1856,TIME,RIEN,entite manquee
+2005,RIEN,TIME,fausse alerte
+Romulus,MYTH,PER,mauvais type
+1406,TIME,RIEN,entite manquee
+1435,TIME,RIEN,entite manquee
+1963,RIEN,TIME,fausse alerte
+1843,TIME,RIEN,entite manquee
+1939,TIME,RIEN,entite manquee
+samedi,RIEN,TIME,fausse alerte
+de,RIEN,TIME,fausse alerte
+la,RIEN,TIME,fausse alerte
+ducasse,RIEN,TIME,fausse alerte
+1458,TIME,RIEN,entite manquee
+1708,TIME,RIEN,entite manquee
+1717,TIME,RIEN,entite manquee
+Saxe-Weimar,LOC,LOC,frontiere
+planula,ANIM,ANIM,frontiere
+astéroïde,CEL,RIEN,entite manquee
+1536,TIME,RIEN,entite manquee
+1830,TIME,RIEN,entite manquee
+Magyar,RIEN,MEDIA,fausse alerte
+hírmondó,RIEN,MEDIA,fausse alerte
+Presspurske,RIEN,MEDIA,fausse alerte
+Nowiny,RIEN,MEDIA,fausse alerte
+décembre,TIME,TIME,frontiere
+1848,TIME,TIME,frontiere
+1988,TIME,RIEN,entite manquee
+novembre,TIME,RIEN,entite manquee
+1989,TIME,RIEN,entite manquee
+1809,RIEN,TIME,fausse alerte
+Châtellerault,LOC,ORG,mauvais type
+2001,RIEN,TIME,fausse alerte
+Bombax,PLANT,ANIM,mauvais type
+ceiba,PLANT,ANIM,mauvais type
+Actinidia,PLANT,RIEN,entite manquee
+deliciosa,PLANT,RIEN,entite manquee
+Chine,LOC,PLANT,mauvais type
+1930,TIME,RIEN,entite manquee
+cloche,TIME,RIEN,entite manquee
+de,TIME,RIEN,entite manquee
+navire,TIME,RIEN,entite manquee
+chèvre,ANIM,RIEN,entite manquee
+crottin,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+cheval,RIEN,FOOD,fausse alerte
+1466,TIME,RIEN,entite manquee
+Jeux,RIEN,EVE,fausse alerte
+1927,TIME,RIEN,entite manquee
+mars,TIME,RIEN,entite manquee
+2008,TIME,RIEN,entite manquee
+grands,ANIM,RIEN,entite manquee
+singes,ANIM,RIEN,entite manquee
+chimpanzé,RIEN,ANIM,fausse alerte
+1080,TIME,RIEN,entite manquee
+guède,PLANT,RIEN,entite manquee
+grains,RIEN,FOOD,fausse alerte
+saint,MYTH,PER,mauvais type
+Quentin,MYTH,PER,mauvais type
+1932,TIME,RIEN,entite manquee
+1918,RIEN,TIME,fausse alerte
+Museumsquartier,LOC,RIEN,entite manquee
+1991,TIME,RIEN,entite manquee
+2023,TIME,RIEN,entite manquee
+Vieux,LOC,LOC,frontiere
+Danube,LOC,LOC,frontiere
+Museumsquartier,LOC,RIEN,entite manquee
+saison,RIEN,TIME,fausse alerte
+estivale,RIEN,TIME,fausse alerte
+années,RIEN,TIME,fausse alerte
+1990,RIEN,TIME,fausse alerte
+Requiem,RIEN,MEDIA,fausse alerte
+allemand,RIEN,MEDIA,fausse alerte
+fleurit,PLANT,RIEN,entite manquee
+gui,RIEN,PLANT,fausse alerte
+2003,TIME,RIEN,entite manquee
+Dianthus,PLANT,ANIM,mauvais type
+œillet,PLANT,ANIM,mauvais type
+d',PLANT,ANIM,mauvais type
+Inde,PLANT,ANIM,mauvais type
+Metridium,ANIM,RIEN,entite manquee
+senile,ANIM,RIEN,entite manquee
+plante,PLANT,RIEN,entite manquee
+annuelle,PLANT,RIEN,entite manquee
+trèfle,RIEN,PLANT,fausse alerte
+mélilot,PLANT,RIEN,entite manquee
+Viandox,FOOD,MEDIA,mauvais type
+fourrage,RIEN,FOOD,fausse alerte
+pépins,FOOD,RIEN,entite manquee
+blet,DIS,RIEN,entite manquee
+fruit,RIEN,FOOD,fausse alerte
+hiver,RIEN,TIME,fausse alerte
+blettissement,DIS,TIME,mauvais type
+fruit,FOOD,RIEN,entite manquee
+papayer,PLANT,RIEN,entite manquee
+confire,FOOD,RIEN,entite manquee
+papaye,RIEN,FOOD,fausse alerte
+1821,TIME,RIEN,entite manquee
+1828,TIME,RIEN,entite manquee
+Guernesey,LOC,LOC,frontiere
+Corylus,PLANT,RIEN,entite manquee
+avellana,PLANT,RIEN,entite manquee
+noix,FOOD,RIEN,entite manquee
+commune,FOOD,RIEN,entite manquee
+amande,FOOD,RIEN,entite manquee
+Hrozný,PER,LOC,mauvais type
+années,RIEN,TIME,fausse alerte
+1930,RIEN,TIME,fausse alerte
+1400,RIEN,TIME,fausse alerte
+bestialité,DIS,RIEN,entite manquee
+1863,TIME,RIEN,entite manquee
+les,LOC,LOC,frontiere
+Bossons,LOC,LOC,frontiere
+les,LOC,LOC,frontiere
+Pélerins,LOC,LOC,frontiere
+les,LOC,LOC,frontiere
+Moussoux,LOC,LOC,frontiere
+les,LOC,LOC,frontiere
+Praz-de-Chamonix,LOC,LOC,frontiere
+les,LOC,LOC,frontiere
+Tines,LOC,LOC,frontiere
+la,LOC,LOC,frontiere
+Joux,LOC,LOC,frontiere
+1838,RIEN,TIME,fausse alerte
+Lloris,PER,RIEN,entite manquee
+257,RIEN,TIME,fausse alerte
+257,RIEN,TIME,fausse alerte
+2004,RIEN,TIME,fausse alerte
+Cầu,LOC,LOC,frontiere
+Giấy,LOC,LOC,frontiere
+1794,TIME,RIEN,entite manquee
+Portsmouth,LOC,ORG,mauvais type
+arrêt,RIEN,DIS,fausse alerte
+cardiaque,RIEN,DIS,fausse alerte
+1979,TIME,RIEN,entite manquee
+avion,VEHI,VEHI,frontiere
+spatial,VEHI,VEHI,frontiere
+Hermès,VEHI,VEHI,frontiere
+900,RIEN,TIME,fausse alerte
+Renaissance,RIEN,TIME,fausse alerte
+école,ORG,PER,mauvais type
+de,ORG,PER,mauvais type
+musique,ORG,PER,mauvais type
+et,ORG,PER,mauvais type
+de,ORG,PER,mauvais type
+théâtre,ORG,PER,mauvais type
+«,ORG,PER,mauvais type
+Felix,ORG,PER,mauvais type
+Mendelssohn,ORG,PER,mauvais type
+Bartholdy,ORG,PER,mauvais type
+»,ORG,PER,mauvais type
+1843,RIEN,TIME,fausse alerte
+1989,RIEN,TIME,fausse alerte
+Pro,EVE,EVE,frontiere
+D,EVE,EVE,frontiere
+2,EVE,EVE,frontiere
+1827,RIEN,TIME,fausse alerte
+1970,TIME,RIEN,entite manquee
+1997,RIEN,TIME,fausse alerte
+1726,RIEN,TIME,fausse alerte
+1840,TIME,RIEN,entite manquee
+1827,RIEN,TIME,fausse alerte
+Windeck,RIEN,ORG,fausse alerte
+1920,TIME,TIME,frontiere
+1995,TIME,RIEN,entite manquee
+1964,RIEN,TIME,fausse alerte
+Irradié,MEDIA,RIEN,entite manquee
+Sinsemilia,RIEN,LOC,fausse alerte
+1900,TIME,RIEN,entite manquee
+1992,RIEN,TIME,fausse alerte
+Savonnerie,RIEN,LOC,fausse alerte
+1831,TIME,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1950,RIEN,TIME,fausse alerte
+J,TIME,RIEN,entite manquee
+2000.0,TIME,RIEN,entite manquee
+temps,TIME,RIEN,entite manquee
+terrestre,TIME,RIEN,entite manquee
+2001,TIME,RIEN,entite manquee
+époque,TIME,TIME,frontiere
+médiévale,TIME,TIME,frontiere
+département,LOC,LOC,frontiere
+du,LOC,LOC,frontiere
+Nord,LOC,LOC,frontiere
+1865,RIEN,TIME,fausse alerte
+1893,RIEN,TIME,fausse alerte
+50,TIME,RIEN,entite manquee
+av.,TIME,RIEN,entite manquee
+J.,TIME,RIEN,entite manquee
+-,TIME,RIEN,entite manquee
+C.,TIME,RIEN,entite manquee
+187,RIEN,TIME,fausse alerte
+188,RIEN,TIME,fausse alerte
+78,TIME,RIEN,entite manquee
+135,RIEN,TIME,fausse alerte
+1934,TIME,RIEN,entite manquee
+Gizeh,LOC,LOC,frontiere
+1964,RIEN,TIME,fausse alerte
+1980,RIEN,TIME,fausse alerte
+1997,TIME,TIME,frontiere
+Paranthropus,ANIM,RIEN,entite manquee
+boisei,ANIM,RIEN,entite manquee
+Cyperus,PLANT,ANIM,mauvais type
+rotundus,PLANT,ANIM,mauvais type
+Cyperus,PLANT,ANIM,mauvais type
+rotundus,PLANT,ANIM,mauvais type
+1972,TIME,RIEN,entite manquee
+COINTELPRO,MEDIA,RIEN,entite manquee
+1974,RIEN,TIME,fausse alerte
+1969,RIEN,TIME,fausse alerte
+1975,RIEN,TIME,fausse alerte
+ITT,ORG,RIEN,entite manquee
+1980,RIEN,TIME,fausse alerte
+1975,RIEN,TIME,fausse alerte
+1926,RIEN,TIME,fausse alerte
+1932,RIEN,TIME,fausse alerte
+1982,RIEN,TIME,fausse alerte
+1983,RIEN,TIME,fausse alerte
+1912,TIME,RIEN,entite manquee
+lépreux,RIEN,ANIM,fausse alerte
+Mastomys,ANIM,RIEN,entite manquee
+natalensis,ANIM,RIEN,entite manquee
+1996,RIEN,TIME,fausse alerte
+1997,RIEN,TIME,fausse alerte
+syndrome,DIS,RIEN,entite manquee
+de,DIS,RIEN,entite manquee
+choc,DIS,RIEN,entite manquee
+1954,RIEN,TIME,fausse alerte
+oiseaux,ANIM,ANIM,frontiere
+Prachanda,PER,RIEN,entite manquee
+Premier,RIEN,PER,fausse alerte
+ministre,RIEN,PER,fausse alerte
+fruit,FOOD,RIEN,entite manquee
+Barbarie,LOC,PLANT,mauvais type
+cochenille,RIEN,ANIM,fausse alerte
+Sleepwalking,RIEN,MEDIA,fausse alerte
+Arlberg,LOC,PER,mauvais type
+années,TIME,RIEN,entite manquee
+1950,TIME,RIEN,entite manquee
+1999,RIEN,TIME,fausse alerte
+1895,RIEN,TIME,fausse alerte
+1990,TIME,RIEN,entite manquee
+2002,TIME,RIEN,entite manquee
+2010,TIME,RIEN,entite manquee
+J,MEDIA,RIEN,entite manquee
+',MEDIA,RIEN,entite manquee
+adore,MEDIA,RIEN,entite manquee
+Parfums,ORG,ORG,frontiere
+Christian,ORG,ORG,frontiere
+Dior,ORG,ORG,frontiere
+1943,TIME,RIEN,entite manquee
+Paricutín,LOC,DIS,mauvais type
+dépression,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+l',LOC,LOC,frontiere
+Afar,LOC,LOC,frontiere
+Mimas,RIEN,MYTH,fausse alerte
+saint,MYTH,PER,mauvais type
+Janvier,MYTH,PER,mauvais type
+1902,TIME,RIEN,entite manquee
+Soufrière,LOC,EVE,mauvais type
+Montserrat,LOC,EVE,mauvais type
+1980,TIME,RIEN,entite manquee
+île,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+la,LOC,LOC,frontiere
+Grenade,LOC,LOC,frontiere
+1896,RIEN,TIME,fausse alerte
+1900,RIEN,TIME,fausse alerte
+Evesham,EVE,LOC,mauvais type
+porte,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Brandebourg,LOC,LOC,frontiere
+néflier,RIEN,PLANT,fausse alerte
+puffin,RIEN,ANIM,fausse alerte
+fuligineux,RIEN,ANIM,fausse alerte
+binaires,RIEN,CEL,fausse alerte
+semi-détachées,RIEN,CEL,fausse alerte
+système,RIEN,CEL,fausse alerte
+binaire,RIEN,CEL,fausse alerte
+objet,CEL,RIEN,entite manquee
+compact,CEL,RIEN,entite manquee
+1949,TIME,RIEN,entite manquee
+1993,RIEN,TIME,fausse alerte
+végétation,PLANT,RIEN,entite manquee
+aquatique,PLANT,RIEN,entite manquee
+butor,RIEN,ANIM,fausse alerte
+étoilé,RIEN,ANIM,fausse alerte
+moustique,ANIM,RIEN,entite manquee
+anophèle,ANIM,RIEN,entite manquee
+larve,ANIM,RIEN,entite manquee
+plante,PLANT,RIEN,entite manquee
+est,PLANT,RIEN,entite manquee
+aquatique,PLANT,RIEN,entite manquee
+septembre,TIME,RIEN,entite manquee
+2011,TIME,RIEN,entite manquee
+2009,TIME,RIEN,entite manquee
+chronique,DIS,RIEN,entite manquee
+alcool,FOOD,RIEN,entite manquee
+1998,RIEN,TIME,fausse alerte
+2002,TIME,RIEN,entite manquee
+2007,TIME,RIEN,entite manquee
+2007,TIME,RIEN,entite manquee
+2012,TIME,RIEN,entite manquee
+fruits,FOOD,RIEN,entite manquee
+tropicaux,FOOD,RIEN,entite manquee
+Libres,RIEN,ORG,fausse alerte
+!,RIEN,ORG,fausse alerte
+Thiers,PER,LOC,mauvais type
+2011,TIME,RIEN,entite manquee
+2006,TIME,RIEN,entite manquee
+1931,TIME,RIEN,entite manquee
+SIDA,DIS,RIEN,entite manquee
+1825,RIEN,TIME,fausse alerte
+1827,RIEN,TIME,fausse alerte
+fin,TIME,RIEN,entite manquee
+des,TIME,RIEN,entite manquee
+temps,TIME,RIEN,entite manquee
+1820,RIEN,TIME,fausse alerte
+1904,TIME,RIEN,entite manquee
+1892,TIME,RIEN,entite manquee
+AN,RIEN,ORG,fausse alerte
+Alger,CEL,LOC,mauvais type
+CM,CEL,LOC,mauvais type
+Arequipa,CEL,LOC,mauvais type
+a,CEL,LOC,mauvais type
+Wolf,CEL,RIEN,entite manquee
+18,CEL,RIEN,entite manquee
+G,CEL,RIEN,entite manquee
+21,CEL,RIEN,entite manquee
+La,CEL,LOC,mauvais type
+Plata,CEL,LOC,mauvais type
+1951,CEL,LOC,mauvais type
+I,CEL,LOC,mauvais type
+PO,CEL,RIEN,entite manquee
+189,CEL,RIEN,entite manquee
+K,CEL,RIEN,entite manquee
+3423,CEL,RIEN,entite manquee
+p,CEL,LOC,mauvais type
+(,CEL,LOC,mauvais type
+Uccle,CEL,LOC,mauvais type
+),CEL,LOC,mauvais type
+1923,CEL,RIEN,entite manquee
+W,CEL,RIEN,entite manquee
+21,CEL,RIEN,entite manquee
+1924,RIEN,TIME,fausse alerte
+Bonn,LOC,LOC,frontiere
+1886,TIME,RIEN,entite manquee
+506,TIME,RIEN,entite manquee
+cigüe,PLANT,RIEN,entite manquee
+1881,TIME,RIEN,entite manquee
+juillet,TIME,RIEN,entite manquee
+2005,TIME,RIEN,entite manquee
+Galium,PLANT,RIEN,entite manquee
+Rotary,ORG,ORG,frontiere
+Club,ORG,ORG,frontiere
+Saint-Pierre,LOC,ORG,mauvais type
+Goldschmidt,RIEN,ORG,fausse alerte
+AG,RIEN,ORG,fausse alerte
+1734,TIME,RIEN,entite manquee
+1981,TIME,RIEN,entite manquee
+automnal,TIME,RIEN,entite manquee
+nuits,RIEN,TIME,fausse alerte
+blanches,RIEN,TIME,fausse alerte
+laitue,RIEN,PLANT,fausse alerte
+1964,RIEN,TIME,fausse alerte
+1999,TIME,RIEN,entite manquee
+2005,TIME,RIEN,entite manquee
+2007,TIME,RIEN,entite manquee
+été,RIEN,TIME,fausse alerte
+automne,RIEN,TIME,fausse alerte
+janvier,TIME,TIME,frontiere
+2003,TIME,TIME,frontiere
+2003,RIEN,TIME,fausse alerte
+fruit,RIEN,FOOD,fausse alerte
+de,RIEN,FOOD,fausse alerte
+table,RIEN,FOOD,fausse alerte
+dessert,RIEN,FOOD,fausse alerte
+département,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+l',LOC,LOC,frontiere
+Ain,LOC,LOC,frontiere
+aéroport,LOC,LOC,frontiere
+international,LOC,LOC,frontiere
+de,LOC,LOC,frontiere
+Cancún,LOC,LOC,frontiere
+fusariose,DIS,RIEN,entite manquee
+oseille,PLANT,RIEN,entite manquee
+1959,TIME,RIEN,entite manquee
+1960,TIME,RIEN,entite manquee
+1995,RIEN,TIME,fausse alerte
+1830,RIEN,TIME,fausse alerte
+2003,RIEN,TIME,fausse alerte
+2002,RIEN,TIME,fausse alerte
+2007,RIEN,TIME,fausse alerte
+1977,RIEN,TIME,fausse alerte
+2001,RIEN,TIME,fausse alerte
+Soyouz,VEHI,INST,mauvais type
+TM-20,VEHI,INST,mauvais type
+Fokker,VEHI,RIEN,entite manquee
+100,VEHI,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1950,TIME,RIEN,entite manquee
+1995,RIEN,TIME,fausse alerte
+661,TIME,RIEN,entite manquee
+484,RIEN,TIME,fausse alerte
+1846,RIEN,TIME,fausse alerte
+UTICA,RIEN,ORG,fausse alerte
+1987,TIME,RIEN,entite manquee
+décembre,RIEN,TIME,fausse alerte
+l’,LOC,LOC,frontiere
+Asie,LOC,LOC,frontiere
+Glebionis,PLANT,ANIM,mauvais type
+Chrysanthemum,PLANT,RIEN,entite manquee
+2002,TIME,RIEN,entite manquee
+Scraping,RIEN,MEDIA,fausse alerte
+province,LOC,LOC,frontiere
+d',LOC,LOC,frontiere
+Albacete,LOC,LOC,frontiere
+1991,TIME,RIEN,entite manquee
+1993,TIME,RIEN,entite manquee
+2005,RIEN,TIME,fausse alerte
+2003,TIME,RIEN,entite manquee
+handicapés,DIS,RIEN,entite manquee
+mentaux,DIS,RIEN,entite manquee
+amputés,RIEN,DIS,fausse alerte
+aveugles,RIEN,DIS,fausse alerte
+1976,RIEN,TIME,fausse alerte
+Kahuta,LOC,LOC,frontiere
+1976,RIEN,TIME,fausse alerte
+1860,RIEN,TIME,fausse alerte
+Rawalpindi,LOC,MEDIA,mauvais type
+1984,RIEN,TIME,fausse alerte
+17,TIME,RIEN,entite manquee
+1794,TIME,RIEN,entite manquee
+Elle,RIEN,MEDIA,fausse alerte
+et,RIEN,MEDIA,fausse alerte
+lui,RIEN,MEDIA,fausse alerte
+1964,TIME,RIEN,entite manquee
+céréale,RIEN,PLANT,fausse alerte
+1949,RIEN,TIME,fausse alerte
+Ibiza-ville,RIEN,LOC,fausse alerte
+1960,TIME,RIEN,entite manquee
+1961,TIME,RIEN,entite manquee
+1963,TIME,RIEN,entite manquee
+années,RIEN,TIME,fausse alerte
+1970,RIEN,TIME,fausse alerte
+années,RIEN,TIME,fausse alerte
+1980,RIEN,TIME,fausse alerte
+1936,RIEN,TIME,fausse alerte
+1960,RIEN,TIME,fausse alerte
+1980,RIEN,TIME,fausse alerte
+1989,RIEN,TIME,fausse alerte
+2009,RIEN,TIME,fausse alerte
+2011,RIEN,TIME,fausse alerte
+1955,TIME,RIEN,entite manquee
+1920,RIEN,TIME,fausse alerte
+ensaïmada,FOOD,RIEN,entite manquee
+rossignol,ANIM,RIEN,entite manquee
+philomèle,ANIM,RIEN,entite manquee
+troglodyte,ANIM,ANIM,frontiere
+mignon,ANIM,ANIM,frontiere
+aliments,FOOD,RIEN,entite manquee
+alimentaire,RIEN,FOOD,fausse alerte
+vinaigre,RIEN,FOOD,fausse alerte
+cannelle,RIEN,PLANT,fausse alerte
+poivre,RIEN,FOOD,fausse alerte
+maniguette,RIEN,PLANT,fausse alerte
+noix,RIEN,PLANT,fausse alerte
+de,RIEN,PLANT,fausse alerte
+muscade,RIEN,PLANT,fausse alerte
+chaînes,FOOD,FOOD,frontiere
+de,FOOD,FOOD,frontiere
+restauration,FOOD,FOOD,frontiere
+rapide,FOOD,FOOD,frontiere
+2005,TIME,RIEN,entite manquee
+2010,TIME,RIEN,entite manquee
+Mediacités,RIEN,MEDIA,fausse alerte
+2005,TIME,RIEN,entite manquee
+saint,PER,MYTH,mauvais type
+Clair,PER,MYTH,mauvais type
+2007,TIME,RIEN,entite manquee
+1962,TIME,RIEN,entite manquee
+1968,TIME,RIEN,entite manquee
+1975,TIME,RIEN,entite manquee
+années,TIME,RIEN,entite manquee
+1960,TIME,RIEN,entite manquee
+foie,RIEN,FOOD,fausse alerte
+gras,RIEN,FOOD,fausse alerte
+médiévale,TIME,RIEN,entite manquee

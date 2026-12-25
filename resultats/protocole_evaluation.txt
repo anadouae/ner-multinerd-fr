@@ -10,7 +10,7 @@ Jeu de test
 - Le test noté contient 17695 phrases et 28344 entités.
 
 Modèles notés
-- V1 : CamemBERT gelé + régression logistique. Fichier pred_v1.json de l'échelle sur tout le train, 13701313 octets. V1 n'a pas été réentraîné.
+- V1 : CamemBERT gelé + régression logistique. Fichier pred_v1_complet.json de l'échelle sur tout le train, 13701313 octets. V1 n'a pas été réentraîné. La note du 25/12/2026 a été rejouée sur ce fichier : micro 0,774.
 - V2 : fine-tuning CamemBERT, checkpoint meilleur_V2, époque 7, F1 validation 0,9166811498487956, sans crf.pt. Prédictions : pred_v2_corrige.json, 13720031 octets.
 - V3 : V2 corrigé + CRF, checkpoint meilleur_V3, époque 5, F1 validation 0,9186924013215094, avec crf.pt. Prédictions : pred_v3_corrige.json, 13719736 octets.
 - Les poids restent sur E:\ner_test_kaggle\modeles. Ils n'ont pas été recopiés.

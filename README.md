@@ -135,31 +135,27 @@ sont dans aucune branche. Aymane reçoit aussi le zip des prédictions.
 | `resultats/pred_v*.json` | environ 13,7 Mo chacun ; échange avec Aymane |
 | `resultats/erreurs_*.csv` | livrables de la phase 6 |
 
-Le fichier à donner à Aymane est un seul zip :
-`A_DONNER_A_AYMANE.zip`, posé sur le Bureau. Il contient `Guide_Aymane.docx`,
-`LISEZMOI.txt`, `aymane.py`, `eval.py`, `controler_iob2.py`, `v1_baseline.py`,
-`v2_finetune.py`, `v3_crf.py`, les trois prédictions de l'échelle sur tout le
-train, et le dossier `data` (`train_fr.jsonl`, `val_fr.jsonl`, `test_fr.jsonl`).
+Le guide d'évaluation du 25/12 est `Guide_Aymane_tout_le_train.docx`.
+Le script d'Aymane est `aymane.py`. Il note V1 inchangé, V2 époque 7 et
+V3 époque 5, avec `pred_v1_complet.json`, `pred_v2_corrige.json` et
+`pred_v3_corrige.json`.
 Aymane envoie ses livrables à Douae par WhatsApp. Douae relit, puis pousse les
 petits fichiers sur GitHub. Les anciens fichiers du dossier `a_partager_drive/`
 sont rangés dans `ancien_ne_pas_envoyer/`. Ils ne s'envoient pas.
 
-### Fichiers de prédiction de l'échelle retenue
+### Fichiers de prédiction retenus
 
-Mesurés sur le poste le 22/12. Ces fichiers ne sont pas dans Git.
+Ces fichiers ne sont pas dans Git.
 
-| Modèle | Fichier d'origine sur Kaggle | Octets | SHA-256 |
+| Modèle | Fichier | Octets | SHA-256 |
 |---|---|---|---|
-| V1 | `pred_v1.json`, recopié `pred_v1_complet.json` | 13 701 313 | `ee4e29ec662378d2f09d6eb0aaabdbf379e724e44754e32cb7e0e7f897e4626e` |
-| V2 | `pred_v2.json`, recopié `pred_v2_complet.json` | 13 717 403 | `0a3eee6650f3607a1cdcc4ad74acd47d783d46892bb95a5793cd6f3e0fe1c5be` |
-| V3 | `pred_v3.json`, recopié `pred_v3_echelle_complet.json` | 13 721 101 | `136ee059759b497fbe153a7ad835cce44a95868496bf5f7949a3e59105f976d3` |
+| V1 | `pred_v1_complet.json` | 13 701 313 | `ee4e29ec662378d2f09d6eb0aaabdbf379e724e44754e32cb7e0e7f897e4626e` |
+| V2 | `pred_v2_corrige.json` | 13 720 031 | `e759eed5c6db24b260a198da382c5e94aa50e91d834e95c2447fa2e8b9f4733e` |
+| V3 | `pred_v3_corrige.json` | 13 719 736 | `60edeeff848d21a3c9092452112aeb354a8fad99768c3e316e5683b54503372b` |
 
-Chacun contient 17 695 phrases. Les journaux sont dans
-`resultats/v1_journal_echelle_complet.txt`,
-`resultats/v2_journal_echelle_complet.txt` et
-`resultats/v3_journal_echelle_complet.txt`. Les mesures rejouées sont dans
-`resultats/eval_v1_echelle_complet.txt`, `eval_v2_echelle_complet.txt`,
-`eval_v3_echelle_complet.txt` et `resultats/iob2_echelle_complet.txt`.
+Chacun contient 17 695 phrases. Les journaux et mesures de l'essai du 22/12
+ont été retirés. La note V1 retenue est celle du 25/12, dans `eval_v1.txt` :
+micro 0,774.
 
 ### Poids déposés le 22/12
 
@@ -229,7 +225,7 @@ la ligne `[gel]`. Les F1 ci-dessous sont ceux du **test**, pas de la validation.
 
 ### Ce que disent les journaux
 
-V1, `resultats/v1_journal_echelle_complet.txt`, lancé le 22/12 à 03:06,
+V1, ancien journal du 22/12 retiré du dépôt, lancé le 22/12 à 03:06,
 `python v1_baseline.py --graine 1 --batch 32 --passes 2 --normaliser standard` :
 alpha retenu **1e-07**, F1 micro de validation **0,762** (le journal écrit aussi
 0,7624 au rechargement de la tête). `[alerte] alpha retenu 1e-07 est le plus
@@ -237,13 +233,13 @@ PETIT de la grille`. `[phase] total de l'essai : 4041.5 s`.
 `pred_v1.json` écrit en 13 701 313 octets. 546 mots rognés passés à `O` dans
 27 phrases.
 
-V2, `resultats/v2_journal_echelle_complet.txt` :
+V2, ancien essai à 3 époques, journal retiré du dépôt :
 `train 140880 phrases, validation 17610 phrases, test non lu`.
 Validation : époque 1 **0,8913**, époque 2 **0,9084**, époque 3 **0,9115**,
 retenue. `[phase] entrainement : 2143.6 s`. Meilleur dossier
 `modeles/v2_complet/meilleur`. `pred_v2.json` écrit en 13 717 403 octets.
 
-V3, `resultats/v3_journal_echelle_complet.txt` :
+V3, ancien essai à 3 époques, journal retiré du dépôt :
 `[depart] transformeur repris depuis modeles/v2_complet/meilleur`.
 `[legalite] 435 transitions interdites sur 961 et 15 debuts interdits`.
 Pertes CRF 0,4579 → 0,3354 → 0,2601. Validation 0,9164 → 0,9189 → **0,9194**,
@@ -305,7 +301,7 @@ Familles d'erreurs, une ligne = un mot :
 
 ### Transitions IOB2
 
-`python controler_iob2.py`, sortie dans `resultats/iob2_echelle_complet.txt`.
+`python controler_iob2.py`. La sortie de l'ancien essai à 3 époques a été retirée.
 Gold : 0 dans les trois fichiers.
 
 | Fichier | Transitions invalides | Phrases touchées | Verdict |
@@ -442,7 +438,7 @@ Preuves : `resultats/eval_v2_corrige.txt`, `resultats/eval_v3_corrige.txt`,
 | V2 | 7 | 0,9167 | 0,916 | 0,910 | **0,913** | 0,748 |
 | V3 | 5 | 0,9187 | 0,914 | 0,909 | **0,912** | 0,741 |
 
-V1 reste à 0,774 en F1 micro de test. Ce chiffre n'a pas été recalculé le 25/12.
+V1 reste à 0,774 en F1 micro de test. Ce chiffre a été rejoué le 25/12 sur `pred_v1_complet.json`.
 
 | Fichier | Transitions IOB2 invalides | Verdict |
 |---|---|---|
@@ -465,9 +461,9 @@ prédiction : `predire_test_corrige.py`, puis `eval.py`. Les anciens
 ## Ce qu'Aymane mesure
 
 La note du test corrigé se recalcule avec `eval.py` sur
-`pred_v2_corrige.json` et `pred_v3_corrige.json`. Les nombres ci-dessus
-viennent de cette mesure du 25/12/2026. Les notes du 22/12 restent plus bas,
-comme ancien essai non retenu.
+`pred_v1_complet.json`, `pred_v2_corrige.json` et `pred_v3_corrige.json`.
+Les nombres ci-dessus viennent de cette mesure du 25/12/2026. Les notes
+du 22/12 restent plus bas, comme ancien essai non retenu.
 
 ## Limites connues
 

@@ -1,3 +1,0 @@
-[materiel] cpu fp16=False batch=2 accum=2 effectif=4 lr=3e-05 graine=1
-[memoire] 110.6 M parametres : 0.44 Go de poids + 0.44 Go de gradients + 0.89 Go d'etat AdamW = 1.77 Go, plus les activations de 2 phrases x 128 sous-mots
-[donnees] train 4 phrases, validation 4 phrases, test non lu
