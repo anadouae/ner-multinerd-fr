@@ -296,3 +296,8 @@ Effet : les mesures du 25/12, le code, l'API, Docker et les tests restent en pla
 Quoi : suppression de `resultats/eval_v1_echelle_complet.txt` (cree le 22/12/2026 13:46:44) et `resultats/v1_journal_echelle_complet.txt` (cree le 22/12/2026 13:47:55).
 Pourquoi : le demandeur ne veut plus aucune trace de l'ancienne version, meme pour V1.
 Effet : la note V1 retenue reste `eval_v1.txt` du 25/12, micro 0,774. Le code `v1_baseline.py` est conserve.
+
+## 2026-12-25 — Restauration de pred_v1_complet.json
+Quoi : `resultats/pred_v1_complet.json` a ete remis dans le depot. Git ne l'avait jamais suivi, car `.gitignore` ignore `resultats/pred_v*.json`. La copie restauree vient de `E:\ner_preuves_echelle_complet\fichiers\pred_v1_complet.json` : 13 701 313 octets, SHA-256 `ee4e29ec662378d2f09d6eb0aaabdbf379e724e44754e32cb7e0e7f897e4626e`. La meme empreinte est dans `E:\aymane_eval_corrige\resultats\pred_v1.json`.
+Pourquoi : ce fichier date du 22/12, mais c'est la source des mesures V1 du 25/12, micro 0,774.
+Effet : `.gitignore` garde l'exception `!resultats/pred_v1_complet.json`. Les autres `pred_v*.json` restent hors Git.

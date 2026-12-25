@@ -18,5 +18,6 @@ a_envoyer_github/
 a_envoyer_github_2/
 a_partager_drive/
 resultats/pred_v*.json
+!resultats/pred_v1_complet.json
 resultats/erreurs_*.csv
 Fiche_taches_Membre2_Aymane.*
