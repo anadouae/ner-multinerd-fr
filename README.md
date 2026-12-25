@@ -153,12 +153,10 @@ Ces fichiers ne sont pas dans Git.
 | V2 | `pred_v2_corrige.json` | 13 720 031 | `e759eed5c6db24b260a198da382c5e94aa50e91d834e95c2447fa2e8b9f4733e` |
 | V3 | `pred_v3_corrige.json` | 13 719 736 | `60edeeff848d21a3c9092452112aeb354a8fad99768c3e316e5683b54503372b` |
 
-Chacun contient 17 695 phrases. Les journaux sont dans
-`resultats/v1_journal_echelle_complet.txt`,
-`resultats/v2_journal_echelle_complet.txt` et
-`resultats/v3_journal_echelle_complet.txt`. Les mesures rejouées sont dans
-`resultats/eval_v1_echelle_complet.txt`, `eval_v2_echelle_complet.txt`,
-`eval_v3_echelle_complet.txt` et `resultats/iob2_echelle_complet.txt`.
+Chacun contient 17 695 phrases. Le journal V1 de cet essai reste dans
+`resultats/v1_journal_echelle_complet.txt`. Les journaux et mesures V2/V3
+de l'essai à 3 époques ont été retirés : ce n'est plus le résultat retenu.
+La note V1 rejouée reste dans `resultats/eval_v1_echelle_complet.txt`.
 
 ### Poids déposés le 22/12
 
@@ -236,13 +234,13 @@ PETIT de la grille`. `[phase] total de l'essai : 4041.5 s`.
 `pred_v1.json` écrit en 13 701 313 octets. 546 mots rognés passés à `O` dans
 27 phrases.
 
-V2, `resultats/v2_journal_echelle_complet.txt` :
+V2, ancien essai à 3 époques, journal retiré du dépôt :
 `train 140880 phrases, validation 17610 phrases, test non lu`.
 Validation : époque 1 **0,8913**, époque 2 **0,9084**, époque 3 **0,9115**,
 retenue. `[phase] entrainement : 2143.6 s`. Meilleur dossier
 `modeles/v2_complet/meilleur`. `pred_v2.json` écrit en 13 717 403 octets.
 
-V3, `resultats/v3_journal_echelle_complet.txt` :
+V3, ancien essai à 3 époques, journal retiré du dépôt :
 `[depart] transformeur repris depuis modeles/v2_complet/meilleur`.
 `[legalite] 435 transitions interdites sur 961 et 15 debuts interdits`.
 Pertes CRF 0,4579 → 0,3354 → 0,2601. Validation 0,9164 → 0,9189 → **0,9194**,
@@ -304,7 +302,7 @@ Familles d'erreurs, une ligne = un mot :
 
 ### Transitions IOB2
 
-`python controler_iob2.py`, sortie dans `resultats/iob2_echelle_complet.txt`.
+`python controler_iob2.py`. La sortie de l'ancien essai à 3 époques a été retirée.
 Gold : 0 dans les trois fichiers.
 
 | Fichier | Transitions invalides | Phrases touchées | Verdict |

@@ -286,3 +286,8 @@ Effet : le lancement Docker demande `NER_POIDS`. Le dépôt Hugging Face public 
 Quoi : `resultats/protocole_evaluation.txt` citait `pred_v1.json` pour V1, alors que la note du 25/12 a été rejouée sur `pred_v1_complet.json` (13 701 313 o, micro 0,774). Le README disait aussi que V1 n'avait pas été recalculé le 25/12.
 Pourquoi : l'audit des tâches d'Aymane exige le nom du fichier réellement noté. `pred_v1.json` est l'ancien fichier à 20 000 phrases, micro 0,762.
 Effet : le protocole, le README et cette page nomment `pred_v1_complet.json`. Les scores V2 0,913 et V3 0,912 ne changent pas.
+
+## 2026-12-25 — Retrait des traces V2/V3 de l'essai a 3 epoques
+Quoi : suppression de `resultats/eval_v2_echelle_complet.txt`, `eval_v3_echelle_complet.txt`, `v2_journal_echelle_complet.txt`, `v3_journal_echelle_complet.txt`, `iob2_echelle_complet.txt`, `erreurs_v2_echelle_complet.csv` et `erreurs_v3_echelle_complet.csv`. Aucun fichier nomme `echec` n'existait. Les notes 0,906 et 0,914 etaient celles de l'ancien essai.
+Pourquoi : ces fichiers gardaient les scores de l'ancienne version a 3 epoques. Le resultat retenu est celui du 25/12.
+Effet : V1 est conserve, y compris `eval_v1_echelle_complet.txt`. Les mesures du 25/12, le code, l'API, Docker et les tests restent en place.
