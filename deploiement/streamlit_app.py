@@ -116,25 +116,27 @@ def page():
         footer { visibility: hidden; }
         .stDeployButton { display: none; }
         [class*="st-key-exemple_"] button {
-          background: #eaf2fb;
-          border: 1px solid #cddff0;
+          background: #eceff3;
+          border: none;
           box-shadow: none;
-          color: #2b5f96;
-          font-weight: 500;
-          padding: 3px 9px;
+          border-radius: 999px;
+          color: #5f6b7a;
+          font-weight: 400;
+          padding: 6px 15px;
           min-height: 0;
-          line-height: 1.35;
-          text-align: left;
+          line-height: 1.3;
+          width: auto;
         }
         [class*="st-key-exemple_"] button p {
-          font-size: 0.8rem;
-          color: #2b5f96;
+          font-size: 0.82rem;
+          color: #5f6b7a;
+          font-weight: 400;
           margin: 0;
         }
         [class*="st-key-exemple_"] button:hover,
         [class*="st-key-exemple_"] button:focus {
-          background: #dcebf8;
-          border-color: #9dc4ea;
+          background: #e0e6ed;
+          color: #37465a;
         }
         </style>
         """,
@@ -150,17 +152,18 @@ def page():
     with onglet1:
         texte = st.text_area("Texte", height=96, key="texte_extraction")
         st.caption("Exemples prêts. Un clic remplit le texte et lance l'analyse.")
-        colonnes = st.columns(2)
-        for index, (phrase, attendu) in enumerate(PHRASES_VITESSE):
-            with colonnes[index % 2]:
-                st.button(
-                    phrase,
-                    key=f"exemple_{index}",
-                    help=f"Attendu : {attendu}",
-                    on_click=lancer_exemple,
-                    args=(phrase,),
-                    use_container_width=True,
-                )
+        for depart in range(0, len(PHRASES_VITESSE), 4):
+            rang = PHRASES_VITESSE[depart:depart + 4]
+            colonnes = st.columns(4)
+            for position, (phrase, attendu) in enumerate(rang):
+                with colonnes[position]:
+                    st.button(
+                        phrase,
+                        key=f"exemple_{depart + position}",
+                        help=f"Attendu : {attendu}",
+                        on_click=lancer_exemple,
+                        args=(phrase,),
+                    )
         auto = st.session_state.pop("lancer_extraction", False)
         if st.button("Analyser", type="primary") or auto:
             debut = time.perf_counter()
