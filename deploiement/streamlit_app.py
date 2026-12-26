@@ -132,19 +132,21 @@ def page():
                 st.markdown("**Entités détectées**")
                 st.html(html_surlignage(texte_vu, resultat["entites"]))
                 st.caption(note_analyse(resultat))
-                st.html(
-                    tableau_colore(
-                        [
-                            {
-                                "entite": ligne[0],
-                                "type": ligne[1],
-                                "debut": ligne[2],
-                                "fin": ligne[3],
-                            }
-                            for ligne in tableau(resultat["entites"])
-                        ]
+                if resultat["entites"]:
+                    # tableau_colore([]) renvoie "" et st.html refuse un corps vide.
+                    st.html(
+                        tableau_colore(
+                            [
+                                {
+                                    "entite": ligne[0],
+                                    "type": ligne[1],
+                                    "debut": ligne[2],
+                                    "fin": ligne[3],
+                                }
+                                for ligne in tableau(resultat["entites"])
+                            ]
+                        )
                     )
-                )
                 import csv
                 import io
 
