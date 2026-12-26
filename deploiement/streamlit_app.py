@@ -46,6 +46,22 @@ from deploiement.journal import journaliser  # noqa: E402
 
 DEPOT_HF_V3 = "douaeelassal/ner-multinerd-fr-v3"
 
+# Sorties mesurées le 26/12 sur le V3 retenu (époque 5), chargement CPU local.
+PHRASES_VITESSE = (
+    ("Marie Curie est née à Varsovie en 1867.", "PER + LOC + TIME"),
+    ("Victor Hugo est né en 1802 à Besançon.", "PER + TIME + LOC"),
+    ("Nadia Benali est née en 2004 à Rabat.", "PER + TIME + LOC"),
+    ("Il rencontre Richard Nixon en 1972 à la Maison-Blanche.", "phrase du corpus, 3 entités"),
+    ("Le Hamas prend le contrôle de la bande de Gaza.", "phrase du corpus, 2 entités"),
+    ("Leila est née en 2004.", "une seule entité : la limite des prénoms rares"),
+    ("le 3 décembre 1985", "aucune entité : le corpus n'étiquette pas les dates complètes"),
+)
+
+
+def lancer_exemple(phrase):
+    st.session_state["texte_extraction"] = phrase
+    st.session_state["lancer_extraction"] = True
+
 
 def dossier_poids():
     """Telecharge le V3 public au demarrage. NER_POIDS reste un dossier local optionnel."""
@@ -112,7 +128,20 @@ def page():
 
     with onglet1:
         texte = st.text_area("Texte", height=140, key="texte_extraction")
-        if st.button("Analyser", type="primary"):
+        st.caption("Exemples prêts. Un clic remplit le texte et lance l'analyse.")
+        colonnes = st.columns(2)
+        for index, (phrase, attendu) in enumerate(PHRASES_VITESSE):
+            with colonnes[index % 2]:
+                st.button(
+                    phrase,
+                    key=f"exemple_{index}",
+                    help=f"Attendu : {attendu}",
+                    on_click=lancer_exemple,
+                    args=(phrase,),
+                    use_container_width=True,
+                )
+        auto = st.session_state.pop("lancer_extraction", False)
+        if st.button("Analyser", type="primary") or auto:
             debut = time.perf_counter()
             resultat = analyser(texte, poids, "v3")
             duree = int((time.perf_counter() - debut) * 1000)
