@@ -42,6 +42,7 @@ from app import (  # noqa: E402
     tableau,
     tableau_colore,
 )
+from deploiement.fond import CSS_FOND, html_fond  # noqa: E402
 from deploiement.journal import journaliser  # noqa: E402
 
 DEPOT_HF_V3 = "douaeelassal/ner-multinerd-fr-v3"
@@ -57,10 +58,126 @@ PHRASES_VITESSE = (
     ("le 3 décembre 1985", "aucune entité : le corpus n'étiquette pas les dates complètes"),
 )
 
+# Huit phrases du corpus qui, ensemble, couvert les 15 categories. Le libelle de
+# la pastille donne les types reellement sortis par le V3, mesure le 26/12.
+PHRASES_TYPES = (
+    (
+        "C’est en 1946 qu’Orson Welles, désirant faire la connaissance de Raimu, "
+        "vient à Toulon, ville natale du célèbre acteur provençal.",
+        "BIO + LOC + PER + TIME",
+    ),
+    (
+        'Son hymne national est "La Marseillaise", chant patriotique hérité de '
+        "la Révolution française.",
+        "EVE + MEDIA",
+    ),
+    (
+        "Déesse guerrière personnifiant la puissance destructrice du Soleil, "
+        "elle est l’instrument de la vengeance de Rê.",
+        "CEL + MYTH",
+    ),
+    (
+        "En 1587 - 1588, une épidémie de peste éclate dans le Morvan.",
+        "DIS + LOC + TIME",
+    ),
+    (
+        "Même les fidèles clients du 747 comme Qantas, Virgin Atlantic ou "
+        "Singapore Airlines ont acquis des A 380.",
+        "ORG + VEHI",
+    ),
+    (
+        "Traditionnellement, il s’agissait d’un œuf de poule cuit dur coloré.",
+        "ANIM + FOOD",
+    ),
+    (
+        "L’agriculture fournit du blé et du lin, d’après Pline l’Ancien.",
+        "PER + PLANT",
+    ),
+    (
+        "Dans les années 1980, HP sort de nouveaux disques, plus performants, "
+        "les HP-7933 et HP-7935 à pack amovible.",
+        "INST + ORG",
+    ),
+)
+
 
 def lancer_exemple(phrase):
     st.session_state["texte_extraction"] = phrase
     st.session_state["lancer_extraction"] = True
+
+
+def lancer_exemple_json(phrase):
+    st.session_state["texte_json"] = phrase
+    st.session_state["lancer_json"] = True
+
+
+def pastilles(paires, prefixe, callback, libelle_est_un_type=False):
+    """Rangees de 4 pastilles. Une phrase du corpus est inseree au clic.
+
+    Avec libelle_est_un_type, le bouton affiche les types sortis par le V3 et
+    la phrase complete apparait a la souris ; sinon c'est l'inverse.
+    """
+    for depart in range(0, len(paires), 4):
+        rang = paires[depart:depart + 4]
+        colonnes = st.columns(4)
+        for position, (phrase, info) in enumerate(rang):
+            with colonnes[position]:
+                st.button(
+                    info if libelle_est_un_type else phrase,
+                    key=f"{prefixe}{depart + position}",
+                    help=phrase if libelle_est_un_type else f"Attendu : {info}",
+                    on_click=callback,
+                    args=(phrase,),
+                )
+
+
+ARTICLES = tuple(sorted((RACINE / "articles").glob("article_*.txt")))
+
+
+def lire_articles():
+    """Les trois articles fournis, au format de lire_documents."""
+    return [
+        {
+            "nom": chemin.name,
+            "texte": chemin.read_text(encoding="utf-8"),
+            "encodage": "utf-8",
+        }
+        for chemin in ARTICLES
+    ], []
+
+
+@st.dialog("Contenu du fichier", width="large")
+def montrer(documents, messages):
+    for message in messages:
+        st.caption(message)
+    for document in documents:
+        st.markdown(f"**{document['nom']}** · {len(document['texte'])} caractères")
+        st.text(document["texte"][:1800])
+
+
+@st.dialog("Export JSON", width="large")
+def montrer_json(brut):
+    st.code(brut, language="json")
+
+
+def apercu_televerse(position, cle):
+    fichiers = st.session_state.get(cle) or []
+    if position >= len(fichiers):
+        return
+    documents, messages = lire_documents(sauver_uploads([fichiers[position]]))
+    montrer(documents, messages or ["Aucun texte lisible dans ce fichier."])
+
+
+def apercu_article(position):
+    documents, _ = lire_articles()
+    if position < len(documents):
+        montrer(documents[position:position + 1], [])
+
+
+def apercu_json():
+    paquet = st.session_state.get("json")
+    if paquet and not paquet["vide"]:
+        montrer_json(paquet["brut"])
 
 
 def dossier_poids():
@@ -142,6 +259,8 @@ def page():
         """,
         unsafe_allow_html=True,
     )
+    st.markdown("<style>" + CSS_FOND + "</style>", unsafe_allow_html=True)
+    st.html(html_fond())
     st.markdown(entete_html(), unsafe_allow_html=True)
 
     poids = preparer()
@@ -152,18 +271,13 @@ def page():
     with onglet1:
         texte = st.text_area("Texte", height=96, key="texte_extraction")
         st.caption("Exemples prêts. Un clic remplit le texte et lance l'analyse.")
-        for depart in range(0, len(PHRASES_VITESSE), 4):
-            rang = PHRASES_VITESSE[depart:depart + 4]
-            colonnes = st.columns(4)
-            for position, (phrase, attendu) in enumerate(rang):
-                with colonnes[position]:
-                    st.button(
-                        phrase,
-                        key=f"exemple_{depart + position}",
-                        help=f"Attendu : {attendu}",
-                        on_click=lancer_exemple,
-                        args=(phrase,),
-                    )
+        pastilles(PHRASES_VITESSE, "exemple_", lancer_exemple)
+        st.caption(
+            "Les 15 catégories. Chaque pastille est une phrase du corpus où le "
+            "V3 sort vraiment les types affichés ; la phrase complète apparait "
+            "en survolant."
+        )
+        pastilles(PHRASES_TYPES, "exemple_types_", lancer_exemple, True)
         auto = st.session_state.pop("lancer_extraction", False)
         if st.button("Analyser", type="primary") or auto:
             debut = time.perf_counter()
@@ -249,9 +363,37 @@ def page():
             accept_multiple_files=True,
             key="fichiers_recherche",
         )
+        fournir = st.checkbox(
+            "Utiliser les articles fournis, sans rien téléverser",
+            key="articles_recherche",
+            disabled=bool(fichiers),
+        )
+        if fichiers:
+            for position, colonne in enumerate(st.columns(len(fichiers))):
+                with colonne:
+                    st.caption(fichiers[position].name)
+                    st.button(
+                        "Aperçu",
+                        key=f"apercu_recherche_{position}",
+                        on_click=apercu_televerse,
+                        args=(position, "fichiers_recherche"),
+                    )
+        elif fournir:
+            for position, colonne in enumerate(st.columns(len(ARTICLES))):
+                with colonne:
+                    st.caption(ARTICLES[position].name)
+                    st.button(
+                        "Aperçu",
+                        key=f"apercu_article_{position}",
+                        on_click=apercu_article,
+                        args=(position,),
+                    )
         if st.button("Voir les entités"):
             debut = time.perf_counter()
-            documents, messages = lire_documents(sauver_uploads(fichiers))
+            if fournir:
+                documents, messages = lire_articles()
+            else:
+                documents, messages = lire_documents(sauver_uploads(fichiers))
             if not documents:
                 st.session_state.pop("lignes_par_type", None)
                 st.session_state.pop("comptes_types", None)
@@ -318,9 +460,37 @@ def page():
             accept_multiple_files=True,
             key="fichiers_veille",
         )
+        fournir_veille = st.checkbox(
+            "Utiliser les articles fournis, sans rien téléverser",
+            key="articles_veille",
+            disabled=bool(fichiers),
+        )
+        if fichiers:
+            for position, colonne in enumerate(st.columns(len(fichiers))):
+                with colonne:
+                    st.caption(fichiers[position].name)
+                    st.button(
+                        "Aperçu",
+                        key=f"apercu_veille_{position}",
+                        on_click=apercu_televerse,
+                        args=(position, "fichiers_veille"),
+                    )
+        elif fournir_veille:
+            for position, colonne in enumerate(st.columns(len(ARTICLES))):
+                with colonne:
+                    st.caption(ARTICLES[position].name)
+                    st.button(
+                        "Aperçu",
+                        key=f"apercu_article_veille_{position}",
+                        on_click=apercu_article,
+                        args=(position,),
+                    )
         if st.button("Compter"):
             debut = time.perf_counter()
-            documents, messages = lire_documents(sauver_uploads(fichiers))
+            if fournir_veille:
+                documents, messages = lire_articles()
+            else:
+                documents, messages = lire_documents(sauver_uploads(fichiers))
             if not documents:
                 st.session_state["comptage"] = {
                     "message": messages[0] if messages else "Aucun fichier n'est chargé.",
@@ -359,7 +529,11 @@ def page():
     with onglet4:
         st.write(TEXTE_JSON)
         texte = st.text_area("Texte", height=96, key="texte_json")
-        if st.button("Exporter JSON"):
+        st.caption("Exemples prêts. Un clic remplit le texte et lance l'export.")
+        pastilles(PHRASES_VITESSE, "exemple_json_", lancer_exemple_json)
+        pastilles(PHRASES_TYPES, "exemple_json_types_", lancer_exemple_json, True)
+        auto_json = st.session_state.pop("lancer_json", False)
+        if st.button("Exporter JSON", type="primary") or auto_json:
             debut = time.perf_counter()
             resultat = analyser(texte or "", poids, "v3")
             duree = int((time.perf_counter() - debut) * 1000)
@@ -383,6 +557,11 @@ def page():
                 st.write(paquet["message"])
             else:
                 st.html(html_json(paquet["brut"]))
+                st.button(
+                    "Aperçu en popup",
+                    key="apercu_json",
+                    on_click=apercu_json,
+                )
                 st.download_button(
                     "Télécharger le JSON",
                     data=paquet["brut"].encode("utf-8"),
