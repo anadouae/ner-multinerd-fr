@@ -154,8 +154,9 @@ Ces fichiers ne sont pas dans Git.
 | V3 | `pred_v3_corrige.json` | 13 719 736 | `60edeeff848d21a3c9092452112aeb354a8fad99768c3e316e5683b54503372b` |
 
 Chacun contient 17 695 phrases. Les journaux et mesures de l'essai du 22/12
-ont été retirés. La note V1 retenue est celle du 25/12, dans `eval_v1.txt` :
-micro 0,774.
+ont été retirés. La note V1 retenue est celle du 25/12, mesurée dans
+`resultats/eval_v1.txt` : précision 0,802, rappel 0,749, F1 micro **0,774**
+sur 28 344 entités, F1 macro 0,479.
 
 ### Poids déposés le 22/12
 
@@ -354,6 +355,23 @@ l'échelle du 22/12 : V1 et V2 n'avaient pas vu le même volume, et V3 ne
 partait pas du V2 à 140 880 phrases. Le tableau type par type de cet essai
 n'est pas recopié ici : il décrit l'essai du 21/12, pas l'échelle retenue.
 
+## Rapport écrit
+
+Le rapport est dans `rapport/` : `rapport_NER.tex` (source unique, 568 lignes),
+`img/` (12 images) et `rapport_NER.pdf` (25 pages, compilé depuis cette source).
+Il se recharge avec XeLaTeX, trois passages, depuis le dossier `rapport/` :
+
+```bash
+cd rapport
+xelatex rapport_NER.tex
+xelatex rapport_NER.tex
+xelatex rapport_NER.tex
+```
+
+La rédaction continue jusqu'au 04/01/2027 : l'état poussé ici est celui du
+26/12/2026. Chaque nombre cité dans le rapport se relit dans un fichier de
+`resultats/` (table de correspondance dans `rapport/LISEZ-MOI.md`).
+
 ## Démo
 
 **Une seule commande, sans rien télécharger soi-même** — les poids V3 sont publics
@@ -452,16 +470,17 @@ L'ancien contrôle 4 phrases sur 8 du 21/12 portait sur les poids V3 à
 ## Résultat corrigé du 25/12
 
 Sélection sur la validation, puis test une seule fois.
-Preuves : `resultats/eval_v2_corrige.txt`, `resultats/eval_v3_corrige.txt`,
-`resultats/iob2_corrige.txt`, `resultats/v2_metriques.json`,
-`resultats/v3_metriques.json`.
+Preuves : `resultats/eval_v1.txt`, `resultats/eval_v2_corrige.txt`,
+`resultats/eval_v3_corrige.txt`, `resultats/iob2_corrige.txt`,
+`resultats/v2_metriques.json`, `resultats/v3_metriques.json`.
 
 | Modèle | Époque retenue | F1 validation | Précision test | Rappel test | F1 micro test | F1 macro test |
 |---|---|---|---|---|---|---|
 | V2 | 7 | 0,9167 | 0,916 | 0,910 | **0,913** | 0,748 |
 | V3 | 5 | 0,9187 | 0,914 | 0,909 | **0,912** | 0,741 |
 
-V1 reste à 0,774 en F1 micro de test. Ce chiffre a été rejoué le 25/12 sur `pred_v1_complet.json`.
+V1 reste à 0,774 en F1 micro de test. Ce chiffre a été rejoué le 25/12 sur
+`pred_v1_complet.json`, sortie écrite dans `resultats/eval_v1.txt`.
 
 | Fichier | Transitions IOB2 invalides | Verdict |
 |---|---|---|

@@ -1,0 +1,568 @@
+% Compiler avec XeLaTeX (deux ou trois passes)
+\documentclass[11pt]{article}
+\usepackage{fontspec,graphicx,xcolor,array,longtable,float,caption,needspace,enumitem,tabularx}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{lmmono10-regular.otf}[Scale=0.95]
+\newfontfamily\coverfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf]
+\definecolor{navy}{RGB}{12,28,78}
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Tableau}
+\captionsetup{font=small,labelfont=bf,labelsep=colon}
+\setlength{\parindent}{15pt}\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.25}
+\def\u#1{{\scriptsize\ttfamily #1}}
+\begin{document}
+\begin{titlepage}\coverfont\parindent0pt
+
+\begin{center}
+\includegraphics[width=5cm]{img/logo.png}\par\vspace{10mm}
+{\large\bfseries UNIVERSITÉ ABDELMALEK ESSAÂDI}\par\vspace{2mm}
+École Nationale des Sciences Appliquées de Tétouan\par\vfill
+\rule{\linewidth}{0.8pt}\par\vspace{2mm}
+{\color{navy}\LARGE\bfseries Projet de fin de module\\[2mm] Deep Learning}\par\vspace{3mm}
+Traitement automatique du langage naturel (NLP)\par\vspace{8mm}
+{\color{navy}\LARGE\bfseries Reconnaissance d’entités nommées\\[2mm] en français}\par\vspace{7mm}
+\par\vspace{5mm}
+\rule{\linewidth}{0.8pt}\par\vspace{7mm}
+\renewcommand{\arraystretch}{1.5}\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3cm} X@{}}
+Réalisé par & \textbullet\ Douae EL ASSAL\\
+ & \textbullet\ Aymane EL OUAZZANI TOUHAMI\\
+Encadré par & Pr. EL YOUNOUSSI\\
+Module & Deep Learning\\
+Filière & 3\textsuperscript{e} année du cycle d’ingénieur, Génie Informatique\\
+Dépôt Git & \url{https://github.com/anadouae/ner-multinerd-fr}\\
+Modèle livré & \url{https://huggingface.co/douaeelassal/ner-multinerd-fr-v3}\\
+Démonstration & \url{https://ner-multinerd-fr-douaeelassal-aymaneelouazzanitouhami.streamlit.app/}\\
+Image Docker & \url{https://hub.docker.com/r/anadouae1/ner-multinerd-fr}\\
+\end{tabularx}\par\vfill
+{\large\bfseries Année universitaire : 2026–2027}\par
+\end{center}
+\end{titlepage}
+\section*{Résumé}\addcontentsline{toc}{section}{Résumé}
+Ce rapport présente un système de reconnaissance d’entités nommées en français, capable de repérer et de classer quinze types d’entités dans un texte. Il s’appuie sur le sous-ensemble français du corpus MultiNERD. Trois systèmes sont comparés sur le même découpage : une baseline où CamemBERT, gelé, alimente une régression logistique (V1), un fine-tuning complet de CamemBERT (V2) et ce même modèle enrichi d’un champ aléatoire conditionnel (CRF) qui interdit les transitions IOB2 invalides (V3). Sur le test, le F1 micro atteint 0,774 pour V1, 0,913 pour V2 et 0,912 pour V3. V3 est le seul à ne produire aucune transition invalide, contre 207 pour V2 et 3 138 pour V1. Le modèle est mis à disposition à travers une démonstration publique, une API REST et une image Docker.
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+\subsection{Contexte}
+La reconnaissance d’entités nommées (NER) consiste à repérer dans un texte les segments désignant une personne, un lieu, une organisation, une date ou une autre catégorie prédéfinie, puis à leur attribuer un type. Les modèles de langue pré-entraînés, affinés sur un corpus annoté, constituent aujourd’hui une approche de référence pour cette tâche.
+
+Le français dispose de moins de ressources que l’anglais. MultiNERD [1] contribue à combler ce manque en proposant quinze types d’entités et dix langues, dont le français. CamemBERT [2], pré-entraîné sur des textes français, fournit un socle adapté à ce projet.
+
+\subsection{Problématique}
+L’indexation, la recherche d’information et l’anonymisation exigent de repérer les entités présentes dans un texte. En français, il faut délimiter chacune d’elles et l’associer à l’une de quinze catégories très inégalement représentées. Or, une bonne performance globale ne garantit pas la cohérence des étiquettes prédites.
+
+\noindent\textbf{Question centrale :} \textit{Qu’apportent l’affinement de CamemBERT, puis l’ajout d’un CRF contraint, à la qualité de la reconnaissance et à la cohérence des étiquettes ?}
+
+\subsection{Objectifs}
+Ce projet poursuit quatre objectifs :
+\begin{itemize}
+\item \textbf{Explorer et préparer} le sous-ensemble français de MultiNERD.
+\item \textbf{Comparer} trois approches : CamemBERT gelé avec régression logistique (\textbf{V1}), CamemBERT affiné (\textbf{V2}) et CamemBERT affiné avec CRF contraint (\textbf{V3}).
+\item \textbf{Évaluer} la performance, la cohérence des étiquettes et les erreurs de chaque approche.
+\item \textbf{Déployer} le modèle retenu sous une forme accessible et reproductible.
+\end{itemize}
+
+\section{Données}
+\subsection{Source, langue et licence}
+Le jeu utilisé est MultiNERD [1], restreint au français. Les trois fichiers sont lus depuis une révision figée du dépôt \texttt{Babelscape/\allowbreak{}multinerd}, dont l’identifiant est \texttt{2814b78e7af4b5a1f1886fe7ad49632de4d9dd25}. Figer la révision évite que deux machines téléchargent deux versions différentes du même fichier : l’adresse \texttt{main} peut bouger, une révision figée reste inchangée. La langue est le français. Les textes viennent de Wikipédia et de Wikinews, ce qui explique le mélange d’écritures encyclopédique et factuelle courte. La licence du corpus est CC BY-NC-SA 4.0 : usage non commercial, crédit obligatoire, partage à l’identique. Le modèle publié reprend cette licence.
+
+Un point de licence et d’éthique est à poser dès le départ : la fiche du jeu déclare les annotations comme \textit{machine-generated}. Il s’agit donc d’annotations automatiques (silver standard) et non d’annotations humaines. Toute note obtenue est mesurée contre cette référence, ce qui borne ce que le chiffre peut affirmer.
+
+\subsection{Intégrité des fichiers vérifiée par empreinte}
+Les trois paquets ont été hachés en SHA-256 sur disque, et leurs tailles relevées, par le script \texttt{verifier\_\allowbreak{}corpus.\allowbreak{}py} (sortie \texttt{resultats/\allowbreak{}integrite\_\allowbreak{}corpus.\allowbreak{}txt}). Le tableau 1 répond à une question simple : est-ce bien le même corpus des deux côtés de l’équipe, et sur Kaggle ?
+
+\Needspace{9\baselineskip}{\small\begin{longtable}{|l|c|c|}\caption{Empreintes des trois fichiers source de la révision 2814b78e.}\\
+\hline
+\textbf{Paquet} & \textbf{Octets} & \textbf{SHA-256 (32 premiers caractères)} \\ \hline\endhead
+\texttt{train/\allowbreak{}train\_\allowbreak{}fr.\allowbreak{}jsonl} & 46 227 488 & \texttt{03b32c35330bd2111071325145c06907} \\ \hline
+\texttt{val/\allowbreak{}val\_\allowbreak{}fr.\allowbreak{}jsonl} & 6 245 436 & \texttt{45bdb9a7c46b13727a4160829a3964fb} \\ \hline
+\texttt{test/\allowbreak{}test\_\allowbreak{}fr.\allowbreak{}jsonl} & 6 283 198 & \texttt{88b4fdac9a22cb369c559fd6cfe04b90} \\ \hline
+\end{longtable}}
+\subsection{Étiquettes et schéma IOB2}
+Chaque phrase est déjà découpée en mots. Chaque mot porte un entier de 0 à 30. L’ordre des étiquettes suit la carte du jeu : \texttt{O}, puis les paires \texttt{B-\allowbreak{}} et \texttt{I-\allowbreak{}} des quinze types, dans l’ordre PER, ORG, LOC, ANIM, BIO, CEL, DIS, EVE, FOOD, INST, MEDIA, MYTH, PLANT, TIME, VEHI. Un autre ordre déplacerait silencieusement les étiquettes sans lever d’erreur : le script \texttt{labels.\allowbreak{}py} vérifie cette correspondance, et l’alignement mot /étiquette est recontrôlé sur 20 phrases tirées au hasard, qui redonnent 20/20 étiquettes identiques (journal \texttt{troncatures.\allowbreak{}txt}).
+
+Le schéma est IOB2 [4, 6] : \texttt{B-\allowbreak{}X} ouvre une entité de type X, \texttt{I-\allowbreak{}X} la prolonge, \texttt{O} n’appartient à aucune entité. Trois transitions sont interdites par construction : \texttt{I-\allowbreak{}X} en tête de chaîne, \texttt{I-\allowbreak{}X} après \texttt{O}, et \texttt{I-\allowbreak{}X} après \texttt{B-\allowbreak{}Y} ou \texttt{I-\allowbreak{}Y} avec X différent de Y.
+
+\subsection{Taille et découpage}
+Le découpage entraînement / validation / test est celui fourni par le corpus. Il est fixé avant les expériences, et jamais recomposé. Les effectifs, recomptés par \texttt{recenser\_\allowbreak{}corpus.\allowbreak{}py} dans \texttt{resultats/\allowbreak{}chiffres\_\allowbreak{}corpus.\allowbreak{}txt} puis revérifiés de façon indépendante par \texttt{compter\_\allowbreak{}types.\allowbreak{}py} — les 51 nombres des deux sources sont identiques —, sont ceux du tableau 2.
+
+\Needspace{10\baselineskip}{\small\begin{longtable}{|l|c|c|c|}\caption{Effectifs du sous-ensemble français de MultiNERD.}\\
+\hline
+\textbf{Paquet} & \textbf{Phrases} & \textbf{Entités} & \textbf{Mots} \\ \hline\endhead
+Entraînement & 140 880 & 221 925 & 3 404 593 \\ \hline
+Validation & 17 610 & 28 792 & — \\ \hline
+Test & 17 695 & 28 344 & — \\ \hline
+Total & 176 185 & — & — \\ \hline
+\end{longtable}}
+Le test n’intervient dans aucun réglage. Il est lu une seule fois par modèle, après le gel du poids choisi sur la validation. Un fichier de prédictions déjà présent arrête le script de prédiction, afin que le test ne soit pas relu pour refaire une note.
+
+\subsection{Analyse exploratoire}
+L’exploration porte sur le train, sauf mention contraire. Les chiffres viennent du fichier \texttt{resultats/\allowbreak{}chiffres\_\allowbreak{}corpus.\allowbreak{}txt}.
+
+\textbf{Distribution des types.} Quinze types sont présents, mais de façon très inégale : PER 71 787 et LOC 70 775 entités dans le train, contre 16 pour BIO, 446 pour VEHI et 538 pour INST. PER et LOC représentent à eux deux 64,24 \% des entités du train, 65,29 \% de la validation et 67,45 \% du test. BIO n’a que 5 entités dans le test. Le F1 micro sera donc dominé par PER et LOC ; le F1 macro est nécessaire pour voir les types rares, et il reste très sensible aux types qui n’ont presque aucun exemple.
+
+\begin{figure}[H]\centering\includegraphics[width=0.69\linewidth,keepaspectratio]{img/p5_0.png}\caption{Nombre d’entités par type dans le train.}\end{figure}\vspace{-1.5em}
+\Needspace{\baselineskip}{\footnotesize\begin{longtable}{|l|c|c|c|}\caption{Entités par type, dans les trois paquets.}\\
+\hline
+\textbf{Type} & \textbf{Train} & \textbf{Validation} & \textbf{Test} \\ \hline\endhead
+PER & 71 787 & 8 633 & 9 162 \\ \hline
+LOC & 70 775 & 10 164 & 9 955 \\ \hline
+ORG & 25 012 & 1 477 & 1 674 \\ \hline
+TIME & 19 394 & 4 374 & 3 605 \\ \hline
+ANIM & 10 325 & 543 & 549 \\ \hline
+MEDIA & 6 867 & 537 & 568 \\ \hline
+EVE & 6 060 & 628 & 676 \\ \hline
+PLANT & 3 292 & 631 & 491 \\ \hline
+DIS & 2 268 & 416 & 409 \\ \hline
+FOOD & 2 172 & 518 & 506 \\ \hline
+CEL & 1 786 & 248 & 266 \\ \hline
+MYTH & 1 187 & 470 & 336 \\ \hline
+INST & 538 & 81 & 98 \\ \hline
+VEHI & 446 & 71 & 44 \\ \hline
+BIO & 16 & 1 & 5 \\ \hline
+\end{longtable}}
+\textbf{Longueurs.} En mots entiers, le train a une moyenne de 24,2 mots par phrase, 95 \% des phrases en dessous de 47, et un maximum de 266. En sous-mots CamemBERT, la moyenne monte à 33,5, le 95\textsuperscript{e} percentile à 63 et le maximum à 352. Les deux chiffres sont vrais mais ne comptent pas la même unité : le rapport les cite toujours séparément. 21 phrases dépassent 128 \textit{mots}, 147 dépassent 128 \textit{sous-mots}.
+
+\begin{figure}[H]\centering\includegraphics[width=0.69\linewidth,height=.6\textheight,keepaspectratio]{img/p6_0.png}\caption{Distribution des longueurs de phrases dans le train.}\end{figure}
+\textbf{Classe majoritaire.} 87,52 \% des mots du train portent l’étiquette \texttt{O} (89,05 \% en validation, 89,21 \% en test). Seules 21 phrases du train ne contiennent aucune entité. Autrement dit, la quasi-totalité des phrases contient au moins une entité, mais presque tous ses mots sont hors entité : le déséquilibre est d’abord celui de la classe \texttt{O}, pas seulement celui des types entre eux.
+
+\textbf{Limites de l’annotation des entités temporelles.} Deux mesures, faites sur le train et sur la validation seulement, expliquent par avance une grande partie des erreurs du modèle. Sur les 49 801 mots de quatre chiffres compris entre 1000 et 2099 du train, 32 047 sont étiquetés \texttt{O} et 16 557 seulement sont étiquetés TIME. Sur les 2 055 suites « jour + mois + année » du train, 1 738 sont entièrement en \texttt{O}. En validation : 3 632 années sur 6 275 en \texttt{O}, et 102 dates complètes sur 124 entièrement en \texttt{O}. Un modèle fidèle à ce corpus apprendra donc à ignorer la majorité des dates. Ce n’est pas un défaut d’entraînement, c’est la consigne que le corpus donne.
+
+\begin{figure}[H]\centering\includegraphics[width=0.66\linewidth,height=.6\textheight,keepaspectratio]{img/p7_0.png}\caption{Répartition des mots entre O et entités, par paquet.}\end{figure}
+\subsection{Prétraitement et justification}
+Le prétraitement est volontairement minimal, parce que le corpus est déjà découpé, déjà étiqueté, et déjà propre.
+
+\begin{enumerate}
+\item \textbf{Aucune réécriture du texte.} Pas de mise en minuscules, pas de suppression d’accents, pas de normalisation des guillemets. La majuscule est un signal fort pour un nom propre : la retirer dégraderait la tâche. Le coût est illustré en section 5 : sans majuscules, le modèle manque les noms propres.
+\item \textbf{Tokenisation CamemBERT, fenêtre de 128 sous-mots.} Le 95\textsuperscript{e} percentile du train est de 63 sous-mots, et seules 147 phrases sur 140 880 dépassent 128 : la fenêtre couvre donc 99,9 \% des phrases. Elle est fixée par \texttt{MAX\_\allowbreak{}LEN} dans \texttt{data.\allowbreak{}py}, identique pour V1, V2 et V3.
+\item \textbf{Alignement mot / sous-mots.} Une étiquette est attribuée au premier sous-mot de chaque mot ; les sous-mots suivants reçoivent \texttt{IGNORE =\allowbreak{} -\allowbreak{}100} et sortent de la perte comme du score. Les jetons \texttt{<s>} et \texttt{</\allowbreak{}s>} reçoivent aussi \texttt{-\allowbreak{}100}. Cette règle est vérifiée : 20 phrases tirées au hasard, reconstruites mot par mot, donnent 20/20 étiquettes identiques à l’origine.
+\item \textbf{Mots rognés.} Un mot dont aucun sous-mot ne tient dans la fenêtre reçoit \texttt{O} au niveau mot, mais reste dans la phrase : il sera compté comme faux négatif si l’annotation y portait une entité.
+\end{enumerate}
+Le coût de la fenêtre de 128 a été mesuré. Le tableau 4 reprend le fichier \texttt{resultats/\allowbreak{}troncatures.\allowbreak{}txt}.
+
+\Needspace{15\baselineskip}{\footnotesize\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.148\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.091\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.170\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.214\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.133\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.244\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Effet mesuré de la troncature à 128 sous-mots.}\\
+\hline
+\textbf{Paquet} & \textbf{Phrases} & \textbf{Au-delà de 128} & \textbf{Avec un mot perdu} & \textbf{Mots perdus} & \textbf{Étiquettes détruites} \\ \hline\endhead
+Entraînement & 140 880 & 147 & 140 & 2 927 & 242 \\ \hline
+Validation & 17 610 & 26 & 26 & 424 & 13 \\ \hline
+Test & 17 695 & 28 & 27 & 546 & 38 \\ \hline
+Total & 176 185 & 201 & 193 & 3 897 & 293 \\ \hline
+\end{longtable}}
+27 phrases du test sur 17 695, soit 0,153 \%, perdent au moins un mot, et 38 étiquettes d’entité sont détruites de ce fait. L’effet sur la note est donc borné, et il va toujours dans le même sens : il baisse le rappel. La phrase la plus amputée du train, index 59 393, compte 266 mots et 352 sous-mots ; 172 mots passent à \texttt{O}.
+
+Deux contrôles croisés protègent le prétraitement. D’une part, le compteur de phrases au-delà de 128 sous-mots de \texttt{prepare.\allowbreak{}py} (147) tombe d’accord avec celui de \texttt{eda.\allowbreak{}py} (147), ce qui valide l’équivalence des deux chemins de tokenisation. D’autre part, \texttt{controler\_\allowbreak{}iob2.\allowbreak{}py} confirme que l’annotation ne contient aucune transition IOB2 invalide : toute transition invalide mesurée plus tard appartient donc au modèle, pas au corpus.
+
+\subsection{Doublons et recouvrements mesurés}
+Le même script \texttt{verifier\_\allowbreak{}corpus.\allowbreak{}py} compte, séquence de mots par séquence, ce qui peut fausser une note.
+
+\Needspace{13\baselineskip}{\footnotesize\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.148\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.091\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.236\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.157\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.369\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Doublons internes et recouvrements entre paquets.}\\
+\hline
+\textbf{Paquet} & \textbf{Phrases} & \textbf{Séquences différentes} & \textbf{Lignes en trop} & \textbf{Séquences étiquetées différemment} \\ \hline\endhead
+Entraînement & 140 880 & 138 280 & 2 600 & 10 \\ \hline
+Validation & 17 610 & 17 409 & 201 & 4 \\ \hline
+Test & 17 695 & 17 637 & 58 & 1 \\ \hline
+\end{longtable}}
+Le train contient 2 600 lignes dont la suite de mots apparaît déjà ailleurs dans le même paquet, et 10 suites de mots y reçoivent deux étiquetages différents. Entre paquets, 89 phrases de la validation et 69 phrases du test reparaissent telles quelles dans le train, et 20 sont communes à la validation et au test. Les 69 phrases du test déjà présentes dans le train représentent 0,39 \% du test : elles ne peuvent pas expliquer un F1 de 0,91, mais elles rendent la note légèrement optimiste, ce qui justifiait leur mesure. Les étiquetages contradictoires limitent par ailleurs le score maximal atteignable sur ce corpus.
+
+\section{Méthodologie}
+\subsection{Vue d’ensemble des trois systèmes}
+Le choix de CamemBERT se justifie par son pré-entraînement sur des textes en français. Son encodeur Transformer produit une représentation contextuelle de chaque sous-mot, ce qui convient à la classification de tokens. Il permet en outre de comparer, à encodeur identique, une représentation gelée et une représentation affinée.
+
+Trois systèmes sont comparés, jamais sur trois tests différents. Le tableau 6 pose le cadre ; les sections suivantes détaillent chacun.
+
+\Needspace{19\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.195\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.245\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.233\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.327\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Les trois systèmes : ce qui change et ce qui reste identique.}\\
+\hline
+ & \textbf{V1 baseline} & \textbf{V2 fine-tuning} & \textbf{V3 + CRF} \\ \hline\endhead
+Représentation & CamemBERT gelé & CamemBERT appris & CamemBERT appris \\ \hline
+Tête & régression logistique & linéaire 31 labels & linéaire + CRF 31 labels \\ \hline
+Paramètres appris & 768 × 31 + 31 & 110,6 M & 110,1 M + 1 023 \\ \hline
+Séquence & indépendante par mot & indépendante par mot & dépendante, masque IOB2 \\ \hline
+Perte & entropie croisée & entropie croisée & log-vraisemblance par chaîne \\ \hline
+Décodeur & arg max & arg max & Viterbi contraint \\ \hline
+\end{longtable}}
+\subsection{V1 — la baseline : CamemBERT gelé et classifieur linéaire}
+La baseline répond à l’exigence du sujet d’une approche simple servant de point de comparaison : les poids de CamemBERT restent figés et seul un classifieur linéaire est entraîné.
+
+\textbf{Principe.} CamemBERT est chargé, gelé (\texttt{requires\_\allowbreak{}grad=\allowbreak{}False}), et sert uniquement de fonction d’attributs. Pour chaque mot, les vecteurs de ses sous-mots sont moyennés, ce qui donne un vecteur de 768 dimensions, valeur lue dans le \texttt{config.\allowbreak{}json} du modèle. Une régression logistique multiclasse (\texttt{SGDClassifier}, \texttt{loss=\allowbreak{}'log\_\allowbreak{}loss'}) classe chaque mot indépendamment. Les 3 404 593 mots du train deviennent 3 401 666 vecteurs de 768 dimensions (les 2 927 mots manquants sont ceux perdus par la troncature), stockés en float16 par lots de 2 000 phrases, soit 4,87 Go sur disque — 9,74 Go si la tête les empilait tous en float32. Elle ne les empile jamais : la tête lit un lot à la fois, 159 Mo au pic.
+
+\textbf{Réglage.} Le seul hyperparamètre réglé est \texttt{alpha}, le coefficient de pénalisation L2. Neuf valeurs sont testées, de 1e-07 à 1e-03, un point par demi-décade ; 1e-04, le défaut de scikit-learn, se trouve ainsi à l’intérieur de la grille et non à une extrémité. La sélection se fait sur la validation, avec le F1 micro strict. Le tableau 7 recopie les neuf lignes \texttt{[reglage]} du journal \texttt{resultats/\allowbreak{}v1\_\allowbreak{}journal.\allowbreak{}txt}.
+
+\Needspace{8\baselineskip}{\footnotesize\begin{longtable}{|l|c|c|c|c|c|c|c|c|c|}\caption{Réglage d’alpha sur la validation, train complet.}\\
+\hline
+\textbf{\texttt{alpha}} & \textbf{1e-07} & \textbf{3e-07} & \textbf{1e-06} & \textbf{3e-06} & \textbf{1e-05} & \textbf{3e-05} & \textbf{1e-04} & \textbf{3e-04} & \textbf{1e-03} \\ \hline\endhead
+F1 micro & 0,762 & 0,750 & 0,742 & 0,732 & 0,709 & 0,683 & 0,651 & 0,616 & 0,571 \\ \hline
+F1 macro & 0,479 & 0,462 & 0,416 & 0,376 & 0,316 & 0,258 & 0,212 & 0,172 & 0,148 \\ \hline
+\end{longtable}}
+\textbf{Limite du réglage.} Le meilleur point est le premier de la grille. Le journal écrit lui-même l’alerte : \texttt{[alerte] alpha retenu 1e-\allowbreak{}07 est le plus PETIT de la grille}, l’optimum est donc peut-être en dessous de 1e-07 et la grille ne permet pas de le vérifier. Le rapport ne présente pas ce réglage comme un optimum prouvé, mais comme la meilleure baseline obtenue dans la grille testée. Un contrôle de reproductibilité a été fait : la tête retenue, rechargée depuis son fichier \texttt{.\allowbreak{}npz}, redonne 0,7624 sur la validation, exactement la valeur du réglage initial.
+
+\begin{figure}[H]\centering\includegraphics[width=0.66\linewidth,height=.6\textheight,keepaspectratio]{img/p9_0.png}\caption{Baseline V1 : F1 micro de validation en fonction d’alpha. La courbe est monotone décroissante, ce qui montre que la régularisation par défaut est trop forte pour 768 attributs denses.}\end{figure}
+\textbf{Coût mesuré.} Le même journal découpe le temps de l’essai complet, joué sur une Tesla T4 : chargement de l’encodeur 1,4 s, extraction des vecteurs train et validation 0,1 s, ajustement de la normalisation sur 71 lots 59,1 s, réglage des neuf têtes d’\texttt{alpha} sur la validation 3 965,7 s, reprise de la tête retenue 5,2 s, extraction des vecteurs de test 45,6 s, prédiction et écriture du fichier de prédiction 10,7 s. Le total consigné est 4 041,5 s. La somme des lignes donne 4 087,8 s : l’écart de 46,3 s correspond à l’extraction du test, que le journal mesure deux fois (44,9 s en interne, 45,6 s comme phase). Rien n’est retiré de ce total, qui couvre la préparation des attributs et les neuf entraînements, pas seulement la tête finale.
+
+\subsection{V2 — fine-tuning complet de CamemBERT}
+\textbf{Architecture.} \texttt{CamembertModel} plus une tête linéaire 768 → 31, soit 110,6 M paramètres, tous entraînés. Rien n’est gelé : c’est le fine-tuning complet, pas une adaptation partielle. La perte est l’entropie croisée par token, avec \texttt{ignore\_\allowbreak{}index =\allowbreak{} -\allowbreak{}100}.
+
+\textbf{Optimisation.} AdamW [8] avec \texttt{lr =\allowbreak{} 3e-\allowbreak{}05}, \texttt{weight\_\allowbreak{}decay =\allowbreak{} 0,01}, lot de 16 phrases avec accumulation sur 2 pas, donc une taille efficace de 32. Le rythme est linéaire décroissant, donné par \texttt{get\_\allowbreak{}linear\_\allowbreak{}schedule\_\allowbreak{}with\_\allowbreak{}warmup} avec \texttt{num\_\allowbreak{}warmup\_\allowbreak{}steps =\allowbreak{} 0} : pas de montée, seulement une descente. L’entraînement est en mixte fp16 avec \texttt{GradScaler}. Le taux d’apprentissage et la taille de lot suivent les valeurs usuelles du fine-tuning de BERT [7] (2e-5 à 5e-5, lot de 16 à 32).
+
+\textbf{Durée.} Huit époques sont jouées, au-delà des 2 à 4 usuelles, parce que la sélection du poids se fait sur la validation et qu’il faut plusieurs candidats. Le journal \texttt{v2\_\allowbreak{}journal\_\allowbreak{}courbes.\allowbreak{}txt} enregistre pour chaque époque la perte, la métrique et la décision.
+
+\subsection{V3 — champ aléatoire conditionnel et masque des transitions}
+\textbf{Ce qui change.} Une couche CRF [3] est ajoutée au-dessus de la même tête : matrice de transitions 31×31, vecteur de début et vecteur de fin, soit 1 023 paramètres de plus. La perte n’est plus l’entropie croisée par mot mais la négative log-vraisemblance de la chaîne entière, calculée par l’algorithme avant ; le décodage se fait par Viterbi. Conséquence directe : la prédiction n’est plus un arg max indépendant par mot, mais la recherche de la meilleure séquence \textit{compatible} avec les transitions apprises.
+
+\textbf{Le masque, qui est le critère du projet.} En plus des paramètres appris, la couche ajoute une matrice de pénalités fixes : 435 des 961 transitions sont interdites et 15 départs sont interdits, avec une pénalité de −10 000 ajoutée à la matrice de transitions avant le calcul de \texttt{logZ} et avant Viterbi. Une ligne entièrement masquée reste calculable, ce qui évite un \texttt{NaN}. Ce masque n’est pas appris : il rend \texttt{I-\allowbreak{}X} après \texttt{O} impossible au décodage. Sans lui, l’essai du 20 décembre rendait 77 chaînes invalides sur 17 695 phrases.
+
+\textbf{Initialisation.} V3 ne repart pas de CamemBERT brut : le transformeur est repris depuis le meilleur poids de V2, comme l’écrit le journal \texttt{[depart] transformeur repris depuis .\allowbreak{}.\allowbreak{}.\allowbreak{}/\allowbreak{}meilleur\_\allowbreak{}V2}. Les deux modèles partagent ainsi le même point de départ. L’écart observé entre eux reflète toutefois à la fois la CRF, son masque et la poursuite de l’entraînement du transformeur. Celui-ci continue d’apprendre avec \texttt{lr =\allowbreak{} 3e-\allowbreak{}05} et la CRF avec \texttt{lr\_\allowbreak{}crf =\allowbreak{} 1e-\allowbreak{}03}, dans deux groupes de paramètres distincts.
+
+\textbf{Échelle de perte.} La perte CRF est une log-vraisemblance moyenne par chaîne, la perte V2 une entropie croisée moyenne par token. Les deux courbes ne sont pas comparables en valeur absolue, seulement dans leur forme. Le rapport les montre donc séparément, jamais superposées.
+
+\subsection{Protocole d’entraînement}
+\begin{itemize}
+\item \textbf{Graine fixée} à 1 pour \texttt{random}, \texttt{numpy} et \texttt{torch} (\texttt{graine.\allowbreak{}py}), avec ordres de lots et tirages d’échantillons dérivés de cette graine.
+\item \textbf{Sélection sur la validation seule.} À la fin de chaque époque, le F1 micro strict est calculé sur la validation ; le poids n’est sauvegardé que s’il bat le record. Le test n’est pas lu.
+\item \textbf{Arrêt automatique consigné.} V2 s’arrête à l’époque 8 parce que le F1 de validation retombe à 0,9159 contre 0,9167 à l’époque 7, avec la mention \texttt{validation sans progres}. V3 s’arrête à l’époque 6 pour le même motif, 0,9159 contre 0,9187.
+\item \textbf{Gel puis test unique.} Le poids choisi est gelé, puis le test est lu une fois, et son écriture est protégée : un fichier de prédictions déjà présent arrête le script.
+\end{itemize}
+\subsection{Protocole d’évaluation}
+La métrique est celle de la tâche : \texttt{seqeval} [5] en schéma IOB2 strict, \texttt{mode=\allowbreak{}'strict'}. Une entité n’est comptée vraie que si sa frontière \textit{et} son type correspondent exactement. Trois mesures sont retenues, et chacune répond à une question différente.
+
+\begin{itemize}
+\item \textbf{F1 micro} : est-ce que le système trouve les entités ? Dominé par PER et LOC, donc proche de la note attendue sur des textes du même domaine.
+\item \textbf{F1 macro} : est-ce que le système traite les types rares ? Sensible à BIO, qui n’a que 5 entités dans le test.
+\item \textbf{Transitions IOB2 invalides} : est-ce que la sortie est cohérente ? Critère indépendant de la justesse, compté par \texttt{controler\_\allowbreak{}iob2.\allowbreak{}py} sur les trois fichiers de prédiction.
+\end{itemize}
+Les trois prédictions portent sur le même test, ce qui a été vérifié : \texttt{aymane.\allowbreak{}py} le contrôle à la réception des fichiers et \texttt{verifier.\allowbreak{}txt} consigne, pour chacun d’eux, 17 695 phrases et 28 344 entités.
+
+Les erreurs sont exportées ligne par ligne, un fichier par modèle (\texttt{resultats/\allowbreak{}erreurs\_\allowbreak{}v1.\allowbreak{}csv}, \texttt{erreurs\_\allowbreak{}v2.\allowbreak{}csv}, \texttt{erreurs\_\allowbreak{}v3.\allowbreak{}csv}) et classées en quatre familles : entité manquée (faux négatif sans recouvrement), fausse alerte (faux positif sans recouvrement), frontière (recouvrement partiel), mauvais type (frontière correcte, type différent).
+
+\subsection{Matériel et environnement}
+\begin{itemize}
+\item \textbf{Entraînement} : Kaggle, Tesla T4 16 Go, PyTorch 2.11.0+cu130, \texttt{transformers}, \texttt{datasets}, \texttt{seqeval}, \texttt{scikit-\allowbreak{}learn}. Python et PyTorch, comme l’exige le sujet.
+\item \textbf{Mémoire} : 110,1 M paramètres, soit 0,44 Go de poids, 0,44 Go de gradients et 0,89 Go d’état AdamW, plus les activations de 16 phrases de 128 sous-mots. Le poste local de l’équipe a 15,64 Go de mémoire physique (relevé dans \texttt{resultats/\allowbreak{}materiel\_\allowbreak{}local.\allowbreak{}txt}) et \texttt{torch.\allowbreak{}cuda.\allowbreak{}is\_\allowbreak{}available()} y répond \texttt{False} : aucun entraînement n’y est tenté, la démo et la latence CPU seules s’y mesurent.
+\item \textbf{Inférence et démonstration} : poste local Windows 11, Python 3.14.3, \texttt{torch 2.\allowbreak{}14.\allowbreak{}1+cpu}, \texttt{transformers 5.\allowbreak{}27.\allowbreak{}1}, et Streamlit Community Cloud pour la page publique.
+\end{itemize}
+
+\section{Résultats}
+\subsection{Comparaison globale sur le test}
+Le tableau 8 est la note officielle du projet. Il est produit par \texttt{eval.\allowbreak{}py} sur les trois fichiers de prédiction du test, puis recopié tel quel dans \texttt{resultats/\allowbreak{}scores\_\allowbreak{}comparatifs.\allowbreak{}csv} et \texttt{resultats/\allowbreak{}tableau.\allowbreak{}txt}.
+
+\Needspace{13\baselineskip}{\footnotesize\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.169\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.091\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.080\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.084\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.084\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.131\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.209\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.152\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Test français, 17 695 phrases, 28 344 entités.}\\
+\hline
+\textbf{Modèle} & \textbf{Précis.} & \textbf{Rappel} & \textbf{F1 micro} & \textbf{F1 macro} & \textbf{Types prédits} & \textbf{Transitions invalides} & \textbf{Lignes en erreur} \\ \hline\endhead
+V1 baseline & 0,802 & 0,749 & 0,774 & 0,479 & 14 & 3 138 & 16 853 \\ \hline
+V2 fine-tuning & \textbf{0,916} & \textbf{0,910} & \textbf{0,913} & \textbf{0,748} & 14 & 207 & \textbf{5 915} \\ \hline
+V3 + CRF masquée & 0,914 & 0,909 & 0,912 & 0,741 & \textbf{15} & \textbf{0} & 6 006 \\ \hline
+\end{longtable}}
+\textbf{Interprétation des résultats.} Le fine-tuning apporte +0,139 de F1 micro par rapport à la baseline, un écart cohérent avec le passage d’attributs figés à un Transformer appris. La version V3 ne gagne pas en F1 : elle perd 0,001 en micro et 0,007 en macro, mais elle supprime intégralement les transitions invalides, qui passent de 207 à 0. Le critère fixé pour V3 n’était pas « battre V2 », c’était « aucune transition invalide ». Ce critère est atteint par le seul modèle V3.
+
+\subsection{Effet du fine-tuning, type par type}
+V2 et V3 sont au-dessus de V1 sur les 14 types qui ont assez d’exemples. Trois constatations méritent d’être écrites. D’abord, le gain est très fort sur des types rares que la baseline voit à peine : FOOD passe de 0,225 à 0,558, ANIM de 0,320 à 0,656, INST de 0,284 à 0,751. Ensuite, TIME reste un type faible, autour de 0,70 pour V2 et V3, en cohérence avec les compteurs du corpus mesurés en 2.5. Enfin, BIO reste à 0,000 partout : V1 et V2 ne prédisent aucune entité BIO, V3 en prédit une seule, sans F1 positif. Avec 16 exemples au train et 5 au test, ce type n’est pas jugeable, ce qui constitue une limite de l’évaluation.
+
+\Needspace{21\baselineskip}{\footnotesize\begin{longtable}{|l|c|c|c|c|}\caption{F1 strict par type sur le test, avec le nombre d’entités annotées.}\\
+\hline
+\textbf{Type} & \textbf{Entités} & \textbf{V1} & \textbf{V2} & \textbf{V3} \\ \hline\endhead
+PER & 9 162 & 0,947 & 0,986 & 0,986 \\ \hline
+LOC & 9 955 & 0,847 & \textbf{0,972} & 0,970 \\ \hline
+ORG & 1 674 & 0,632 & 0,953 & \textbf{0,955} \\ \hline
+TIME & 3 605 & 0,510 & \textbf{0,711} & 0,702 \\ \hline
+ANIM & 549 & 0,320 & 0,656 & \textbf{0,660} \\ \hline
+MEDIA & 568 & 0,463 & \textbf{0,898} & 0,897 \\ \hline
+EVE & 676 & 0,700 & 0,955 & \textbf{0,959} \\ \hline
+PLANT & 491 & 0,347 & \textbf{0,632} & 0,627 \\ \hline
+DIS & 409 & 0,439 & 0,702 & \textbf{0,718} \\ \hline
+FOOD & 506 & 0,225 & \textbf{0,558} & 0,530 \\ \hline
+CEL & 266 & 0,606 & 0,835 & \textbf{0,840} \\ \hline
+MYTH & 336 & 0,551 & 0,827 & \textbf{0,831} \\ \hline
+INST & 98 & 0,284 & 0,751 & \textbf{0,756} \\ \hline
+VEHI & 44 & 0,312 & \textbf{0,785} & 0,684 \\ \hline
+BIO & 5 & 0,000 & 0,000 & 0,000 \\ \hline
+\end{longtable}}
+\begin{figure}[H]\centering\includegraphics[width=0.72\linewidth,keepaspectratio]{img/p12_0.png}\caption{F1 strict par catégorie sur le test. V3 dépasse V2 sur ORG, ANIM, EVE, DIS, CEL, MYTH et INST ; V2 reste devant sur LOC, TIME, MEDIA, PLANT, FOOD et VEHI.}\end{figure}
+
+\subsection{Courbes d’apprentissage de V2}
+Les quatre séries — perte et F1 micro, sur l’entraînement et sur la validation — sont enregistrées à chaque époque par le script d’entraînement dans \texttt{resultats/\allowbreak{}v2\_\allowbreak{}metriques.\allowbreak{}json}, puis rejouées en figure et en journal textuel. La perte affichée est recalculée sur tout le train en mode évaluation en fin d’époque, ce qui la rend comparable d’une époque à l’autre.
+
+\Needspace{14\baselineskip}{\footnotesize\begin{longtable}{|l|c|c|c|c|c|}\caption{V2, huit époques, échelle complète.}\\
+\hline
+\textbf{Époque} & \textbf{Perte train} & \textbf{Perte val} & \textbf{F1 train} & \textbf{F1 val} & \textbf{Poids gardé} \\ \hline\endhead
+1 & 0,0383 & 0,0547 & 0,9221 & 0,8875 & oui \\ \hline
+2 & 0,0230 & 0,0411 & 0,9436 & 0,9040 & oui \\ \hline
+3 & 0,0171 & \textbf{0,0394} & 0,9561 & 0,9106 & oui \\ \hline
+4 & 0,0127 & 0,0411 & 0,9653 & 0,9143 & oui \\ \hline
+5 & 0,0106 & 0,0431 & 0,9704 & 0,9158 & oui \\ \hline
+6 & 0,0085 & 0,0473 & 0,9763 & 0,9163 & oui \\ \hline
+7 & 0,0070 & 0,0506 & 0,9803 & \textbf{0,9167} & oui, retenu \\ \hline
+8 & 0,0059 & 0,0527 & 0,9835 & 0,9159 & non, arrêt \\ \hline
+\end{longtable}}
+\textbf{Commentaire, et gestion du surapprentissage.} La perte d’entraînement descend sans jamais se retourner, de 0,0383 à 0,0059. La perte de validation, elle, atteint son minimum à l’époque 3, 0,0394, puis remonte continûment jusqu’à 0,0527. L’écart entre F1 d’entraînement et F1 de validation s’élargit de la même façon : 3,5 points à l’époque 1, 6,4 à l’époque 7, 6,8 à l’époque 8. C’est la signature d’un surapprentissage progressif, et il est géré par trois garde-fous : seul le meilleur poids de validation est conservé, l’entraînement s’arrête quand la validation ne progresse plus, et la régularisation est déjà dans la configuration — \texttt{weight\_\allowbreak{}decay =\allowbreak{} 0,01}, dropout interne du Transformer, décroissance linéaire du taux d’apprentissage.
+
+Un point méthodologique compte : la perte de validation minimale désigne l’époque 3, la métrique de validation maximale désigne l’époque 7. Les deux ne tombent pas d’accord. Le critère de sélection ayant été annoncé à l’avance — le F1 micro strict, parce que c’est la note du projet — c’est l’époque 7 qui est livrée. Cette divergence est une limite mesurée : elle rappelle qu’une perte moyenne par token et un F1 par entité ne pénalisent pas les mêmes erreurs.
+
+\begin{figure}[H]\centering\includegraphics[width=0.74\linewidth,keepaspectratio]{img/p13_0.png}\caption{V2 : perte et F1 micro sur l’entraînement et sur la validation, huit époques.}\end{figure}\vspace{-1.5em}
+\subsection{Courbes d’apprentissage de V3}
+\Needspace{12\baselineskip}{\footnotesize\begin{longtable}{|l|c|c|c|c|c|}\caption{V3, six époques, départ du meilleur V2.}\\
+\hline
+\textbf{Époque} & \textbf{Perte train} & \textbf{Perte val} & \textbf{F1 train} & \textbf{F1 val} & \textbf{Poids gardé} \\ \hline\endhead
+1 & 0,1596 & 1,1325 & 0,9785 & 0,9142 & oui \\ \hline
+2 & 0,1308 & \textbf{1,0762} & 0,9827 & 0,9126 & non \\ \hline
+3 & 0,0974 & 1,1535 & 0,9873 & 0,9143 & oui \\ \hline
+4 & 0,0913 & 1,1906 & 0,9885 & 0,9101 & non \\ \hline
+5 & 0,0421 & 1,1613 & 0,9954 & \textbf{0,9187} & oui, retenu \\ \hline
+6 & 0,0308 & 1,3259 & 0,9964 & 0,9159 & non, arrêt \\ \hline
+\end{longtable}}
+\textbf{Commentaire.} V3 part d’un modèle déjà convergé, ce qui se voit immédiatement : le F1 de validation est à 0,9142 dès la première époque, contre 0,8875 pour V2. La courbe est aussi moins lisse — 0,9142, 0,9126, 0,9143, 0,9101, 0,9187, 0,9159. Une explication possible est la différence de rythme entre les 1 023 paramètres de la CRF (\texttt{lr\_\allowbreak{}crf =\allowbreak{} 1e-\allowbreak{}03}) et ceux du transformeur. Le surapprentissage y est plus marqué que pour V2 : l’écart F1 train / F1 val passe de 6,4 points à l’époque 1 à 8,0 à l’époque 6, et la perte de validation repart à la hausse dès l’époque 3. L’époque 5 est retenue, l’époque 6 est refusée, et l’arrêt est consigné pour le même motif que V2.
+
+\begin{figure}[H]\centering\includegraphics[width=0.74\linewidth,keepaspectratio]{img/p14_0.png}\caption{V3 : perte et F1 micro sur l’entraînement et sur la validation, six époques.}\end{figure}
+
+\subsection{Effet des améliorations testées}
+Trois améliorations ont été menées, et chacune a un effet chiffré.
+
+\begin{enumerate}
+\item \textbf{Réglage de la régularisation de la baseline.} Passer \texttt{alpha} de 1e-04 à 1e-07 gagne 0,111 de F1 micro de validation, 0,762 contre 0,651. La leçon est utile : sur 768 attributs denses, la régularisation par défaut écrase le modèle.
+\item \textbf{Fine-tuning complet.} V2 gagne 0,139 de F1 micro sur le test par rapport à V1, et surtout il accroît le F1 macro de 0,269, de 0,479 à 0,748. Le macro est la métrique qui montre que le gain ne vient pas seulement des deux types dominants.
+\item \textbf{CRF avec masque IOB2.} V3 ne gagne pas en F1, mais supprime les 207 transitions invalides et fait passer le nombre de types prédits de 14 à 15. C’est l’amélioration qui change la cohérence de la sortie, sans améliorer son score.
+\end{enumerate}
+\subsection{Légalité des sorties : transitions IOB2}
+\Needspace{15\baselineskip}{\footnotesize\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.251\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.231\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.176\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.136\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.206\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Transitions IOB2 invalides dans les prédictions du test.}\\
+\hline
+\textbf{Source} & \textbf{Transitions invalides} & \textbf{Phrases touchées} & \textbf{Pourcentage} & \textbf{Verdict} \\ \hline\endhead
+Annotation de référence & 0 & 0 & 0,00 \% & attendu \\ \hline
+V1 baseline & 3 138 & 2 609 & 14,74 \% & critère non atteint \\ \hline
+V2 fine-tuning & 207 & 193 & 1,09 \% & critère non atteint \\ \hline
+V3 + CRF masquée & \textbf{0} & \textbf{0} & \textbf{0,00 \%} & \textbf{critère atteint} \\ \hline
+\end{longtable}}
+Les transitions invalides ne sont pas réparties au hasard. Pour V1, les plus fréquentes sont \texttt{O} → \texttt{I-\allowbreak{}LOC} 763 fois, \texttt{O} → \texttt{I-\allowbreak{}TIME} 581, \texttt{O} → \texttt{I-\allowbreak{}MEDIA} 277, \texttt{O} → \texttt{I-\allowbreak{}ORG} 269 et \texttt{O} → \texttt{I-\allowbreak{}PER} 269 : une tête indépendante par mot prolonge une entité qui n’a jamais été ouverte. Pour V2, le même défaut subsiste mais devient marginal : \texttt{O} → \texttt{I-\allowbreak{}TIME} 56, \texttt{O} → \texttt{I-\allowbreak{}LOC} 21, \texttt{O} → \texttt{I-\allowbreak{}PLANT} 18, \texttt{O} → \texttt{I-\allowbreak{}DIS} 16, \texttt{O} → \texttt{I-\allowbreak{}FOOD} 16. TIME et LOC figurent en tête des deux listes ; ces deux types sont aussi parmi les plus fréquents du corpus.
+
+\section{Analyse et discussion}
+\subsection{Analyse d’erreurs par famille}
+Chaque modèle a son fichier d’erreurs, une ligne par mot en erreur avec sa famille. Contrôle fait : hors en-tête, \texttt{erreurs\_\allowbreak{}v1.\allowbreak{}csv} compte 16 853 lignes, \texttt{erreurs\_\allowbreak{}v2.\allowbreak{}csv} 5 915 et \texttt{erreurs\_\allowbreak{}v3.\allowbreak{}csv} 6 006, soit exactement la colonne « Lignes en erreur » du tableau 8. Le tableau 13 répartit ces lignes.
+
+\Needspace{9\baselineskip}{\footnotesize\begin{longtable}{|l|c|c|c|c|c|}\caption{Répartition des lignes d’erreur par famille, sur le test.}\\
+\hline
+\textbf{Modèle} & \textbf{Total} & \textbf{Entité manquée} & \textbf{Fausse alerte} & \textbf{Frontière} & \textbf{Mauvais type} \\ \hline\endhead
+V1 baseline & 16 853 & 7 588 & 2 807 & 5 242 & 1 216 \\ \hline
+V2 fine-tuning & 5 915 & 2 278 & 2 064 & 827 & 746 \\ \hline
+V3 + CRF masquée & 6 006 & 2 266 & 2 141 & 782 & 817 \\ \hline
+\end{longtable}}
+La baseline échoue d’abord par omission : 7 588 lignes d’entités manquées. Le fine-tuning divise ce chiffre par plus de trois. Entre V2 et V3, la structure des erreurs change peu : V3 compte 12 lignes d’entités manquées et 45 lignes de frontière de moins, mais 77 fausses alertes et 71 erreurs de mauvais type de plus. Cette évolution est compatible avec l’effet du masque de transitions, sans suffire à la lui attribuer entièrement.
+
+\subsection{Répartition des erreurs du modèle V3}
+Sur les 6 006 lignes d’erreur de V3, les familles les plus coûteuses sont 1 193 lignes d’entités TIME manquées, 1 063 fausses alertes TIME, 373 erreurs de frontière sur LOC et 121 erreurs de type sur PER. Les omissions et fausses alertes TIME totalisent à elles seules 2 256 lignes, soit 37,6 \% des erreurs, pour 3 605 entités annotées.
+
+Les confusions observées présentent des régularités. Sur les lignes « mauvais type » de V3 : MYTH prédit PER 63 fois, FOOD prédit LOC 50 fois, LOC prédit ORG 48 fois, PER prédit LOC 43 fois et PER prédit MYTH 43 fois. PLANT prédit ANIM 33 fois et FOOD prédit PLANT 32 fois. Certaines de ces paires ont une proximité sémantique — un mythe est souvent un personnage, une plante est un organisme — et les types rares n’offrent que peu d’exemples pour les trancher.
+
+\subsection{Analyse qualitative d’exemples}
+\texttt{resultats/\allowbreak{}analyse\_\allowbreak{}erreurs.\allowbreak{}txt} liste les cas les plus fréquents de V3, famille par famille, avec la phrase d’origine. Quatre extraits, cités tels quels. Chaque compteur est un nombre d’entités fautives ; le nombre de lignes-mots n’est donné que lorsqu’il diffère.
+
+\begin{itemize}
+\item \textbf{Entités manquées.} « 2006 », attendu TIME, prédit rien, 19 fois ; « 2009 », même cas, 16 fois, soit 17 lignes-mots parce qu’une entité manquée de plus porte le texte « mars 2009 ». Une année seule est plus souvent annotée \texttt{O} que TIME dans le test : le modèle reproduit la consigne qu’il a vue.
+\item \textbf{Fausses alertes.} « 2001 », attendu rien, prédit TIME, 11 fois ; « années 1970 », attendu rien, prédit TIME, 11 fois. Dans le test, le mot « années » est annoté TIME 306 fois et sans entité 342 fois (\texttt{resultats/\allowbreak{}cas\_\allowbreak{}douteux\_\allowbreak{}v3.csv}) ; il revient dans 104 lignes d’entité manquée ou de fausse alerte, et 114 lignes d’erreur si l’on ajoute les 10 lignes de frontière. Au train, les deux mêmes comptes valent 1 717 et 2 066. L’incohérence vient de l’annotation, pas du modèle seul.
+\item \textbf{Mauvais type.} « Néfertari », attendu PER, prédit MYTH, 3 fois ; « carnaval de Dunkerque », attendu EVE, prédit LOC, 2 fois. La frontière est bonne, le type est faux.
+\item \textbf{Frontières.} « 1980 » et « baroque », attendu TIME et prédit TIME, 4 fois chacun : le bon type, mais un début ou une fin décalé.
+\end{itemize}
+\subsection{Lecture des matrices de confusion}
+Les deux matrices sont construites à partir des prédictions sur le test, par la commande \texttt{erreurs} de \texttt{aymane.\allowbreak{}py}. On garde seulement les entités de la famille « mauvais type », c’est-à-dire celles dont le type prédit diffère du type annoté sur une zone qui chevauche l’entité attendue, puis on compte chaque couple (type attendu, type prédit) en mots. Les comptages sont enregistrés dans \texttt{resultats/\allowbreak{}confusion\_\allowbreak{}v2.\allowbreak{}csv} et \texttt{resultats/\allowbreak{}confusion\_\allowbreak{}v3.\allowbreak{}csv}.
+
+\begin{itemize}
+\item Chaque ligne est le type attendu, donné par l’annotation du corpus.
+\item Chaque colonne est le type prédit par le modèle.
+\item Chaque case compte les erreurs : plus elle est foncée, plus la confusion est fréquente.
+\item La diagonale est vide, car les bonnes réponses ne sont pas comptées.
+\end{itemize}
+Exemple : dans la figure 8 (V3), la ligne MYTH et la colonne PER donnent 63 : le modèle a prédit une personne alors que l’annotation indiquait un personnage mythologique. La figure 9 montre la même chose pour V2.
+
+\begin{figure}[H]\centering\includegraphics[width=0.71\linewidth,height=.6\textheight,keepaspectratio]{img/p16_0.png}\caption{V3 : confusions entre types, sur les 817 lignes de la famille « mauvais type ».}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.71\linewidth,height=.6\textheight,keepaspectratio]{img/p17_0.png}\caption{V2 : mêmes confusions, pour comparer l’effet de la CRF sur le choix du type.}\end{figure}
+\subsection{Hypothèses de causes, reliées aux mesures}
+Les hypothèses ci-dessous s’appuient sur les mesures et les contrôles réalisés.
+
+\begin{enumerate}
+\item \textbf{Dates.} 32 047 années sur 49 801 sont en \texttt{O} au train, et 1 738 dates complètes sur 2 055 sont entièrement en \texttt{O}. Le modèle reproduit cette consigne : il sort parfois « 1867 » comme TIME, souvent pas « 14 juillet 1789 ». La cause principale est vraisemblablement dans l’annotation, pas dans l’architecture.
+\item \textbf{Majuscules.} Aucun prétraitement ne les retire, donc le modèle a appris à s’en servir. Sur la phrase de contrôle « hier j’ai vu emmanuel macron à lyon avec le Titanic de Cameron », aucun des trois noms ne sort, alors que « Emmanuel Macron » = PER et « Lyon » = LOC sur la même phrase avec majuscules.
+\item \textbf{Domaine.} Le train vient de Wikipédia et Wikinews. Un texte familier, fautif ou technique sort du domaine. C’est le principal risque de généralisation.
+\item \textbf{Fenêtre de 128.} 28 phrases du test dépassent la fenêtre, 38 étiquettes d’entité sont détruites. L’effet sur le rappel porte au plus sur ces 38 étiquettes, pour 28 344 entités : il est réel mais borné.
+\item \textbf{Étiquettes argentées.} Les annotations sont générées automatiquement. Une partie du désaccord entre le modèle et la référence peut venir d’une incohérence de la référence, comme le montrent le cas « années » et les 10 suites de mots du train étiquetées de deux façons différentes.
+\end{enumerate}
+\subsection{Biais, éthique et risques d’usage}
+\textbf{Biais du corpus.} Le français de MultiNERD est celui d’encyclopédies et d’actualités, et les types rares y sont presque vides, avec 16 entités BIO au train. Les noms européens et nord-américains y sont probablement surreprésentés : le modèle risque donc de moins bien reconnaître des noms maghrébins, africains ou asiatiques, ce qui n’a pas été mesuré mais compte pour un usage au Maroc. Le déséquilibre n’a pas été corrigé : aucun rééchantillonnage et aucune pondération de perte n’ont été tentés, ce qui constitue une limite de ce travail.
+
+\textbf{Données personnelles.} Le corpus contient des noms de personnes, issus de Wikipédia et Wikinews. Aucun texte personnel sensible n’a été ajouté par l’équipe. La démonstration propose une fonction d’anonymisation, qui remplace chaque entité détectée par un marqueur de son type ; comme le modèle peut manquer des entités, une relecture humaine reste nécessaire. Utiliser le modèle pour profiler des personnes serait un usage abusif, contraire à l’éthique et à la protection des données personnelles.
+
+\textbf{Licence.} Le corpus, le modèle publié et ce rapport restent sous CC BY-NC-SA 4.0, avec crédit à Babelscape et à l’équipe CamemBERT.
+
+\subsection{Limites de l’évaluation}
+\begin{itemize}
+\item \textbf{Une seule graine.} Aucun intervalle de confiance n’a été calculé. L’écart V2 / V3 est de 0,001 en F1 micro : il peut relever du bruit d’entraînement, et le rapport ne l’interprète donc pas comme une victoire de l’un sur l’autre.
+\item \textbf{Un seul test, d’un seul domaine} : 17 695 phrases encyclopédiques et d’actualité. Rien n’a été mesuré sur du tweet, de la transcription orale ou du texte technique.
+\item \textbf{Macro sensible aux tout petits types.} BIO, avec 5 entités, pèse autant que PER dans la moyenne : quelques prédictions suffisent à déplacer le F1 macro de plusieurs points.
+\item \textbf{Comparaison des pertes impossible entre V2 et V3}, les deux pertes n’ayant pas la même unité, comme expliqué en 3.4.
+\item \textbf{Recouvrements du corpus} : 69 phrases du test reparaissent dans le train, ce qui rend la note légèrement optimiste, mesuré en 2.7.
+\item \textbf{Baseline non réentraînée} avec la graine finale : V1 garde sa mesure du 22 décembre, rejouée et confirmée le 25 décembre sur le même fichier de prédiction.
+\end{itemize}
+\subsection{Pistes d’amélioration}
+\begin{enumerate}
+\item \textbf{Perte pondérée par classe}, ou fonction de perte focalisée, pour améliorer TIME, FOOD, PLANT et ANIM, aujourd’hui entre 0,53 et 0,71.
+\item \textbf{Attributs numériques} : indiquer au modèle qu’un mot est un nombre de quatre chiffres ou suit un nom de mois pourrait aider, à condition de corriger aussi l’annotation des dates.
+\item \textbf{Trois graines} au moins, avec moyenne et écart-type, pour pouvoir dire si 0,913 et 0,912 diffèrent réellement.
+\item \textbf{Évaluation hors domaine} : un petit jeu annoté à la main sur du texte non encyclopédique, pour mesurer la chute réelle.
+\item \textbf{Fusion des types rares} : regrouper BIO, VEHI, INST et MYTH en une classe « autre » rendrait le F1 macro plus stable.
+\item \textbf{Fenêtre glissante} au-delà de 128 sous-mots, pour récupérer les 38 étiquettes détruites du test.
+\end{enumerate}
+
+\section{Déploiement}
+\subsection{Architecture}
+Le modèle est livré avec quatre portes d’entrée, toutes branchées sur le même noyau \texttt{app.\allowbreak{}py} : une page Gradio, une page Streamlit, une API REST FastAPI et une image Docker. Le texte passe toujours par le même contrôle d’entrée, la même segmentation en phrases, la même inférence et la même construction des entités.
+
+\Needspace{17\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.182\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.818\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}
+\hline
+\textbf{Gradio} & app.py, 1 027 lignes : page locale, quatre onglets, export CSV, anonymisation. \\ \hline
+\textbf{Streamlit} & deploiement/streamlit\_app.py : page publique hébergée, mêmes onglets. \\ \hline
+\textbf{API REST} & deploiement/api.py : POST /predire, GET /sante, page HTML simple. \\ \hline
+\textbf{Docker} & Dockerfile et docker-compose.yml : une commande, poids montés en lecture seule. \\ \hline
+\textbf{Contrôle d’entrée} & deploiement/entree.py : texte vide, trop long, caractères inattendus. \\ \hline
+\textbf{Journal} & deploiement/journal.py : une ligne par requête, jamais la phrase. \\ \hline
+\end{longtable}}
+\subsection{Choix techniques et hébergement}
+\textbf{Hébergement de la page publique : Streamlit Community Cloud}
+
+\Needspace{17\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.235\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.765\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}
+\hline
+\textbf{Critère} & \textbf{Analyse} \\ \hline
+\textbf{Limites d’un Space Hugging Face} & Un Space Gradio ou Docker dépasse vite le matériel gratuit, et le GPU gratuit ZeroGPU limite un visiteur anonyme à environ deux minutes par jour. \\ \hline
+\textbf{Besoin de la démonstration} & Pas de GPU pour une phrase, mais une adresse (URL) stable. \\ \hline
+\textbf{Motif du choix de Streamlit} & Le service est gratuit et donne une adresse permanente. \\ \hline
+\textbf{Contrainte} & La plateforme lit seulement le fichier requirements.txt à la racine du dépôt, qui doit rester celui de l’entraînement, avec CUDA. \\ \hline
+\textbf{Solution retenue} & Une branche dédiée demo, avec son manifeste CPU, son app.py et son dossier deploiement/ à la racine. \\ \hline
+\end{longtable}}
+\textbf{Stockage des poids : Hugging Face}
+
+\begin{itemize}
+\item Les poids pèsent 440 Mo : ils sont trop volumineux pour Git sans extension dédiée.
+\item Le même dépôt Hugging Face alimente la page publique, l’API locale et le conteneur.
+\item Les empreintes des fichiers de poids et de CRF, recalculées après publication, sont identiques à celles des fichiers locaux.
+\end{itemize}
+\textbf{Ce qui est publié}
+
+\Needspace{13\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.154\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.846\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}
+\hline
+\textbf{Élément} & \textbf{Adresse ou nom} \\ \hline
+\textbf{Démonstration} & \url{https://ner-multinerd-fr-douaeelassal-aymaneelouazzanitouhami.streamlit.app/} \\ \hline
+\textbf{Poids du modèle} & \url{https://huggingface.co/douaeelassal/ner-multinerd-fr-v3} \\ \hline
+\textbf{Image Docker} & \url{https://hub.docker.com/r/anadouae1/ner-multinerd-fr} \\ \hline
+\end{longtable}}
+L’image se construit avec \texttt{docker compose up -\allowbreak{}-\allowbreak{}build}. Son nom, son empreinte et sa taille sont relevés dans \texttt{resultats/\allowbreak{}image\_\allowbreak{}docker.\allowbreak{}txt}.
+\subsection{Interfaces livrées}
+L’application met le modèle à la disposition de l’utilisateur : il fournit un texte et obtient les entités reconnues. La page publique comporte quatre onglets.
+
+\Needspace{15\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.125\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.403\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.472\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}
+\hline
+\textbf{Onglet} & \textbf{Ce que fait l’utilisateur} & \textbf{Ce qu’il obtient} \\ \hline
+\textbf{Extraction} & Saisit une phrase & Entités surlignées, tableau entité / type / début / fin, export CSV, anonymisation \\ \hline
+\textbf{Recherche} & Charge plusieurs fichiers .txt, .pdf ou .docx et indique une entité & La recherche de cette entité dans les fichiers \\ \hline
+\textbf{Comptage} & Analyse des documents & Les entités les plus citées \\ \hline
+\textbf{Export JSON} & Exporte le résultat & Le texte et les entités, accents conservés \\ \hline
+\end{longtable}}
+Sur la page, un encadré « À lire avant de tester » affiche les limites connues : majuscules nécessaires, dates complètes souvent manquées, textes d’apprentissage issus de Wikipédia et Wikinews.
+
+\section{Conclusion}
+Le système atteint ce que le mini-projet demandait, et l’écart entre les trois systèmes est établi par des mesures. La baseline CamemBERT gelé plus régression logistique rend un F1 micro de 0,774, avec 3 138 transitions invalides sur le test. Le fine-tuning complet de CamemBERT monte à 0,913, et 0,748 en macro, et ne laisse plus que 207 transitions invalides. Le champ aléatoire conditionnel avec masque IOB2 ne gagne pas de F1, 0,912 et 0,741, mais supprime totalement les transitions invalides, et fait passer le nombre de types prédits de 14 à 15.
+
+Trois enseignements se dégagent de ce travail. \textbf{Un} : sur cette tâche, le fine-tuning réduit surtout les omissions et les erreurs de frontière de la baseline ; ses erreurs restantes sont d’abord des entités manquées et des fausses alertes. \textbf{Deux} : le score F1 n’est pas un critère suffisant. Un modèle au score très légèrement inférieur peut être retenu parce que sa sortie reste cohérente ; c’est le cas ici, et la décision a été prise sur un critère annoncé avant la mesure, pas après. \textbf{Trois} : une partie des erreurs est inscrite dans le corpus. Quand 64 \% des années sont annotées \texttt{O}, un F1 TIME de 0,70 reflète en partie la fidélité du modèle à l’annotation.
+
+Les limites sont écrites : une graine, un domaine, des étiquettes argentées, un type quasi absent (BIO), et un écart de 0,001 entre V2 et V3 qui ne permet pas de les départager sur le F1 sans répétition. La démonstration, l’API, le conteneur et les poids sont publiés, et les commandes de reproduction sont données en annexe 8.3.
+\section{Annexes}
+\subsection{Répartition des tâches dans l’équipe}
+\Needspace{27\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.77\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.13\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Répartition réelle des responsabilités.}\\
+\hline
+\textbf{Phase} & \textbf{Travail} & \textbf{Responsable} \\ \hline\endhead
+1 & Choix du sujet, fiche, validation du 16/12 & les deux \\ \hline
+2 & Corpus : revue figée, effectifs, licence, empreintes, analyse exploratoire & les deux \\ \hline
+3 & Prétraitement : tokenisation, alignement, troncature, contrôles croisés & Douae \\ \hline
+4 & Baseline V1 : extraction des vecteurs, grille d’alpha & Douae \\ \hline
+5 & Fine-tuning V2 et amélioration V3, CRF plus masque IOB2 & Douae \\ \hline
+6 & Évaluation : eval.py, seqeval strict, transitions IOB2, journal des courbes & Aymane \\ \hline
+7 & Analyse d’erreurs : familles, confusions, exemples & Aymane \\ \hline
+8 & Démonstration : Gradio, Streamlit, API, Docker, tests & Douae \\ \hline
+9 & Dépôt Git, README, journal des décisions, poids publiés & les deux \\ \hline
+10 & Rapport et supports de soutenance & les deux \\ \hline
+\end{longtable}}
+\subsection{Déclaration d’usage des outils d’IA générative}
+Conformément à l’exigence 5.7 du sujet, l’usage est déclaré.
+
+\textbf{Outils utilisés.} Un assistant de code conversationnel (agent IA utilisé depuis l’environnement de développement), Gemini (Google), Grok (xAI), Claude (Anthropic) et un moteur de recherche documentaire. Aucun texte généré n’a été recopié sans relecture.
+
+\textbf{Tâches couvertes par ces outils.} Écriture et correction de scripts Python (prétraitement, entraînement, évaluation, démonstration, tests) et du \texttt{Dockerfile} ; rédaction des journaux de mesure ; reformulation et correction de passages du rapport, dont l’introduction.
+
+\subsection{Commandes de reproduction}
+Le protocole final se rejoue dans cet ordre. Aucune commande ne lit le test avant le gel du modèle.
+
+{\footnotesize\begin{verbatim}
+pip install -r requirements.txt
+python labels.py # ordre des 31 etiquettes
+python verifier_corpus.py --data-dir CHEMIN/data
+python recenser_corpus.py --data-dir CHEMIN/data
+python compter_types.py # controle croise des 51 nombres
+python eda.py # figures types, longueurs, equilibre
+python prepare.py # alignement et troncatures
+python v1_baseline.py # baseline, grille d'alpha
+python v2_finetune.py --epochs 8 --courbes
+python v3_crf.py --epochs 6 --courbes --depart modeles/v2_courbes/meilleur
+python predire_test_corrige.py # le test n'est lu qu'ici, une fois
+python eval.py # seqeval strict IOB2
+python controler_iob2.py # transitions invalides
+python mesurer_latence.py --poids DOSSIER_V3 --modele v3
+python -m pytest tests/test_api.py
+\end{verbatim}}
+Pour la démonstration locale et le conteneur :
+
+{\footnotesize\begin{verbatim}
+python app.py --modele v3 --poids DOSSIER_V3 --port 7860
+NER_POIDS=DOSSIER_V3 python deploiement/api.py
+NER_POIDS=DOSSIER_V3 docker compose up --build
+\end{verbatim}}
+\subsection{Inventaire des fichiers de preuve}
+{\footnotesize\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.611\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.389\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Où trouver chaque nombre cité.}\\
+\hline
+\textbf{Fichier} & \textbf{Contenu} \\ \hline\endhead
+\texttt{resultats/\allowbreak{}chiffres\_\allowbreak{}corpus.\allowbreak{}txt} & compteurs du corpus : types, longueurs, années, dates \\ \hline
+\texttt{resultats/\allowbreak{}recenser\_\allowbreak{}corpus.\allowbreak{}log} & sortie brute du script qui produit ce fichier \\ \hline
+\texttt{resultats/\allowbreak{}troncatures.\allowbreak{}txt} & effet mesuré de la fenêtre de 128 sous-mots \\ \hline
+\texttt{resultats/\allowbreak{}integrite\_\allowbreak{}corpus.\allowbreak{}txt} & empreintes SHA-256, doublons, recouvrements \\ \hline
+\texttt{resultats/\allowbreak{}scores\_\allowbreak{}comparatifs.\allowbreak{}csv} & note officielle des trois modèles \\ \hline
+\texttt{verifier.\allowbreak{}txt (racine)} & les trois fichiers de prédiction comptent le même test \\ \hline
+\texttt{resultats/\allowbreak{}tableau.\allowbreak{}txt} & mêmes nombres en texte, entités par type \\ \hline
+\texttt{resultats/\allowbreak{}scores\_\allowbreak{}par\_\allowbreak{}type.\allowbreak{}csv} & précision, rappel, F1 et support, type par type \\ \hline
+\texttt{eval\_\allowbreak{}v1.\allowbreak{}txt (racine), resultats/\allowbreak{}eval\_\allowbreak{}v2\_\allowbreak{}corrige.\allowbreak{}txt, eval\_\allowbreak{}v3\_\allowbreak{}corrige.\allowbreak{}txt} & rapports seqeval par type \\ \hline
+\texttt{iob2.\allowbreak{}txt (racine), resultats/\allowbreak{}iob2\_\allowbreak{}corrige.\allowbreak{}txt} & transitions invalides, paire par paire \\ \hline
+\texttt{resultats/\allowbreak{}v1\_\allowbreak{}journal.\allowbreak{}txt} & grille d’alpha, mémoire et découpe du temps de V1 \\ \hline
+\texttt{resultats/\allowbreak{}v2\_\allowbreak{}metriques.\allowbreak{}json, v3\_\allowbreak{}metriques.\allowbreak{}json} & courbes brutes, 8 et 6 époques \\ \hline
+\texttt{resultats/\allowbreak{}v2\_\allowbreak{}journal\_\allowbreak{}courbes.\allowbreak{}txt, v3\_\allowbreak{}journal\_\allowbreak{}courbes.\allowbreak{}txt} & courbes commentées, décision d’arrêt \\ \hline
+\texttt{resultats/\allowbreak{}analyse\_\allowbreak{}erreurs.\allowbreak{}txt} & familles d’erreurs, confusions, exemples \\ \hline
+\texttt{resultats/\allowbreak{}erreurs\_\allowbreak{}v1.\allowbreak{}csv, erreurs\_\allowbreak{}v2.\allowbreak{}csv, erreurs\_\allowbreak{}v3.\allowbreak{}csv} & lignes d’erreur du test, classables à la main \\ \hline
+\texttt{resultats/\allowbreak{}confusion\_\allowbreak{}v1.\allowbreak{}csv, confusion\_\allowbreak{}v2.\allowbreak{}csv, confusion\_\allowbreak{}v3.\allowbreak{}csv} & types attendus contre types prédits \\ \hline
+\texttt{resultats/\allowbreak{}latence.\allowbreak{}txt} & latences mesurées en CPU local \\ \hline
+\texttt{resultats/\allowbreak{}materiel\_\allowbreak{}local.\allowbreak{}txt} & RAM, CPU, Python et torch du poste local \\ \hline
+\texttt{resultats/\allowbreak{}controle\_\allowbreak{}demo\_\allowbreak{}2512.\allowbreak{}txt} & contrôle de la démo, en local et en ligne \\ \hline
+\texttt{resultats/\allowbreak{}pytest\_\allowbreak{}api.\allowbreak{}log} & sortie des sept tests de l’API \\ \hline
+\texttt{resultats/\allowbreak{}image\_\allowbreak{}docker.\allowbreak{}txt} & nom, empreinte et taille de l’image publiée \\ \hline
+\texttt{resultats/\allowbreak{}protocole\_\allowbreak{}evaluation.\allowbreak{}txt} & règle de lecture et interdits \\ \hline
+\texttt{DECISIONS.\allowbreak{}md} & décisions prises, avec leur date \\ \hline
+\end{longtable}}
+\subsection{Références}
+\begin{description}
+\item[{[1]}] S. Tedeschi and R. Navigli, \textit{MultiNERD: A Multilingual, Multi-Genre and Fine-Grained Dataset for Named Entity Recognition (and Disambiguation)}, Findings of NAACL 2022, p. 801–812, \texttt{https:/\allowbreak{}/\allowbreak{}aclanthology.\allowbreak{}org/\allowbreak{}2022.\allowbreak{}findings-\allowbreak{}naacl.\allowbreak{}60/\allowbreak{}}
+\item[{[2]}] L. Martin, B. Muller, P. J. Ortiz Suárez, Y. Dupont, L. Romary, É. de la Clergerie, D. Seddah et B. Sagot, \textit{CamemBERT: a Tasty French Language Model}, ACL 2020. Modèle \texttt{almanach/\allowbreak{}camembert-\allowbreak{}base}, \texttt{https:/\allowbreak{}/\allowbreak{}huggingface.\allowbreak{}co/\allowbreak{}almanach/\allowbreak{}camembert-\allowbreak{}base}
+\item[{[3]}] J. Lafferty, A. McCallum and F. Pereira, \textit{Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data}, ICML 2001.
+\item[{[4]}] L. Ramshaw and M. Marcus, \textit{Text Chunking using Transformation-Based Learning}, Third Workshop on Very Large Corpora, 1995.
+\item[{[5]}] H. Nakayama, \textit{seqeval: A Python framework for sequence labeling evaluation}, 2018, \texttt{https:/\allowbreak{}/\allowbreak{}github.\allowbreak{}com/\allowbreak{}chakki-\allowbreak{}works/\allowbreak{}seqeval}
+\item[{[6]}] E. F. Tjong Kim Sang and J. Veenstra, \textit{Representing Text Chunks}, EACL 1999.
+\item[{[7]}] J. Devlin, M.-W. Chang, K. Lee and K. Toutanova, \textit{BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding}, NAACL 2019.
+\item[{[8]}] I. Loshchilov and F. Hutter, \textit{Decoupled Weight Decay Regularization}, ICLR 2019.
+\item[{[9]}] T. Wolf et al., \textit{Transformers: State-of-the-Art Natural Language Processing}, EMNLP 2020.
+\item[{[10]}] Creative Commons, \textit{CC BY-NC-SA 4.0}, \texttt{https:/\allowbreak{}/\allowbreak{}creativecommons.\allowbreak{}org/\allowbreak{}licenses/\allowbreak{}by-\allowbreak{}nc-\allowbreak{}sa/\allowbreak{}4.\allowbreak{}0/\allowbreak{}deed.\allowbreak{}fr}
+\end{description}
+\end{document}

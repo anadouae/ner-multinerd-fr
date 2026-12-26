@@ -1,0 +1,26 @@
+C:\Users\daurinia\AppData\Local\Programs\Python\Python314\Lib\site-packages\seqeval\metrics\v1.py:57: UndefinedMetricWarning: Precision and F-score are ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+              precision    recall  f1-score   support
+
+        ANIM      0.448     0.250     0.320       549
+         BIO      0.000     0.000     0.000         5
+         CEL      0.806     0.485     0.606       266
+         DIS      0.478     0.406     0.439       409
+         EVE      0.740     0.664     0.700       676
+        FOOD      0.233     0.217     0.225       506
+        INST      0.528     0.194     0.284        98
+         LOC      0.865     0.830     0.847      9955
+       MEDIA      0.525     0.414     0.463       568
+        MYTH      0.727     0.443     0.551       336
+         ORG      0.669     0.600     0.632      1674
+         PER      0.954     0.940     0.947      9162
+       PLANT      0.439     0.287     0.347       491
+        TIME      0.520     0.500     0.510      3605
+        VEHI      0.364     0.273     0.312        44
+
+   micro avg      0.802     0.749     0.774     28344
+   macro avg      0.553     0.434     0.479     28344
+weighted avg      0.792     0.749     0.768     28344
+
+familles d'erreurs : [('entite manquee', 7588), ('frontiere', 5242), ('fausse alerte', 2807), ('mauvais type', 1216)]
+resultats\erreurs.csv : 16853 lignes a classer a la main
