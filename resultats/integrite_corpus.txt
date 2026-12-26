@@ -1,0 +1,19 @@
+# verifier_corpus.py lance le 25/12/2026 a 22:10
+# revue du corpus : 2814b78e7af4b5a1f1886fe7ad49632de4d9dd25
+# integrite seule : aucun modele lance, aucun score dans ce fichier
+   train        46227488 octets  sha256 03b32c35330bd2111071325145c069071f876691800ec2d7e14b518460e2a867
+               E:\ner_zip_aymane_build\data\train\train_fr.jsonl
+   validation    6245436 octets  sha256 45bdb9a7c46b13727a4160829a3964fb6d5793b8af620ede7e0139ae25340b11
+               E:\ner_zip_aymane_build\data\val\val_fr.jsonl
+   test          6283198 octets  sha256 88b4fdac9a22cb369c559fd6cfe04b90d8978dd7bcf82e7e5bd9bcde96358b98
+               E:\ner_zip_aymane_build\data\test\test_fr.jsonl
+
+lignes repetees a l'interieur d'un paquet (mots identiques)
+   train        140880 phrases,  138280 sequences differentes,  2600 lignes en trop,  10 sequences etiquetees differemment
+   validation    17610 phrases,   17409 sequences differentes,   201 lignes en trop,   4 sequences etiquetees differemment
+   test          17695 phrases,   17637 sequences differentes,    58 lignes en trop,   1 sequences etiquetees differemment
+
+recouvrement entre paquets (sequences de mots identiques)
+   validation dans le train : 89 sur 17409
+   test dans le train       : 69 sur 17637
+   validation et test       : 20 sequences communes

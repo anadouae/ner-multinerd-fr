@@ -188,7 +188,7 @@ La démo locale du 25/12 charge le V3 corrigé :
 |---|---|
 | `E:\ner_test_kaggle\modeles\meilleur_V3` | V3 retenu, époque 5, `crf.pt` présent |
 | `E:\poids_v3_echelle_complet` | anciens poids V3 du 22/12, non retenus |
-| Hugging Face | le V3 corrigé n'est pas encore publié |
+| Hugging Face `douaeelassal/ner-multinerd-fr-v3` | V3 corrigé publié le 25/12, empreintes identiques au fichier local |
 
 Les poids restent hors Git.
 
@@ -199,9 +199,9 @@ Aymane reçoit le zip `A_DONNER_A_AYMANE.zip`. Il n'a pas besoin du Drive.
 `config.yaml`. Une valeur changée = un essai différent. Le fichier
 `DECISIONS.md` explique chaque choix.
 
-Réglages de l'échelle du 22/12, lus dans les journaux : graine 1 ; V1 batch 32,
-2 passes, normalisation standard ; V2 et V3 batch 16, accumulation 2, 3 époques,
-lr 3e-5 ; V3 lr CRF 1e-3.
+Réglages retenus du 25/12 pour V2 et V3, lus dans `meilleur_V2/etat.json` et
+`meilleur_V3/etat.json` : batch 16, accumulation 2, lr 3e-5 ; V3 lr CRF 1e-3.
+V1 n'a pas été réentraîné : batch 32, 2 passes, normalisation standard. Graine 1.
 
 ## Qui fait quoi
 
@@ -296,8 +296,11 @@ Familles d'erreurs, une ligne = un mot :
 | Modèle | Entité manquée | Frontière | Fausse alerte | Mauvais type |
 |---|---|---|---|---|
 | V1 | 7 588 | 5 242 | 2 807 | 1 216 |
-| V2 | 2 585 | 818 | 1 747 | 919 |
-| V3 | 2 202 | 711 | 2 186 | 791 |
+| V2 | 2 278 | 827 | 2 064 | 746 |
+| V3 | 2 266 | 782 | 2 141 | 817 |
+
+Valeurs relues le 26/12 dans `resultats/erreurs_v2.csv` et `resultats/erreurs_v3.csv`,
+produites par la commande `erreurs` de `aymane.py`.
 
 ### Transitions IOB2
 
@@ -353,7 +356,14 @@ n'est pas recopié ici : il décrit l'essai du 21/12, pas l'échelle retenue.
 
 ## Démo
 
-Lancement local sur le V3 retenu, époque 5, avec `crf.pt`. Les poids restent hors Git :
+**Une seule commande, sans rien télécharger soi-même** — les poids V3 sont publics
+et `app.py` les récupère au premier lancement :
+
+```bash
+python app.py --modele v3
+```
+
+Sur le poste de l'équipe, les poids sont déjà sur disque, on les pointe directement :
 
 ```bash
 python app.py --poids E:\ner_test_kaggle\modeles\meilleur_V3 --modele v3 --port 7860
@@ -368,7 +378,14 @@ $env:NER_POIDS = "E:\ner_test_kaggle\modeles\meilleur_V3"
 streamlit run deploiement/streamlit_app.py
 ```
 
-La page Streamlit s'ouvre sur `http://127.0.0.1:8501`. Sans `NER_POIDS`, elle tente le dépôt Hugging Face `douaeelassal/ner-multinerd-fr-v3`. Ce dépôt public n'est pas encore le V3 corrigé du 25/12.
+La page Streamlit s'ouvre sur `http://127.0.0.1:8501`. Sans `NER_POIDS`, elle télécharge le V3 retenu depuis le dépôt public `douaeelassal/ner-multinerd-fr-v3` : `model.safetensors` 440 244 732 o, sha256 `2f3269cd…`, et `crf.pt` 6 013 o, sha256 `84ec44fa…`. Les empreintes ont été recalculées après publication et comparées au fichier local : identiques. Contrôle des deux voies consigné dans `resultats/controle_demo_2512.txt`.
+
+La même page est publiée sur Streamlit Community Cloud depuis la branche
+`demo` :
+`https://ner-multinerd-fr-douaeelassal-aymaneelouazzanitouhami.streamlit.app/`.
+La branche `demo` porte le `requirements.txt` CPU lu par la plateforme, son
+`app.py` et son dossier `deploiement/` à la racine ; le `requirements.txt` de
+la branche principale reste celui de l'entraînement, avec CUDA.
 
 ## API REST
 
@@ -399,6 +416,12 @@ docker compose up --build
 ```
 
 L'API du conteneur s'ouvre sur `http://127.0.0.1:8000`. Les poids restent hors de l'image : le dossier `NER_POIDS` est monté en lecture seule dans `/poids`.
+
+L'image construite est publiée sur Docker Hub sous le nom
+`anadouae1/ner-multinerd-fr:latest`, digest
+`sha256:a14153c1c791542acee6e6615f37db08a8cd0233c69b8159e47f32822dfd5858`,
+522 860 996 octets compressés, plateforme `linux/amd64`, relevé du 25/12/2026
+dans `resultats/image_docker.txt`.
 
 Quatre onglets :
 
@@ -457,6 +480,14 @@ Ils ont été utilisés depuis le Dataset Kaggle `ner-modeles-corriges` du compt
 `E:\ner_test_kaggle\modeles` sur le poste du projet. Pour rejouer la
 prédiction : `predire_test_corrige.py`, puis `eval.py`. Les anciens
 `pred_v2.json` et `pred_v3.json` ne doivent pas être écrasés.
+
+Endroits publics du V3 retenu, vérifiés le 25/12/2026 :
+
+| Endroit | Ce qu'il contient |
+|---|---|
+| [`douaeelassal/ner-multinerd-fr-v3`](https://huggingface.co/douaeelassal/ner-multinerd-fr-v3) | `model.safetensors` 440 244 732 o, `crf.pt` 6 013 o, `config.json`, tokenizer |
+| [`anadouae1/ner-multinerd-fr:latest`](https://hub.docker.com/r/anadouae1/ner-multinerd-fr) | image `linux/amd64`, 522 860 996 o compressés, sans les poids |
+| [page publique](https://ner-multinerd-fr-douaeelassal-aymaneelouazzanitouhami.streamlit.app/) | démonstration Streamlit, quatre onglets, poids lus du dépôt Hugging Face |
 
 ## Ce qu'Aymane mesure
 

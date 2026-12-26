@@ -1,0 +1,26 @@
+# prepare.py lance le 25/12/2026 a 22:02
+# commande : python prepare.py --subset 0 --graine 1
+# tokenizer : CamembertTokenizer is_fast=True, fenetre de 128 sous-mots
+
+>128_sm = phrases comptant plus de 128 sous-mots avant troncature.
+mot_perdu = phrases ou au moins un mot entier disparait de la fenetre.
+etiquettes_detruites = parmi ces mots, ceux qui portaient B- ou I- : le cout
+reel de la fenetre, qui se payera en faux negatifs au F1 d'entites.
+
+split        phrases  >128_sm  mot_perdu  mots_perdus  etiquettes_detruites  %_phrases
+--------------------------------------------------------------------------------------
+train        140880      147        140        2927                   242     0.099
+validation    17610       26         26         424                    13     0.148
+test          17695       28         27         546                    38     0.153
+--------------------------------------------------------------------------------------
+total        176185      201        193        3897                   293     0.110
+
+controle croise train : prepare.py compte 147 phrases au-dessus de 128 sous-mots, eda.py en annoncait 147 (resultats/chiffres_corpus.txt) -> identique
+alignement : 20 phrases tirees au hasard (graine 1), reconstruites mot par mot puis comparees aux etiquettes d'origine : 20/20 identiques
+regle : etiquette sur le premier sous-mot du mot, -100 sur les autres, sur <s> et </s>
+un mot perdu recoit O au niveau mot ; il reste dans le calcul du score
+consequence pour V1, V2, V3 : les phrases rognees produiront des entites manquantes
+aucun modele lance ici : ce fichier contient des compteurs, pas des resultats
+
+phrase la plus amputee du train :
+  index 59393 : 266 mots, 352 sous-mots avant, 128 apres, 172 mots passes a O, 1 etiquette(s) d'entite detruite(s)

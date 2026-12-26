@@ -1,0 +1,15 @@
+# Poste local de l'équipe, relevé le 25/12/2026 à 23:50
+# commande : python (GlobalMemoryStatusEx) + powershell Get-CimInstance
+# matériel seul : aucun modèle lancé, aucun score dans ce fichier
+
+systeme      Microsoft Windows 11 Home Single Language
+cpu          13th Gen Intel(R) Core(TM) i9-13900H, 20 processeurs logiques
+memoire      16 794 562 560 octets physiques, soit 15,64 Go
+python       3.14.3
+torch        2.14.1+cpu
+cuda         torch.cuda.is_available() -> False (aucun GPU détecté)
+
+consequence mesuree : une mise à jour d'AdamW sur les 110,1 M paramètres de V2
+n'est pas tentée sur ce poste, elle l'a été sur le T4 de Kaggle (16 Go).
+Le poste local ne sert qu'à la démo, aux tests de l'API et à la latence CPU
+(reportées dans resultats/latence.txt).

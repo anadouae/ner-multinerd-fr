@@ -948,8 +948,13 @@ def principal():
                 raise SystemExit("ARRET : le Space ne charge que le modele V3.")
             depot = opt.depot or os.environ.get("NER_HF_DEPOT") or DEPOT_V3
             opt.poids = telecharger_poids(depot)
-    elif not opt.poids or not opt.modele:
-        raise SystemExit("ARRET : indique --poids et --modele.")
+    elif not opt.modele:
+        raise SystemExit("ARRET : indique --modele (v2 ou v3).")
+    elif not opt.poids:
+        if opt.modele != "v3":
+            raise SystemExit("ARRET : seuls les poids V3 sont publics, indique --poids pour V2.")
+        depot = opt.depot or os.environ.get("NER_HF_DEPOT") or DEPOT_V3
+        opt.poids = telecharger_poids(depot)
 
     if opt.test:
         vide = analyser("", opt.poids, opt.modele)

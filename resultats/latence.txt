@@ -1,0 +1,17 @@
+# mesurer_latence.py lance le 25/12/2026 a 22:02
+# poids : E:\ner_test_kaggle\modeles\meilleur_V3 (modele v3)
+# machine : Windows 11 AMD64, Python 3.14.3
+# bibliotheques : torch 2.14.1+cpu, transformers 5.27.1
+# appareil : cpu
+# latences brutes, en millisecondes ; cache vide a chaque passe ; aucun score
+chargement des poids : 31641 ms
+courte           39 caracteres  mediane   150.1 ms  min   121.2  max   451.7
+               entites : [["Marie Curie", "PER"], ["Varsovie", "LOC"], ["1867", "TIME"]]
+moyenne         115 caracteres  mediane   178.7 ms  min   139.1  max   196.1
+               entites : [["carnaval de Dunkerque", "EVE"], ["Grand-Place", "LOC"]]
+longue          319 caracteres  mediane   320.7 ms  min   290.4  max   347.8
+               entites : [["des Nations unies pour l'éducation, la science et la culture", "ORG"], ["Paris", "LOC"], ["ministère de la Culture", "ORG"], ["France", "LOC"], ["Franck Riester", "PER"], ["nationale", "LOC"]]
+trois phrases   139 caracteres  mediane   761.8 ms  min   669.8  max  1117.1
+               entites : [["Napoléon", "PER"], ["Ajaccio", "LOC"], ["1769", "TIME"], ["Notre-Dame de Paris", "LOC"], ["musée de l'Armée", "LOC"], ["Invalides", "LOC"]]
+sans entité      55 caracteres  mediane   349.9 ms  min   315.3  max   537.6
+               entites : []

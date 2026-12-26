@@ -1,0 +1,24 @@
+# controle_demo_2512.txt — controle de la demonstration sur les poids retenus
+# lance le 25/12/2026 a 22:12, deux voies independantes, meme phrase de controle
+# phrase : "Marie Curie est née à Varsovie en 1867."
+# attendu : Marie Curie = PER, Varsovie = LOC, 1867 = TIME
+# aucun score dans ce fichier : une phrase, pas un jeu de test
+
+[local] commande : python mesurer_latence.py --poids E:\ner_test_kaggle\modeles\meilleur_V3 --modele v3
+[local] sortie   : Marie Curie PER 0:11 | Varsovie LOC 22:30 | 1867 TIME 34:38
+[local] machine  : Windows 11 AMD64, Python 3.14.3, torch 2.14.1+cpu, transformers 5.27.1
+[local] poids    : model.safetensors 440 244 732 o, sha256 2f3269cd..., crf.pt 6 013 o, sha256 84ec44fa...
+[local] journal  : resultats/latence.txt
+
+[public] URL     : https://ner-multinerd-fr-douaeelassal-aymaneelouazzanitouhami.streamlit.app/
+[public] branche : demo, modele V3, poids lus depuis douaeelassal/ner-multinerd-fr-v3
+[public] sortie  : Marie Curie PER 0:11 | Varsovie LOC 22:30 | 1867 TIME 34:38
+[public] tableau : entite, type, debut, fin — positions en indices de caracteres, fin exclue
+[public] anonymise : "X a lieu à Y en Z."
+[public] texte vide refuse : « Le texte est vide. » (constate sans saisir)
+[public] capture : rapport/captures/demo_streamlit_cloud.png
+
+[verdict] les deux voies rendent les trois memes entites, avec les memes positions.
+[verdict] limites affichees sur la page : majuscules necessaires, date complete souvent manquee.
+[reserve] la mesure du 25/12 est faite depuis un navigateur separe, sur la page publique ;
+          elle ne remplace pas les 7 tests automatises de l'API (tests/test_api.py).

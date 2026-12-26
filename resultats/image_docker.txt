@@ -1,0 +1,13 @@
+# image_docker.txt - taille de l'image publiée, relevée sur l'API Docker Hub
+# relevé le 25/12/2026, requête GET anonyme :
+#   https://hub.docker.com/v2/repositories/anadouae1/ner-multinerd-fr/tags/latest
+# nom        : anadouae1/ner-multinerd-fr:latest
+# digest     : sha256:a14153c1c791542acee6e6615f37db08a8cd0233c69b8159e47f32822dfd5858
+# full_size  : 522860996 octets compressés
+# plateforme : linux/amd64, une seule image dans le manifeste
+# last_updated : 2026-12-25T13:53:54.76965Z
+# repository : 33969239 (identifiant interne Docker Hub)
+# construction locale : docker compose up --build, à partir de Dockerfile et
+#   docker-compose.yml du dépôt ; les poids sont montés en lecture seule, ils ne
+#   sont pas couchés dans une couche de l'image.
+# aucun score dans ce fichier : c'est une mesure de déploiement, pas d'évaluation.
