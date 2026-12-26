@@ -1,0 +1,21 @@
+# ESSAI COURBES V2 : fine-tuning CamemBERT, echelle complete, selection sur la validation.
+[materiel] lr=3e-05 batch=16 accum=2 (source : modeles/meilleur_V2/etat.json)
+[donnees] train 140880 phrases, validation 17610 phrases, test non lu
+[trace] lignes regenerees le 25/12/2026 depuis resultats/v2_metriques.json, aucune valeur inventee
+[epoque] 1/8 perte 0.0383 perte_train_pas 0.2056 perte_val 0.0547 f1_train 0.9221 f1_val 0.8875
+[meilleur] epoque 1 f1_val 0.8875
+[epoque] 2/8 perte 0.0230 perte_train_pas 0.0345 perte_val 0.0411 f1_train 0.9436 f1_val 0.9040
+[meilleur] epoque 2 f1_val 0.9040
+[epoque] 3/8 perte 0.0171 perte_train_pas 0.0245 perte_val 0.0394 f1_train 0.9561 f1_val 0.9106
+[meilleur] epoque 3 f1_val 0.9106
+[epoque] 4/8 perte 0.0127 perte_train_pas 0.0190 perte_val 0.0411 f1_train 0.9653 f1_val 0.9143
+[meilleur] epoque 4 f1_val 0.9143
+[epoque] 5/8 perte 0.0106 perte_train_pas 0.0154 perte_val 0.0431 f1_train 0.9704 f1_val 0.9158
+[meilleur] epoque 5 f1_val 0.9158
+[epoque] 6/8 perte 0.0085 perte_train_pas 0.0127 perte_val 0.0473 f1_train 0.9763 f1_val 0.9163
+[meilleur] epoque 6 f1_val 0.9163
+[epoque] 7/8 perte 0.0070 perte_train_pas 0.0105 perte_val 0.0506 f1_train 0.9803 f1_val 0.9167
+[meilleur] epoque 7 f1_val 0.9167
+[epoque] 8/8 perte 0.0059 perte_train_pas 0.0088 perte_val 0.0527 f1_train 0.9835 f1_val 0.9159
+[fin] 8 epoques jouees, meilleur f1_val 0.9167 a l'epoque 7, epoque 8 sans progres, arret automatique : validation sans progres
+[reglage] modele retenu epoque 7, choisi sur la validation, test non lu

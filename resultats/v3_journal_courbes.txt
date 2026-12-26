@@ -1,0 +1,18 @@
+[materiel] cuda fp16=True batch=16 accum=2 effectif=32 lr=3e-05 lr_crf=0.001 graine=1
+[depart] transformeur repris depuis /content/drive/MyDrive/ner-corrige/sortie/meilleur_V2
+[crf] 31x31 transitions + 62 seuils = 1023 parametres ajoutes aux 110.1 M du transformeur
+[legalite] 435 transitions interdites sur 961 et 15 debuts interdits (penalite -10000) : Viterbi ne peut plus emettre I-X apres O
+[donnees] train 140880 phrases, validation 17610 phrases, test non lu
+[memoire] 110.1 M parametres dont 1023 de CRF : 0,44 Go de poids + 0,44 Go de gradients + 0,89 Go d'etat AdamW, plus les activations de 16 phrases x 128 sous-mots
+[trace] lignes regenerees le 25/12/2026 depuis resultats/v3_metriques.json, aucune valeur inventee
+[epoque] 1/6 perte 0.1596 perte_train_pas 0.2046 perte_val 1.1325 f1_train 0.9785 f1_val 0.9142
+[meilleur] epoque 1 f1_val 0.9142
+[epoque] 2/6 perte 0.1308 perte_train_pas 0.1703 perte_val 1.0762 f1_train 0.9827 f1_val 0.9126
+[epoque] 3/6 perte 0.0974 perte_train_pas 0.1392 perte_val 1.1535 f1_train 0.9873 f1_val 0.9143
+[meilleur] epoque 3 f1_val 0.9143
+[epoque] 4/6 perte 0.0913 perte_train_pas 0.1111 perte_val 1.1906 f1_train 0.9885 f1_val 0.9101
+[epoque] 5/6 perte 0.0421 perte_train_pas 0.1130 perte_val 1.1613 f1_train 0.9954 f1_val 0.9187
+[meilleur] epoque 5 f1_val 0.9187
+[epoque] 6/6 perte 0.0308 perte_train_pas 0.0826 perte_val 1.3259 f1_train 0.9964 f1_val 0.9159
+[fin] 6 epoques jouees, meilleur f1_val 0.9187 a l'epoque 5, epoque 6 sans progres, arret automatique : validation sans progres
+[reglage] modele retenu epoque 5, choisi sur la validation, test non lu
