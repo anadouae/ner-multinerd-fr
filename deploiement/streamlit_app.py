@@ -115,6 +115,27 @@ def page():
         header[data-testid="stHeader"] { visibility: hidden; height: 0; }
         footer { visibility: hidden; }
         .stDeployButton { display: none; }
+        [class*="st-key-exemple_"] button {
+          background: #eaf2fb;
+          border: 1px solid #cddff0;
+          box-shadow: none;
+          color: #2b5f96;
+          font-weight: 500;
+          padding: 3px 9px;
+          min-height: 0;
+          line-height: 1.35;
+          text-align: left;
+        }
+        [class*="st-key-exemple_"] button p {
+          font-size: 0.8rem;
+          color: #2b5f96;
+          margin: 0;
+        }
+        [class*="st-key-exemple_"] button:hover,
+        [class*="st-key-exemple_"] button:focus {
+          background: #dcebf8;
+          border-color: #9dc4ea;
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -127,7 +148,7 @@ def page():
     )
 
     with onglet1:
-        texte = st.text_area("Texte", height=140, key="texte_extraction")
+        texte = st.text_area("Texte", height=96, key="texte_extraction")
         st.caption("Exemples prêts. Un clic remplit le texte et lance l'analyse.")
         colonnes = st.columns(2)
         for index, (phrase, attendu) in enumerate(PHRASES_VITESSE):
@@ -215,7 +236,7 @@ def page():
             if anonyme["vide"]:
                 st.write(anonyme["texte"])
             else:
-                st.text_area("Texte anonymisé", anonyme["texte"], height=140)
+                st.text_area("Texte anonymisé", anonyme["texte"], height=96)
 
     with onglet2:
         st.write(TEXTE_RECHERCHE)
@@ -334,7 +355,7 @@ def page():
 
     with onglet4:
         st.write(TEXTE_JSON)
-        texte = st.text_area("Texte", height=140, key="texte_json")
+        texte = st.text_area("Texte", height=96, key="texte_json")
         if st.button("Exporter JSON"):
             debut = time.perf_counter()
             resultat = analyser(texte or "", poids, "v3")
