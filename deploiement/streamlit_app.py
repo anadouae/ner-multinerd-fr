@@ -299,7 +299,9 @@ def page():
     )
     st.markdown("<style>" + CSS_FOND + "</style>", unsafe_allow_html=True)
     st.html(html_fond())
-    st.markdown(entete_html(), unsafe_allow_html=True)
+    # st.html et non st.markdown : le logo est une URI data:image, que le
+    # sanitiseur de st.markdown retire.
+    st.html(entete_html())
 
     poids = preparer()
     onglet1, onglet2, onglet3, onglet4, onglet5 = st.tabs(
