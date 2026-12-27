@@ -240,13 +240,6 @@ def page():
           padding: 12px 16px;
           box-shadow: 0 2px 10px rgba(16, 50, 79, 0.06);
         }
-        .ner-auteurs {
-          flex: 0 0 auto;
-          text-align: right;
-          color: #5f6b7a;
-          font-size: 0.86rem;
-          line-height: 1.45;
-        }
         [data-testid="stTabs"] [role="tablist"] {
           position: sticky;
           top: 0;
