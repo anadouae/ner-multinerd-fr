@@ -26,10 +26,14 @@ Les poids ne sont pas dans Git. Voir la section « Poids corrigés ».
 python -m pip install -r requirements.txt
 ```
 
-Python **3.14.3** sur le poste de travail : les treize paquets du fichier
-s'y installent et s'y exécutent — dont cinq qui manquaient
-(`seqeval`, `pytorch-crf`, `accelerate`, `gradio`, `sentencepiece`), mesurés le
-16/12/2026, sortie consignée dans `resultats/etape0_env.txt`. Un Python 3.13 est
+Python **3.14.3** sur le poste de travail : les dix-sept paquets du fichier
+s'y installent et s'y exécutent — dont quatre qui manquaient
+(`seqeval`, `pytorch-crf`, `gradio`, `sentencepiece`), mesurés le
+16/12/2026. Le relevé de versions était écrit dans `resultats/etape0_env.txt` ;
+ce fichier a été retiré du dépôt le 25/12/2026, et les notes retenues se lisent
+dans `resultats/eval_v1.txt`, `resultats/eval_v2_corrige.txt` et
+`resultats/eval_v3_corrige.txt`. `accelerate` et `pyyaml` ont quitté le manifeste
+le 27/12/2026 : aucun script du dépôt ne les importe. Un Python 3.13 est
 aussi présent sur la machine ; on l'utilise seulement si `pip` refuse un paquet.
 
 ```bash
@@ -193,11 +197,16 @@ La démo locale du 25/12 charge le V3 corrigé :
 
 Les poids restent hors Git.
 
-Aymane reçoit le zip `A_DONNER_A_AYMANE.zip`. Il n'a pas besoin du Drive.
+Aymane reçoit le guide d'exécution Git et les deux fichiers
+`resultats/pred_v2_corrige.json` et `resultats/pred_v3_corrige.json`, désormais
+aussi dans le dépôt. Il n'a pas besoin du Drive.
 
 ## Où sont les réglages
 
-`config.yaml`. Une valeur changée = un essai différent. Le fichier
+Dans le code : `v2_finetune.py:54-58` porte `LR = 3e-5`, `BATCH = 16` et
+`EPOCHS = 3`, et `v3_crf.py` reprend ces constantes en y ajoutant le lr CRF
+1e-3. `config.yaml` reste une **fiche indicative** : aucun script du dépôt ne le
+lit, sa valeur `learning_rate` doit donc être relue dans le code. Le fichier
 `DECISIONS.md` explique chaque choix.
 
 Réglages retenus du 25/12 pour V2 et V3, lus dans `meilleur_V2/etat.json` et

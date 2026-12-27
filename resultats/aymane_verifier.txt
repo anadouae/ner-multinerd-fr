@@ -1,0 +1,10 @@
+== Controle des fichiers recus ==
+[OK]  eval.py est la : tu es dans le bon dossier
+[OK]  controler_iob2.py est la : tu es dans le bon dossier
+[OK]  la bibliotheque seqeval est installee
+[OK]  la bibliotheque matplotlib est installee
+[OK]  V1 : pred_v1_complet.json, 13701313 octets, 17695 phrases, 28344 entites
+[OK]  V2 : pred_v2_corrige.json, 13720031 octets, 17695 phrases, 28344 entites
+[OK]  V3 : pred_v3_corrige.json, 13719736 octets, 17695 phrases, 28344 entites
+
+TOUT EST BON : tu peux passer a l'etape suivante.

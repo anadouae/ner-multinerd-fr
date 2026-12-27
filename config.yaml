@@ -1,10 +1,14 @@
-# Le seul fichier qu'Aymen modifie. Une valeur changee = un essai different.
+# Fiche indicative, pas une configuration lue par le code.
+# Aucun script du depot n'importe la bibliotheque yaml : les reglages qui comptent
+# vraiment se lisent dans v2_finetune.py:54-58 (LR = 3e-5, BATCH = 16, EPOCHS = 3),
+# dans v3_crf.py (lr CRF 1e-3) et dans app.py:242 (DEPOT_V3). Corrigee le
+# 27/12/2026 : learning_rate valait 2e-5, une valeur d'aucun essai retenu.
 modele: almanach/camembert-base
 max_len: 128
 batch: 16
 epochs: 3
 graine: 1
-learning_rate: 0.00002
+learning_rate: 0.00003
 tetes:
   - lineaire
-hub_repo: ""
+hub_repo: douaeelassal/ner-multinerd-fr-v3
