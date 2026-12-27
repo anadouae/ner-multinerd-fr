@@ -13,9 +13,9 @@ La version rendue le 04/01/2027 sera poussée par-dessus.
 
 | Fichier | Rôle |
 |---|---|
-| `rapport_NER.tex` | la source unique, 568 lignes, aucun `\input` |
+| `rapport_NER.tex` | la source unique, 571 lignes, aucun `\input` |
 | `img/` | les 12 images du bundle (10 insérées, 2 non insérées : `docker.png`, `p19_0.png`) |
-| `rapport_NER.pdf` | la compilation de cette source, 25 pages |
+| `rapport_NER.pdf` | la compilation de cette source, 22 pages dont 19 hors annexes |
 
 Les sorties de compilation (`.aux`, `.log`, `.out`, `.toc`) ne sont pas dans
 Git : elles se régénèrent.
@@ -35,15 +35,18 @@ xelatex rapport_NER.tex
 
 Le premier passage écrit `rapport_NER.toc`, les deux suivants stabilisent le
 sommaire et les renvois. Le contrôle fait ici : trois passages, code de sortie
-0, aucune ligne `!` dans le journal, `Output written on rapport_NER.pdf
-(25 pages)`.
+0, aucune ligne `!` dans le journal, aucune « Reference … undefined »,
+`Output written on rapport_NER.pdf (22 pages)`.
 
-Le PDF poussé dans ce dossier a été produit comme ci-dessus le 26/12/2026 à
-22 h 24 (411 195 octets). Son texte a été comparé page à page à celui du
-fichier `rapport_NER_latex_corrige_2612.pdf` (411 199 octets, sha256
-`6818378c94695cdda613272aac57ed5d473dc83d21c9edba99cb8e3a0414ce8b`,
-25 pages) : identique sur les 25 pages. L'écart de 4 octets vient de
-l'horodatage interne du PDF.
+Le PDF poussé dans ce dossier a été produit comme ci-dessus le 27/12/2026 à
+20 h 43 (412 085 octets, sha256
+`688e8ae2088d027ad989c059c63011f0a9222d3fa80b7fb357f592ab66e6ead2`). Il
+remplace le PDF du 26/12 (411 195 octets, 25 pages), dont le texte n'avait pas
+été corrigé. Le corps tient en 19 pages hors annexes, dans la fourchette
+15-20 de l'exigence 6.1. Quatre réglages purement typographiques ont été
+nécessaires pour y tenir, aucun texte retiré : marges verticales 2,1 cm →
+1,95 cm, interligne 1 → 0,96, hauteur de lignes de tableau 1,25 → 1,06, et
+cinq figures plafonnées à 0,46 `textheight` (deux courbes à 0,5).
 
 Les chemins d'images sont relatifs à ce dossier, donc la compilation se lance
 depuis `rapport/`, pas depuis la racine du dépôt.

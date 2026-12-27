@@ -1,7 +1,7 @@
 % Compiler avec XeLaTeX (deux ou trois passes)
 \documentclass[11pt]{article}
 \usepackage{fontspec,graphicx,xcolor,array,longtable,float,caption,needspace,enumitem,tabularx}
-\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage[a4paper,top=1.95cm,bottom=1.95cm,left=2cm,right=2cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \setmonofont{lmmono10-regular.otf}[Scale=0.95]
@@ -11,8 +11,9 @@
 \renewcommand{\figurename}{Figure}
 \renewcommand{\tablename}{Tableau}
 \captionsetup{font=small,labelfont=bf,labelsep=colon}
+\linespread{0.96}\selectfont
 \setlength{\parindent}{15pt}\setlength{\emergencystretch}{3em}
-\renewcommand{\arraystretch}{1.25}
+\renewcommand{\arraystretch}{1.06}
 \def\u#1{{\scriptsize\ttfamily #1}}
 \begin{document}
 \begin{titlepage}\coverfont\parindent0pt
@@ -129,12 +130,12 @@ BIO & 16 & 1 & 5 \\ \hline
 \end{longtable}}
 \textbf{Longueurs.} En mots entiers, le train a une moyenne de 24,2 mots par phrase, 95 \% des phrases en dessous de 47, et un maximum de 266. En sous-mots CamemBERT, la moyenne monte à 33,5, le 95\textsuperscript{e} percentile à 63 et le maximum à 352. Les deux chiffres sont vrais mais ne comptent pas la même unité : le rapport les cite toujours séparément. 21 phrases dépassent 128 \textit{mots}, 147 dépassent 128 \textit{sous-mots}.
 
-\begin{figure}[H]\centering\includegraphics[width=0.69\linewidth,height=.6\textheight,keepaspectratio]{img/p6_0.png}\caption{Distribution des longueurs de phrases dans le train.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.69\linewidth,height=.46\textheight,keepaspectratio]{img/p6_0.png}\caption{Distribution des longueurs de phrases dans le train.}\end{figure}
 \textbf{Classe majoritaire.} 87,52 \% des mots du train portent l’étiquette \texttt{O} (89,05 \% en validation, 89,21 \% en test). Seules 21 phrases du train ne contiennent aucune entité. Autrement dit, la quasi-totalité des phrases contient au moins une entité, mais presque tous ses mots sont hors entité : le déséquilibre est d’abord celui de la classe \texttt{O}, pas seulement celui des types entre eux.
 
 \textbf{Limites de l’annotation des entités temporelles.} Deux mesures, faites sur le train et sur la validation seulement, expliquent par avance une grande partie des erreurs du modèle. Sur les 49 801 mots de quatre chiffres compris entre 1000 et 2099 du train, 32 047 sont étiquetés \texttt{O} et 16 557 seulement sont étiquetés TIME. Sur les 2 055 suites « jour + mois + année » du train, 1 738 sont entièrement en \texttt{O}. En validation : 3 632 années sur 6 275 en \texttt{O}, et 102 dates complètes sur 124 entièrement en \texttt{O}. Un modèle fidèle à ce corpus apprendra donc à ignorer la majorité des dates. Ce n’est pas un défaut d’entraînement, c’est la consigne que le corpus donne.
 
-\begin{figure}[H]\centering\includegraphics[width=0.66\linewidth,height=.6\textheight,keepaspectratio]{img/p7_0.png}\caption{Répartition des mots entre O et entités, par paquet.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.66\linewidth,height=.46\textheight,keepaspectratio]{img/p7_0.png}\caption{Répartition des mots entre O et entités, par paquet.}\end{figure}
 \subsection{Prétraitement et justification}
 Le prétraitement est volontairement minimal, parce que le corpus est déjà découpé, déjà étiqueté, et déjà propre.
 
@@ -181,7 +182,7 @@ Trois systèmes sont comparés, jamais sur trois tests différents. Le tableau 6
  & \textbf{V1 baseline} & \textbf{V2 fine-tuning} & \textbf{V3 + CRF} \\ \hline\endhead
 Représentation & CamemBERT gelé & CamemBERT appris & CamemBERT appris \\ \hline
 Tête & régression logistique & linéaire 31 labels & linéaire + CRF 31 labels \\ \hline
-Paramètres appris & 768 × 31 + 31 & 110,6 M & 110,1 M + 1 023 \\ \hline
+Paramètres appris & 768 × 31 + 31 & 110,1 M & 110,1 M + 1 023 \\ \hline
 Séquence & indépendante par mot & indépendante par mot & dépendante, masque IOB2 \\ \hline
 Perte & entropie croisée & entropie croisée & log-vraisemblance par chaîne \\ \hline
 Décodeur & arg max & arg max & Viterbi contraint \\ \hline
@@ -189,7 +190,7 @@ Décodeur & arg max & arg max & Viterbi contraint \\ \hline
 \subsection{V1 — la baseline : CamemBERT gelé et classifieur linéaire}
 La baseline répond à l’exigence du sujet d’une approche simple servant de point de comparaison : les poids de CamemBERT restent figés et seul un classifieur linéaire est entraîné.
 
-\textbf{Principe.} CamemBERT est chargé, gelé (\texttt{requires\_\allowbreak{}grad=\allowbreak{}False}), et sert uniquement de fonction d’attributs. Pour chaque mot, les vecteurs de ses sous-mots sont moyennés, ce qui donne un vecteur de 768 dimensions, valeur lue dans le \texttt{config.\allowbreak{}json} du modèle. Une régression logistique multiclasse (\texttt{SGDClassifier}, \texttt{loss=\allowbreak{}'log\_\allowbreak{}loss'}) classe chaque mot indépendamment. Les 3 404 593 mots du train deviennent 3 401 666 vecteurs de 768 dimensions (les 2 927 mots manquants sont ceux perdus par la troncature), stockés en float16 par lots de 2 000 phrases, soit 4,87 Go sur disque — 9,74 Go si la tête les empilait tous en float32. Elle ne les empile jamais : la tête lit un lot à la fois, 159 Mo au pic.
+\textbf{Principe.} CamemBERT est chargé, gelé (\texttt{requires\_\allowbreak{}grad=\allowbreak{}False}), et sert uniquement de fonction d’attributs. Pour chaque mot, le vecteur retenu est celui de son \textit{premier} sous-mot, lu par \texttt{cache[n, positions]} avec une assertion « un vecteur par mot garde » (\texttt{v1\_\allowbreak{}baseline.py}, lignes 238 à 240) : aucune moyenne n’est faite sur les sous-mots, et c’est la règle d’alignement relevée ligne 20 de \texttt{resultats/\allowbreak{}troncatures.\allowbreak{}txt}. Le vecteur fait 768 dimensions, valeur lue dans le \texttt{config.\allowbreak{}json} du modèle. Une régression logistique multiclasse (\texttt{SGDClassifier}, \texttt{loss=\allowbreak{}'log\_\allowbreak{}loss'}) classe chaque mot indépendamment. Les 3 404 593 mots du train deviennent 3 401 666 vecteurs de 768 dimensions (les 2 927 mots manquants sont ceux perdus par la troncature), stockés en float16 par lots de 2 000 phrases, soit 4,87 Go sur disque — 9,74 Go si la tête les empilait tous en float32. Elle ne les empile jamais : la tête lit un lot à la fois, 159 Mo au pic.
 
 \textbf{Réglage.} Le seul hyperparamètre réglé est \texttt{alpha}, le coefficient de pénalisation L2. Neuf valeurs sont testées, de 1e-07 à 1e-03, un point par demi-décade ; 1e-04, le défaut de scikit-learn, se trouve ainsi à l’intérieur de la grille et non à une extrémité. La sélection se fait sur la validation, avec le F1 micro strict. Le tableau 7 recopie les neuf lignes \texttt{[reglage]} du journal \texttt{resultats/\allowbreak{}v1\_\allowbreak{}journal.\allowbreak{}txt}.
 
@@ -201,11 +202,11 @@ F1 macro & 0,479 & 0,462 & 0,416 & 0,376 & 0,316 & 0,258 & 0,212 & 0,172 & 0,148
 \end{longtable}}
 \textbf{Limite du réglage.} Le meilleur point est le premier de la grille. Le journal écrit lui-même l’alerte : \texttt{[alerte] alpha retenu 1e-\allowbreak{}07 est le plus PETIT de la grille}, l’optimum est donc peut-être en dessous de 1e-07 et la grille ne permet pas de le vérifier. Le rapport ne présente pas ce réglage comme un optimum prouvé, mais comme la meilleure baseline obtenue dans la grille testée. Un contrôle de reproductibilité a été fait : la tête retenue, rechargée depuis son fichier \texttt{.\allowbreak{}npz}, redonne 0,7624 sur la validation, exactement la valeur du réglage initial.
 
-\begin{figure}[H]\centering\includegraphics[width=0.66\linewidth,height=.6\textheight,keepaspectratio]{img/p9_0.png}\caption{Baseline V1 : F1 micro de validation en fonction d’alpha. La courbe est monotone décroissante, ce qui montre que la régularisation par défaut est trop forte pour 768 attributs denses.}\end{figure}
-\textbf{Coût mesuré.} Le même journal découpe le temps de l’essai complet, joué sur une Tesla T4 : chargement de l’encodeur 1,4 s, extraction des vecteurs train et validation 0,1 s, ajustement de la normalisation sur 71 lots 59,1 s, réglage des neuf têtes d’\texttt{alpha} sur la validation 3 965,7 s, reprise de la tête retenue 5,2 s, extraction des vecteurs de test 45,6 s, prédiction et écriture du fichier de prédiction 10,7 s. Le total consigné est 4 041,5 s. La somme des lignes donne 4 087,8 s : l’écart de 46,3 s correspond à l’extraction du test, que le journal mesure deux fois (44,9 s en interne, 45,6 s comme phase). Rien n’est retiré de ce total, qui couvre la préparation des attributs et les neuf entraînements, pas seulement la tête finale.
+\begin{figure}[H]\centering\includegraphics[width=0.66\linewidth,height=.46\textheight,keepaspectratio]{img/p9_0.png}\caption{Baseline V1 : F1 micro de validation en fonction d’alpha. La courbe est monotone décroissante, ce qui montre que la régularisation par défaut est trop forte pour 768 attributs denses.}\end{figure}
+\textbf{Coût mesuré.} Le même journal découpe l’essai complet, joué sur une Tesla T4, en six lignes \texttt{[phase]} : chargement de l’encodeur 1,4 s, extraction des vecteurs train et validation 0,1 s, réglage des neuf têtes d’\texttt{alpha} sur la validation 3 965,7 s, reprise de la tête retenue 5,2 s, extraction des vecteurs de test 45,6 s, prédiction et écriture du fichier de prédiction 10,7 s. La somme fait 4 028,7 s, pour un total consigné ligne 48 de 4 041,5 s : les 12,8 s restantes ne correspondent à aucune ligne \texttt{[phase]} et le rapport ne les attribue pas. Deux précautions : l’ajustement de la normalisation sur 71 lots, 59,1 s (ligne 15), tombe dans la fenêtre de réglage ouverte ligne 14 et fermée ligne 34, il ne s’ajoute donc pas aux 3 965,7 s ; l’extraction du test est mesurée deux fois (44,9 s interne ligne 43, 45,6 s phase ligne 44) et un seul chiffre entre dans la somme. Le total couvre la préparation des attributs et les neuf entraînements, pas seulement la tête finale.
 
 \subsection{V2 — fine-tuning complet de CamemBERT}
-\textbf{Architecture.} \texttt{CamembertModel} plus une tête linéaire 768 → 31, soit 110,6 M paramètres, tous entraînés. Rien n’est gelé : c’est le fine-tuning complet, pas une adaptation partielle. La perte est l’entropie croisée par token, avec \texttt{ignore\_\allowbreak{}index =\allowbreak{} -\allowbreak{}100}.
+\textbf{Architecture.} \texttt{CamembertModel} plus une tête linéaire 768 → 31, soit 110,1 M paramètres, tous entraînés. Rien n’est gelé : c’est le fine-tuning complet, pas une adaptation partielle. La perte est l’entropie croisée par token, avec \texttt{ignore\_\allowbreak{}index =\allowbreak{} -\allowbreak{}100}.
 
 \textbf{Optimisation.} AdamW [8] avec \texttt{lr =\allowbreak{} 3e-\allowbreak{}05}, \texttt{weight\_\allowbreak{}decay =\allowbreak{} 0,01}, lot de 16 phrases avec accumulation sur 2 pas, donc une taille efficace de 32. Le rythme est linéaire décroissant, donné par \texttt{get\_\allowbreak{}linear\_\allowbreak{}schedule\_\allowbreak{}with\_\allowbreak{}warmup} avec \texttt{num\_\allowbreak{}warmup\_\allowbreak{}steps =\allowbreak{} 0} : pas de montée, seulement une descente. L’entraînement est en mixte fp16 avec \texttt{GradScaler}. Le taux d’apprentissage et la taille de lot suivent les valeurs usuelles du fine-tuning de BERT [7] (2e-5 à 5e-5, lot de 16 à 32).
 
@@ -214,7 +215,7 @@ F1 macro & 0,479 & 0,462 & 0,416 & 0,376 & 0,316 & 0,258 & 0,212 & 0,172 & 0,148
 \subsection{V3 — champ aléatoire conditionnel et masque des transitions}
 \textbf{Ce qui change.} Une couche CRF [3] est ajoutée au-dessus de la même tête : matrice de transitions 31×31, vecteur de début et vecteur de fin, soit 1 023 paramètres de plus. La perte n’est plus l’entropie croisée par mot mais la négative log-vraisemblance de la chaîne entière, calculée par l’algorithme avant ; le décodage se fait par Viterbi. Conséquence directe : la prédiction n’est plus un arg max indépendant par mot, mais la recherche de la meilleure séquence \textit{compatible} avec les transitions apprises.
 
-\textbf{Le masque, qui est le critère du projet.} En plus des paramètres appris, la couche ajoute une matrice de pénalités fixes : 435 des 961 transitions sont interdites et 15 départs sont interdits, avec une pénalité de −10 000 ajoutée à la matrice de transitions avant le calcul de \texttt{logZ} et avant Viterbi. Une ligne entièrement masquée reste calculable, ce qui évite un \texttt{NaN}. Ce masque n’est pas appris : il rend \texttt{I-\allowbreak{}X} après \texttt{O} impossible au décodage. Sans lui, l’essai du 20 décembre rendait 77 chaînes invalides sur 17 695 phrases.
+\textbf{Le masque, qui est le critère du projet.} En plus des paramètres appris, la couche ajoute une matrice de pénalités fixes : 435 des 961 transitions sont interdites et 15 départs sont interdits, avec une pénalité de −10 000 ajoutée à la matrice de transitions avant le calcul de \texttt{logZ} et avant Viterbi. Une ligne entièrement masquée reste calculable, ce qui évite un \texttt{NaN}. Ce masque n’est pas appris : il rend \texttt{I-\allowbreak{}X} après \texttt{O} impossible au décodage. Sans lui, l’essai du 20 décembre rendait 77 transitions invalides réparties dans 74 phrases sur les 17 695 du test, relevé par \texttt{controler\_\allowbreak{}iob2.\allowbreak{}py} sur le fichier \texttt{pred\_\allowbreak{}v3.json} de cet essai et consigné dans \texttt{DECISIONS.md} (entrée du 20 décembre).
 
 \textbf{Initialisation.} V3 ne repart pas de CamemBERT brut : le transformeur est repris depuis le meilleur poids de V2, comme l’écrit le journal \texttt{[depart] transformeur repris depuis .\allowbreak{}.\allowbreak{}.\allowbreak{}/\allowbreak{}meilleur\_\allowbreak{}V2}. Les deux modèles partagent ainsi le même point de départ. L’écart observé entre eux reflète toutefois à la fois la CRF, son masque et la poursuite de l’entraînement du transformeur. Celui-ci continue d’apprendre avec \texttt{lr =\allowbreak{} 3e-\allowbreak{}05} et la CRF avec \texttt{lr\_\allowbreak{}crf =\allowbreak{} 1e-\allowbreak{}03}, dans deux groupes de paramètres distincts.
 
@@ -248,7 +249,7 @@ Les erreurs sont exportées ligne par ligne, un fichier par modèle (\texttt{res
 
 \section{Résultats}
 \subsection{Comparaison globale sur le test}
-Le tableau 8 est la note officielle du projet. Il est produit par \texttt{eval.\allowbreak{}py} sur les trois fichiers de prédiction du test, puis recopié tel quel dans \texttt{resultats/\allowbreak{}scores\_\allowbreak{}comparatifs.\allowbreak{}csv} et \texttt{resultats/\allowbreak{}tableau.\allowbreak{}txt}.
+Le tableau 8 est la note officielle du projet. Il est recalculé par \texttt{python aymane.py tableau}, qui lit les trois fichiers de prédiction du test et écrit \texttt{resultats/\allowbreak{}scores\_\allowbreak{}comparatifs.\allowbreak{}csv} (\texttt{aymane.py}, lignes 17 et 329) ; \texttt{resultats/\allowbreak{}tableau.\allowbreak{}txt} en est une copie lisible faite à la main. Les scores viennent du rapport \texttt{seqeval} rendu par \texttt{eval.py} sur chaque fichier, lequel écrit \texttt{resultats/\allowbreak{}erreurs.\allowbreak{}csv} (ligne 20) ; les trois fichiers par modèle, \texttt{erreurs\_\allowbreak{}v1.csv}, \texttt{erreurs\_\allowbreak{}v2.csv}, \texttt{erreurs\_\allowbreak{}v3.csv}, viennent de \texttt{aymane.py}, ligne 407.
 
 \Needspace{13\baselineskip}{\footnotesize\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.169\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.091\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.080\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.084\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.084\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.131\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.209\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.152\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Test français, 17 695 phrases, 28 344 entités.}\\
 \hline
@@ -281,7 +282,7 @@ INST & 98 & 0,284 & 0,751 & \textbf{0,756} \\ \hline
 VEHI & 44 & 0,312 & \textbf{0,785} & 0,684 \\ \hline
 BIO & 5 & 0,000 & 0,000 & 0,000 \\ \hline
 \end{longtable}}
-\begin{figure}[H]\centering\includegraphics[width=0.72\linewidth,keepaspectratio]{img/p12_0.png}\caption{F1 strict par catégorie sur le test. V3 dépasse V2 sur ORG, ANIM, EVE, DIS, CEL, MYTH et INST ; V2 reste devant sur LOC, TIME, MEDIA, PLANT, FOOD et VEHI.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.72\linewidth,height=.44	extheight,keepaspectratio]{img/p12_0.png}\caption{F1 strict par catégorie sur le test. V3 dépasse V2 sur ORG, ANIM, EVE, DIS, CEL, MYTH et INST ; V2 reste devant sur LOC, TIME, MEDIA, PLANT, FOOD et VEHI.}\end{figure}
 
 \subsection{Courbes d’apprentissage de V2}
 Les quatre séries — perte et F1 micro, sur l’entraînement et sur la validation — sont enregistrées à chaque époque par le script d’entraînement dans \texttt{resultats/\allowbreak{}v2\_\allowbreak{}metriques.\allowbreak{}json}, puis rejouées en figure et en journal textuel. La perte affichée est recalculée sur tout le train en mode évaluation en fin d’époque, ce qui la rend comparable d’une époque à l’autre.
@@ -302,7 +303,7 @@ Les quatre séries — perte et F1 micro, sur l’entraînement et sur la valida
 
 Un point méthodologique compte : la perte de validation minimale désigne l’époque 3, la métrique de validation maximale désigne l’époque 7. Les deux ne tombent pas d’accord. Le critère de sélection ayant été annoncé à l’avance — le F1 micro strict, parce que c’est la note du projet — c’est l’époque 7 qui est livrée. Cette divergence est une limite mesurée : elle rappelle qu’une perte moyenne par token et un F1 par entité ne pénalisent pas les mêmes erreurs.
 
-\begin{figure}[H]\centering\includegraphics[width=0.74\linewidth,keepaspectratio]{img/p13_0.png}\caption{V2 : perte et F1 micro sur l’entraînement et sur la validation, huit époques.}\end{figure}\vspace{-1.5em}
+\begin{figure}[H]\centering\includegraphics[width=0.74\linewidth,height=.5	extheight,keepaspectratio]{img/p13_0.png}\caption{V2 : perte et F1 micro sur l’entraînement et sur la validation, huit époques.}\end{figure}\vspace{-1.5em}
 \subsection{Courbes d’apprentissage de V3}
 \Needspace{12\baselineskip}{\footnotesize\begin{longtable}{|l|c|c|c|c|c|}\caption{V3, six époques, départ du meilleur V2.}\\
 \hline
@@ -316,7 +317,7 @@ Un point méthodologique compte : la perte de validation minimale désigne l’�
 \end{longtable}}
 \textbf{Commentaire.} V3 part d’un modèle déjà convergé, ce qui se voit immédiatement : le F1 de validation est à 0,9142 dès la première époque, contre 0,8875 pour V2. La courbe est aussi moins lisse — 0,9142, 0,9126, 0,9143, 0,9101, 0,9187, 0,9159. Une explication possible est la différence de rythme entre les 1 023 paramètres de la CRF (\texttt{lr\_\allowbreak{}crf =\allowbreak{} 1e-\allowbreak{}03}) et ceux du transformeur. Le surapprentissage y est plus marqué que pour V2 : l’écart F1 train / F1 val passe de 6,4 points à l’époque 1 à 8,0 à l’époque 6, et la perte de validation repart à la hausse dès l’époque 3. L’époque 5 est retenue, l’époque 6 est refusée, et l’arrêt est consigné pour le même motif que V2.
 
-\begin{figure}[H]\centering\includegraphics[width=0.74\linewidth,keepaspectratio]{img/p14_0.png}\caption{V3 : perte et F1 micro sur l’entraînement et sur la validation, six époques.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.74\linewidth,height=.5	extheight,keepaspectratio]{img/p14_0.png}\caption{V3 : perte et F1 micro sur l’entraînement et sur la validation, six époques.}\end{figure}
 
 \subsection{Effet des améliorations testées}
 Trois améliorations ont été menées, et chacune a un effet chiffré.
@@ -375,8 +376,8 @@ Les deux matrices sont construites à partir des prédictions sur le test, par l
 \end{itemize}
 Exemple : dans la figure 8 (V3), la ligne MYTH et la colonne PER donnent 63 : le modèle a prédit une personne alors que l’annotation indiquait un personnage mythologique. La figure 9 montre la même chose pour V2.
 
-\begin{figure}[H]\centering\includegraphics[width=0.71\linewidth,height=.6\textheight,keepaspectratio]{img/p16_0.png}\caption{V3 : confusions entre types, sur les 817 lignes de la famille « mauvais type ».}\end{figure}
-\begin{figure}[H]\centering\includegraphics[width=0.71\linewidth,height=.6\textheight,keepaspectratio]{img/p17_0.png}\caption{V2 : mêmes confusions, pour comparer l’effet de la CRF sur le choix du type.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.71\linewidth,height=.46\textheight,keepaspectratio]{img/p16_0.png}\caption{V3 : confusions entre types, sur les 817 lignes de la famille « mauvais type ».}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.71\linewidth,height=.46\textheight,keepaspectratio]{img/p17_0.png}\caption{V2 : mêmes confusions, pour comparer l’effet de la CRF sur le choix du type.}\end{figure}
 \subsection{Hypothèses de causes, reliées aux mesures}
 Les hypothèses ci-dessous s’appuient sur les mesures et les contrôles réalisés.
 
@@ -415,15 +416,15 @@ Les hypothèses ci-dessous s’appuient sur les mesures et les contrôles réali
 
 \section{Déploiement}
 \subsection{Architecture}
-Le modèle est livré avec quatre portes d’entrée, toutes branchées sur le même noyau \texttt{app.\allowbreak{}py} : une page Gradio, une page Streamlit, une API REST FastAPI et une image Docker. Le texte passe toujours par le même contrôle d’entrée, la même segmentation en phrases, la même inférence et la même construction des entités.
+Le modèle est livré avec quatre portes d’entrée, toutes branchées sur le même noyau \texttt{app.\allowbreak{}py} : une page Gradio, une page Streamlit, une API REST FastAPI et une image Docker. Les quatre partagent la même segmentation en phrases, la même inférence et la même construction des entités. Le contrôle strict de \texttt{deploiement/entree.py} — vide, plus de 4 000 caractères, caractères de contrôle — n’est branché que sur l’API ; les deux pages web rejettent la saisie vide (\texttt{app.py}, lignes 361 à 371, repris ligne 683 de \texttt{streamlit\_app.py}) et bornent la longueur par la fenêtre de 128 sous-mots.
 
 \Needspace{17\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.182\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.818\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}
 \hline
-\textbf{Gradio} & app.py, 1 027 lignes : page locale, quatre onglets, export CSV, anonymisation. \\ \hline
-\textbf{Streamlit} & deploiement/streamlit\_app.py : page publique hébergée, mêmes onglets. \\ \hline
+\textbf{Gradio} & app.py, 992 lignes : page locale, quatre onglets, export CSV, anonymisation. \\ \hline
+\textbf{Streamlit} & deploiement/streamlit\_app.py, 1 116 lignes : page publique hébergée, cinq rubriques, les quatre de Gradio plus « À propos ». \\ \hline
 \textbf{API REST} & deploiement/api.py : POST /predire, GET /sante, page HTML simple. \\ \hline
 \textbf{Docker} & Dockerfile et docker-compose.yml : une commande, poids montés en lecture seule. \\ \hline
-\textbf{Contrôle d’entrée} & deploiement/entree.py : texte vide, trop long, caractères inattendus. \\ \hline
+\textbf{Contrôle d’entrée} & deploiement/entree.py, appelé par l’API seule : texte vide, trop long, caractères inattendus. \\ \hline
 \textbf{Journal} & deploiement/journal.py : une ligne par requête, jamais la phrase. \\ \hline
 \end{longtable}}
 \subsection{Choix techniques et hébergement}
@@ -456,17 +457,20 @@ Le modèle est livré avec quatre portes d’entrée, toutes branchées sur le m
 \end{longtable}}
 L’image se construit avec \texttt{docker compose up -\allowbreak{}-\allowbreak{}build}. Son nom, son empreinte et sa taille sont relevés dans \texttt{resultats/\allowbreak{}image\_\allowbreak{}docker.\allowbreak{}txt}.
 \subsection{Interfaces livrées}
-L’application met le modèle à la disposition de l’utilisateur : il fournit un texte et obtient les entités reconnues. La page publique comporte quatre onglets.
+L’application met le modèle à la disposition de l’utilisateur : il fournit un texte et obtient les entités reconnues. La page publique comporte cinq rubriques, comptées lignes 52 à 58 de \texttt{streamlit\_app.py} : les quatre de la page Gradio, plus « À propos ».
 
-\Needspace{15\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.125\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.403\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.472\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}
+\Needspace{12\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.125\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.403\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.472\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}
 \hline
-\textbf{Onglet} & \textbf{Ce que fait l’utilisateur} & \textbf{Ce qu’il obtient} \\ \hline
+\textbf{Rubrique} & \textbf{Ce que fait l’utilisateur} & \textbf{Ce qu’il obtient} \\ \hline
 \textbf{Extraction} & Saisit une phrase & Entités surlignées, tableau entité / type / début / fin, export CSV, anonymisation \\ \hline
 \textbf{Recherche} & Charge plusieurs fichiers .txt, .pdf ou .docx et indique une entité & La recherche de cette entité dans les fichiers \\ \hline
 \textbf{Comptage} & Analyse des documents & Les entités les plus citées \\ \hline
 \textbf{Export JSON} & Exporte le résultat & Le texte et les entités, accents conservés \\ \hline
+\textbf{À propos} & Consulte le bilan & Repères du corpus, scores du test, limites connues \\ \hline
 \end{longtable}}
 Sur la page, un encadré « À lire avant de tester » affiche les limites connues : majuscules nécessaires, dates complètes souvent manquées, textes d’apprentissage issus de Wikipédia et Wikinews.
+
+\textbf{Latence mesurée.} \texttt{mesurer\_\allowbreak{}latence.py} envoie cinq phrases au poids V3, trois fois chacune, cache vidé, sur le poste local en CPU (\texttt{i9-13900H}, \texttt{torch 2.14.1+cpu}, \texttt{cuda False}). Médianes de \texttt{resultats/\allowbreak{}latence.txt}, lignes 8 à 16 : 150,1 ms pour 39 caractères, 178,7 ms pour 115, 320,7 ms pour 319, 349,9 ms pour une phrase sans entité, 761,8 ms pour trois phrases de 139 caractères, avec 121,2 ms et 1 117,1 ms aux bornes. Le chargement des poids, une seule fois, coûte 31 641 ms (ligne 7) : c’est le prix de la première requête, pas de chaque analyse.
 
 \section{Conclusion}
 Le système atteint ce que le mini-projet demandait, et l’écart entre les trois systèmes est établi par des mesures. La baseline CamemBERT gelé plus régression logistique rend un F1 micro de 0,774, avec 3 138 transitions invalides sur le test. Le fine-tuning complet de CamemBERT monte à 0,913, et 0,748 en macro, et ne laisse plus que 207 transitions invalides. Le champ aléatoire conditionnel avec masque IOB2 ne gagne pas de F1, 0,912 et 0,741, mais supprime totalement les transitions invalides, et fait passer le nombre de types prédits de 14 à 15.
