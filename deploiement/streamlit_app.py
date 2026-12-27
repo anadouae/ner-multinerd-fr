@@ -360,9 +360,10 @@ table.ner-table { width: 100%; border-collapse: collapse; background: #ffffff; f
 table.ner-table th { text-align: left; padding: .55rem .6rem; color: #6f6b8f; font-weight: 700;
   border-bottom: 1.5px solid #e4e2f2; }
 table.ner-table td { padding: .5rem .6rem; border-bottom: 1px solid #f2f1fa; color: #2a2652; }
-pre.ner-json { background: #f7f6ff; border: 1px solid #e4e2f2; border-radius: 14px;
-  padding: .95rem 1.05rem; color: #2a2652; font-size: .84rem; line-height: 1.55;
-  max-height: 460px; overflow: auto; white-space: pre-wrap; }
+/* st.code est le seul bloc qui preserve les sauts de ligne du JSON. */
+[data-testid="stCode"] { background: #f7f6ff; border: 1px solid #e4e2f2;
+  border-radius: 14px; max-height: 460px; overflow: auto; }
+[data-testid="stCode"] code { font-size: .84rem; line-height: 1.55; }
 [data-testid="stCaptionContainer"] { color: #8b87ab; }
 [data-testid="stFileUploaderDropzone"] { border: 1.5px dashed #d4d1ea; border-radius: 16px;
   background: #fbfbff; }
@@ -619,10 +620,6 @@ def html_table(colonnes, lignes, colonne_type=None):
         + "".join(corps)
         + "</tbody></table>"
     )
-
-
-def html_code(brut):
-    return f'<pre class="ner-json">{echapper(brut)}</pre>'
 
 
 def comptes_et_source(actif):
@@ -981,10 +978,25 @@ def section_comptage(poids):
                     st.markdown(
                         html_table(
                             ["entité", "type", "occurrences", "fichiers"],
-                            comptage["lignes"],
+                            comptage["lignes"][:10],
                             colonne_type=1,
                         ),
                         unsafe_allow_html=True,
+                    )
+                    st.caption(
+                        f"{len(comptage['lignes'])} formes distinctes dans ces fichiers ; "
+                        "le graphique et le tableau montrent les 10 plus citées."
+                    )
+                    tampon = io.StringIO()
+                    plume = csv.writer(tampon)
+                    plume.writerow(["entite", "type", "occurrences", "fichiers"])
+                    plume.writerows(comptage["lignes"])
+                    st.download_button(
+                        "Exporter le classement CSV",
+                        data=tampon.getvalue().encode("utf-8-sig"),
+                        file_name="veille_classement.csv",
+                        mime="text/csv",
+                        key="bouton_csv_veille",
                     )
 
 
@@ -1036,7 +1048,7 @@ def section_json(poids):
                     unsafe_allow_html=True,
                 )
             else:
-                st.markdown(html_code(paquet["brut"]), unsafe_allow_html=True)
+                st.code(paquet["brut"], language="json")
                 with st.container(horizontal=True, gap="small", key="rang_telechargement"):
                     st.button(
                         "Aperçu en popup",
