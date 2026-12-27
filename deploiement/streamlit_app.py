@@ -31,7 +31,6 @@ from app import (  # noqa: E402
     analyser,
     anonymiser,
     compter_veille,
-    entete_html,
     export_json,
     graphique_veille,
     html_json,
@@ -44,6 +43,7 @@ from app import (  # noqa: E402
 )
 from deploiement.fond import CSS_FOND, html_fond  # noqa: E402
 from deploiement.journal import journaliser  # noqa: E402
+from en_tete import entete_html  # noqa: E402
 
 DEPOT_HF_V3 = "douaeelassal/ner-multinerd-fr-v3"
 
@@ -299,9 +299,9 @@ def page():
     )
     st.markdown("<style>" + CSS_FOND + "</style>", unsafe_allow_html=True)
     st.html(html_fond())
-    # st.html et non st.markdown : le logo est une URI data:image, que le
-    # sanitiseur de st.markdown retire.
-    st.html(entete_html())
+    # st.markdown et non st.html : le chemin st.html retire les balises svg et
+    # img, celui de st.markdown les garde.
+    st.markdown(entete_html(), unsafe_allow_html=True)
 
     poids = preparer()
     onglet1, onglet2, onglet3, onglet4, onglet5 = st.tabs(
