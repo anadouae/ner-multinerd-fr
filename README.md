@@ -187,8 +187,11 @@ sur 28 344 entités, F1 macro 0,479.
 ### Poids déposés le 22/12
 
 Créés sans option de publication. La relecture du fichier de métadonnées dans
-la session Kaggle a montré `"isPrivate": true`. Les poids n'ont pas été
-retéléchargés sur le poste : le disque C: n'a pas la place, et la note se lit
+la session Kaggle a montré `"isPrivate": true`. La voie publique des poids n'est
+pas là : elle passe par le dépôt Hugging Face
+[`douaeelassal/ner-multinerd-fr-v3`](https://huggingface.co/douaeelassal/ner-multinerd-fr-v3),
+contrôlé public le 27/12/2026 (`private: false`, 8 fichiers) et rappelé plus bas
+dans « Endroits publics ». Les poids n'ont pas été retéléchargés sur le poste : le disque C: n'a pas la place, et la note se lit
 sur les fichiers de prédiction.
 
 | Dataset | Contenu relu dans la session |
