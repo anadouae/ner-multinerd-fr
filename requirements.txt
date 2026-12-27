@@ -5,12 +5,18 @@
 # ecrit dans resultats/etape0_env.txt ; ce fichier a ete retire du depot le
 # 25/12/2026 (DECISIONS.md, entree du 25/12). Les notes retenues se lisent dans
 # resultats/eval_v1.txt, eval_v2_corrige.txt et eval_v3_corrige.txt.
+# Ce fichier sert aussi a Streamlit Community Cloud, qui ne lit que le
+# requirements place a la racine : sans l'index CPU, pip installe la roue CUDA de
+# torch, beaucoup trop lourde pour l'hebergement gratuit.
+--extra-index-url https://download.pytorch.org/whl/cpu
 
 # --- donnees et encodeur ---
 torch>=2.4
 transformers>=4.44
 datasets>=3.0
 sentencepiece>=0.2
+safetensors
+huggingface_hub
 numpy>=1.26
 # accelerate et pyyaml ont ete retires le 27/12/2026 : aucun script du depot ne
 # les importe. La cellule 14 des carnets liste leurs versions mais affiche
@@ -28,10 +34,11 @@ seqeval>=1.2
 # est ecrit a la main dans v3_crf.py, qui n'importe que torch.
 pytorch-crf>=0.7
 
-# --- application et figures ---
+# --- pages web et figures ---
+streamlit==1.69.0
 gradio>=6.33
-pandas>=2.0
 matplotlib>=3.8
+pandas>=2.0
 pypdf
 python-docx
 

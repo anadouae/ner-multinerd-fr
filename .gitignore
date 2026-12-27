@@ -21,3 +21,9 @@ resultats/pred_v*.json
 !resultats/pred_v1_complet.json
 resultats/erreurs_*.csv
 Fiche_taches_Membre2_Aymane.*
+
+# sorties de compilation LaTeX : se regenerent, jamais poussees
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+rapport/*.toc

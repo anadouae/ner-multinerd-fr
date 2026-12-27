@@ -14,7 +14,7 @@ WORKDIR /app
 COPY requirements-api.txt .
 RUN pip install --no-cache-dir -r requirements-api.txt
 
-COPY app.py labels.py prepare.py data.py graine.py v2_finetune.py v3_crf.py ./
+COPY app.py labels.py prepare.py data.py graine.py v2_finetune.py v3_crf.py en_tete.py ./
 COPY deploiement ./deploiement
 
 EXPOSE 8000

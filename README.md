@@ -26,14 +26,22 @@ Les poids ne sont pas dans Git. Voir la section « Poids corrigés ».
 python -m pip install -r requirements.txt
 ```
 
-Python **3.14.3** sur le poste de travail : les dix-sept paquets du fichier
-s'y installent et s'y exécutent — dont quatre qui manquaient
-(`seqeval`, `pytorch-crf`, `gradio`, `sentencepiece`), mesurés le
-16/12/2026. Le relevé de versions était écrit dans `resultats/etape0_env.txt` ;
-ce fichier a été retiré du dépôt le 25/12/2026, et les notes retenues se lisent
-dans `resultats/eval_v1.txt`, `resultats/eval_v2_corrige.txt` et
-`resultats/eval_v3_corrige.txt`. `accelerate` et `pyyaml` ont quitté le manifeste
-le 27/12/2026 : aucun script du dépôt ne les importe. Un Python 3.13 est
+Python **3.14.3** sur le poste de travail : les vingt paquets du fichier
+s'y installent et s'y exécutent. Le relevé du 16/12/2026 avait montré que
+`seqeval`, `pytorch-crf`, `gradio` et `sentencepiece` manquaient à
+l'environnement de départ ; les versions réellement installées sont imprimées
+par la cellule d'environnement de `notebooks/kaggle_run.ipynb`, qui affiche
+`ABSENT` quand un paquet manque. Chaque paquet du manifeste correspond à un
+import réel : `seqeval` dans `eval.py` (ligne 16), `scikit-learn` dans
+`v1_baseline.py` (ligne 300), `gradio` dans `app.py` (ligne 683), `pytest` dans
+`tests/test_api.py` (ligne 11), `streamlit` dans `deploiement/streamlit_app.py`
+(ligne 25), `fastapi` dans `deploiement/api.py` (ligne 17). `accelerate` et
+`pyyaml` ont quitté le manifeste le 27/12/2026 : aucun script du dépôt ne les
+importe. `pytorch-crf` n'est importé que par la cellule de test d'environnement
+des carnets, jamais par `v3_crf.py`. Le relevé de versions était écrit dans
+`resultats/etape0_env.txt`, retiré du dépôt le 25/12/2026 ; les notes retenues
+se lisent dans `resultats/eval_v1.txt`, `resultats/eval_v2_corrige.txt` et
+`resultats/eval_v3_corrige.txt`. Un Python 3.13 est
 aussi présent sur la machine ; on l'utilise seulement si `pip` refuse un paquet.
 
 ```bash
@@ -112,8 +120,8 @@ Le quota GPU Colab a été refusé le 19/12. Le repli utilisé ensuite est Kaggl
 ## Les branches
 
 Dépôt `anadouae/ner-multinerd-fr`. La branche par défaut est `main`.
-`main` et `app` contiennent le projet complet au 22/12/2026.
-Aymane clone `main` :
+`main` contient le projet complet corrigé, la démonstration et le rapport ;
+c'est la branche que le correcteur télécharge. Aymane clone `main` :
 
 ```bash
 git clone https://github.com/anadouae/ner-multinerd-fr.git
@@ -122,22 +130,33 @@ git clone https://github.com/anadouae/ner-multinerd-fr.git
 | Branche | Rôle |
 |---|---|
 | `main` | projet complet corrigé, branche par défaut |
+| `demo` | même code, `requirements.txt` adapté à l'hébergement gratuit ; c'est elle que Streamlit Community Cloud construit |
 | `data` | état des données ; cette branche n'a pas changé le 25/12 |
 | `v1` | CamemBERT gelé + régression logistique ; V1 n'a pas été réentraîné |
 | `v2` | fine-tuning corrigé, choix sur la validation, note de test V2 |
 | `v3` | V2 corrigé + CRF, choix sur la validation, note de test V3 |
-| `app` | projet corrigé et démonstration |
+| `app` | projet corrigé et démonstration, figé au 22/12/2026 |
 
-Les poids, les `pred_*.json` et les CSV d'erreurs nommés `erreurs_*.csv` ne
-sont dans aucune branche. Aymane reçoit aussi le zip des prédictions.
+Les poids ne sont dans aucune branche : ils tiennent sur Hugging Face. Les trois
+fichiers de prédiction `resultats/pred_v1_complet.json`,
+`resultats/pred_v2_corrige.json` et `resultats/pred_v3_corrige.json` et les CSV
+d'erreurs `resultats/erreurs_v*.csv` sont suivis dans `main` depuis le
+27/12/2026, donc une copie fraîche du dépôt suffit pour relancer `eval.py`.
 
 ## Ce qui reste hors Git
 
 | Famille | Pourquoi hors Git |
 |---|---|
-| `modeles/**` | les poids ne sont jamais poussés |
-| `resultats/pred_v*.json` | environ 13,7 Mo chacun ; échange avec Aymane |
-| `resultats/erreurs_*.csv` | livrables de la phase 6 |
+| `modeles/**`, `*.safetensors`, `*.bin` | 440 Mo par modèle : les poids vivent sur Hugging Face, jamais dans Git |
+| `data/**` | le corpus MultiNERD se retélécharge depuis sa source, licence d'origine conservée |
+| `a_envoyer_github*/`, `a_partager_drive/` | dossiers d'échange avec le binôme, remplacés par les fichiers suivis |
+
+Les trois fichiers de prédiction et les CSV d'erreurs ne sont plus dans cette
+liste : ils sont suivis dans `main` (vérification du 27/12/2026,
+`git ls-files resultats/pred_v*.json resultats/erreurs_*.csv` rend les six
+fichiers). `.gitignore` ignore encore `resultats/pred_v*.json` et
+`resultats/erreurs_*.csv` par héritage ; les trois `pred_*.json` y ont été forcés
+avec `git add -f`, donc un nouveau `pred_v4.json` resterait ignoré.
 
 Le guide d'évaluation du 25/12 est `Guide_Aymane_tout_le_train.docx`.
 Le script d'Aymane est `aymane.py`. Il note V1 inchangé, V2 époque 7 et
@@ -149,7 +168,10 @@ sont rangés dans `ancien_ne_pas_envoyer/`. Ils ne s'envoient pas.
 
 ### Fichiers de prédiction retenus
 
-Ces fichiers ne sont pas dans Git.
+Ces trois fichiers sont dans Git depuis le 27/12/2026, ajoutés avec
+`git add -f` alors que `.gitignore` les ignorait. Les octets et les empreintes
+ci-dessous sont ceux du dépôt : après un clone, `certutil -hashfile
+resultats\pred_v2_corrige.json SHA256` doit rendre la ligne 2.
 
 | Modèle | Fichier | Octets | SHA-256 |
 |---|---|---|---|
@@ -224,8 +246,12 @@ V1 n'a pas été réentraîné : batch 32, 2 passes, normalisation standard. Gra
 | Démo | Douae | Aymane teste quand les poids de la démo sont en place |
 | Rapport, slides, README | commun | relecture croisée |
 
-Le guide d'Aymane est dans le zip `A_DONNER_A_AYMANE.zip`, fichier
-`Guide_Aymane.docx`.
+Le dépôt suit deux guides, `Guide_Aymane.docx` et
+`Guide_Aymane_tout_le_train.docx` : contrôle du 27/12/2026, les deux fichiers
+ont la même empreinte MD5 `fe074752056ca744` et 36 913 octets, c'est le même
+document sous deux noms. La version réellement transmise le 27/12 est
+`Guide_Git_Aymane.docx` (38 275 octets, MD5 `11e37df8a27cef5d`), qui reste hors
+dépôt. Aucun zip `A_DONNER_A_AYMANE.zip` n'a été créé.
 
 ## État des résultats — échelle sur tout le train
 
@@ -410,9 +436,21 @@ La page Streamlit s'ouvre sur `http://127.0.0.1:8501`. Sans `NER_POIDS`, elle t�
 La même page est publiée sur Streamlit Community Cloud depuis la branche
 `demo` :
 `https://ner-multinerd-fr-douaeelassal-aymaneelouazzanitouhami.streamlit.app/`.
-La branche `demo` porte le `requirements.txt` CPU lu par la plateforme, son
-`app.py` et son dossier `deploiement/` à la racine ; le `requirements.txt` de
-la branche principale reste celui de l'entraînement, avec CUDA.
+La plateforme ne lit que le `requirements.txt` placé à la racine, et elle n'a
+pas de GPU : ce fichier déclare donc l'index CPU de PyTorch en première ligne et
+`streamlit==1.69.0`. Depuis la fusion du 27/12/2026, `main` porte le même code
+de démonstration et le même index CPU à la racine ; l'entraînement sur GPU se
+lance avec la version de `torch` installée par la plateforme de carnet, que
+`requirements.txt` laisse volontairement non fixée.
+
+La page Streamlit tient dans `deploiement/streamlit_app.py` (1 116 lignes,
+contrôle du 27/12/2026) et présente cinq rubriques dans cet ordre : Extraction,
+Recherche, Comptage, Export JSON, À propos. Les quatre premières traitent le
+texte, la cinquième donne le modèle, les chiffres mesurés, qui a fait quoi et les
+limites. La page Gradio `app.py` (992 lignes) garde ses quatre onglets, décrits
+plus bas. Les trois fichiers `articles/article_1.txt` à `article_3.txt` sont lus par la
+page (ligne 430) pour l'option « Utiliser les articles fournis, sans rien
+téléverser » des rubriques Recherche et Comptage.
 
 ## API REST
 
@@ -450,11 +488,18 @@ L'image construite est publiée sur Docker Hub sous le nom
 522 860 996 octets compressés, plateforme `linux/amd64`, relevé du 25/12/2026
 dans `resultats/image_docker.txt`.
 
-Quatre onglets :
+Attention depuis le 27/12/2026 : la ligne `COPY` du `Dockerfile` emporte
+désormais `en_tete.py`, parce que la version fusionnée de `app.py` l'importe
+(ligne 41) et que `deploiement/api.py` passe par `app.py` (ligne 25). L'image
+publiée le 25/12 a été construite avant ce changement : elle correspond au code
+d'avant la fusion. Une reconstruction depuis `main` produira un autre digest, et
+cette reconstruction n'a pas encore été faite ni remesurée.
+
+Quatre onglets dans l'application Gradio (`app.py`) :
 
 - Extraction : une phrase, surlignage, tableau `entite`, `type`, `debut`, `fin`, export CSV, anonymisation.
 - Recherche : plusieurs fichiers `.txt`, une entité, tableau `document`, `phrase`, `type`.
-- Veille : comptage des entités et graphique des 10 plus citées.
+- Comptage : comptage des entités et graphique des 10 plus citées.
 - Export JSON : texte et entités, accents conservés.
 
 Contrôle rejoué le 25/12 sur les poids V3 corrigés, époque 5. Ce ne sont
@@ -515,7 +560,7 @@ Endroits publics du V3 retenu, vérifiés le 25/12/2026 :
 |---|---|
 | [`douaeelassal/ner-multinerd-fr-v3`](https://huggingface.co/douaeelassal/ner-multinerd-fr-v3) | `model.safetensors` 440 244 732 o, `crf.pt` 6 013 o, `config.json`, tokenizer |
 | [`anadouae1/ner-multinerd-fr:latest`](https://hub.docker.com/r/anadouae1/ner-multinerd-fr) | image `linux/amd64`, 522 860 996 o compressés, sans les poids |
-| [page publique](https://ner-multinerd-fr-douaeelassal-aymaneelouazzanitouhami.streamlit.app/) | démonstration Streamlit, quatre onglets, poids lus du dépôt Hugging Face |
+| [page publique](https://ner-multinerd-fr-douaeelassal-aymaneelouazzanitouhami.streamlit.app/) | démonstration Streamlit, cinq rubriques, poids lus du dépôt Hugging Face |
 
 ## Ce qu'Aymane mesure
 

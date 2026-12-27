@@ -38,6 +38,8 @@ RACINE = Path(os.environ.get("PROJET_DIR", Path(__file__).resolve().parent))
 if str(RACINE) not in sys.path:
     sys.path.insert(0, str(RACINE))
 
+from en_tete import AIDE_TEST, LOGO_HTML, SOUS_TITRE, entete_html  # noqa: E402
+
 MOT = re.compile(r"[\w]+(?:[-'’,.][\w]+)*['’]?|[-'’]|[^\w\s]")
 SRC = None
 CACHE = {}
@@ -68,47 +70,6 @@ NOTE = (
     "Les dates complètes, comme 14 juillet 1789, sont souvent non reconnues. "
     "Le modèle a été entraîné sur Wikipédia et Wikinews."
 )
-
-SOUS_TITRE = "Colle un texte. Le modèle marque les personnes, les lieux et les autres noms."
-
-AIDE_TEST = (
-    "Écris les noms propres avec une majuscule. Sans majuscule, le modèle les manque souvent.",
-    "Une année seule, comme 1985, est parfois reconnue. Une date complète, comme 14 juillet 1789, est souvent manquée.",
-    "Le modèle a appris sur des textes de Wikipédia et de Wikinews.",
-    "Dans Recherche et Comptage, charge un fichier .txt, .pdf ou .docx. Un PDF qui est seulement une image ne peut pas être lu.",
-)
-
-LOGO_SVG = (
-    "<svg width=\"58\" height=\"58\" viewBox=\"0 0 58 58\" aria-label=\"Logo\" style=\"flex:0 0 58px;\">"
-    "<rect width=\"58\" height=\"58\" rx=\"14\" fill=\"#1d4f91\"/>"
-    "<rect x=\"12\" y=\"14\" width=\"22\" height=\"8\" rx=\"4\" fill=\"#8fb7e8\"/>"
-    "<rect x=\"12\" y=\"26\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#59a14f\"/>"
-    "<rect x=\"12\" y=\"38\" width=\"26\" height=\"8\" rx=\"4\" fill=\"#f28e2b\"/>"
-    "</svg>"
-)
-
-
-def entete_html():
-    """Meme en-tete pour la page Gradio et la page Streamlit."""
-    points = "".join(f"<li>{phrase}</li>" for phrase in AIDE_TEST)
-    return (
-        "<div style=\"display:flex;gap:14px;align-items:center;margin-bottom:8px;\">"
-        + LOGO_SVG
-        + "<div><div style=\"font-size:1.7rem;font-weight:750;line-height:1.2;color:#16324f;\">"
-        "Reconnaissance d'entités nommées en français</div>"
-        "<div style=\"margin-top:4px;font-size:1.02rem;color:#16324f;\">"
-        + SOUS_TITRE
-        + "</div></div></div>"
-        "<p>Douae El Assal · Aymane El Ouazzani Touhami · ENSA Tétouan</p>"
-        "<div style=\"font-family:Georgia, 'Times New Roman', serif;font-size:1.05rem;"
-        "background:#d7efff;border-left:4px solid #3b82f6;"
-        "padding:12px 16px;border-radius:6px;color:#16324f;\">"
-        "<strong>À lire avant de tester</strong>"
-        "<ul style=\"margin:8px 0 0 18px;padding:0;\">"
-        + points
-        + "</ul></div>"
-    )
-
 
 TEXTE_RECHERCHE = (
     "Charge un ou plusieurs fichiers .txt, .pdf ou .docx. "
