@@ -15,7 +15,7 @@ La version rendue le 04/01/2027 sera poussée par-dessus.
 |---|---|
 | `rapport_NER.tex` | la source unique, 571 lignes, aucun `\input` |
 | `img/` | les 12 images du bundle (10 insérées, 2 non insérées : `docker.png`, `p19_0.png`) |
-| `rapport_NER.pdf` | la compilation de cette source, 22 pages dont 19 hors annexes |
+| `rapport_NER.pdf` | la compilation de cette source, 22 feuilles, annexes sur les feuilles 20 à 22 |
 
 Les sorties de compilation (`.aux`, `.log`, `.out`, `.toc`) ne sont pas dans
 Git : elles se régénèrent.
@@ -39,14 +39,20 @@ sommaire et les renvois. Le contrôle fait ici : trois passages, code de sortie
 `Output written on rapport_NER.pdf (22 pages)`.
 
 Le PDF poussé dans ce dossier a été produit comme ci-dessus le 27/12/2026 à
-20 h 43 (412 085 octets, sha256
-`688e8ae2088d027ad989c059c63011f0a9222d3fa80b7fb357f592ab66e6ead2`). Il
+21 h 35 (412 374 octets, sha256
+`3e44fdb39f3146c1bdf4c7bb2868eb29596e8f927e9e006566ec84cc9041e8e8`). Il
 remplace le PDF du 26/12 (411 195 octets, 25 pages), dont le texte n'avait pas
-été corrigé. Le corps tient en 19 pages hors annexes, dans la fourchette
-15-20 de l'exigence 6.1. Quatre réglages purement typographiques ont été
+été corrigé. pagination mesurée feuille par feuille avec `pypdf` : 22 feuilles
+au total, le titre « 8 Annexes » tombe sur la feuille 20 (le sommaire l'annonce
+en 19, parce que la couverture n'est pas numérotée), donc les annexes occupent
+les feuilles 20 à 22 et le corps en occupe 19 — dans la fourchette 15-20 de
+l'exigence 6.1. Quatre réglages purement typographiques ont été
 nécessaires pour y tenir, aucun texte retiré : marges verticales 2,1 cm →
 1,95 cm, interligne 1 → 0,96, hauteur de lignes de tableau 1,25 → 1,06, et
-cinq figures plafonnées à 0,46 `textheight` (deux courbes à 0,5).
+cinq figures plafonnées à 0,46 `textheight` (deux courbes à 0,5). La ligne
+`DECISIONS.md` a quitté l'inventaire des preuves le 27/12 au soir, le fichier
+n'étant plus dans le dépôt ; les faits qu'il consignait restent dans l'historique
+Git et dans les journaux de `resultats/`.
 
 Les chemins d'images sont relatifs à ce dossier, donc la compilation se lance
 depuis `rapport/`, pas depuis la racine du dépôt.

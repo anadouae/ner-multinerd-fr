@@ -59,7 +59,7 @@ PASSES_DEFAUT = 2            # la tete parcourt les lots deux fois, l'ordre chan
 # bord ; avec la standardisation, le meme reglage donne 0,622 a 1e-5, a l'interieur de la
 # grille. Monter jusqu'a 1e-3 sert a deux choses : laisser de la marge quand 20 000 phrases
 # demandent une penalisation plus forte que 500 phrases, et ne pas confondre un vrai optimum
-# avec un plafond de grille. DECISIONS.md porte les deux tableaux mesures.
+# avec un plafond de grille. Les deux tableaux mesures sont dans resultats/.
 #
 # Valeur retenue sur la VALIDATION COMPLETE (17 610 phrases), mesuree le 18/12 dans Colab sur
 # T4 : alpha = 3e-07, F1 micro validation 0,749 (P 0,778 R 0,723), F1 macro 0,451. Les neuf
@@ -76,7 +76,7 @@ NORMALISER = "standard"
 
 # Aucun class_weight : la tete voit les 87,52 % de O tels qu'ils sont, comme le verront V2 et
 # V3. L'ancienne baseline en employait un ; ce retrait est delibere, il est consigne dans
-# DECISIONS.md, et rien n'est ajoute ici sans une demande explicite.
+# l'historique Git, et rien n'est ajoute ici sans une demande explicite.
 
 ROGNE = "O"                       # etiquette d'un mot que la fenetre de 128 sous-mots a efface
 CLASSES = list(range(len(NOMS)))  # les 31 etiquettes, meme si une classe rare ne sort jamais

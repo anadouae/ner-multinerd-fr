@@ -228,8 +228,10 @@ aussi dans le dépôt. Il n'a pas besoin du Drive.
 Dans le code : `v2_finetune.py:54-58` porte `LR = 3e-5`, `BATCH = 16` et
 `EPOCHS = 3`, et `v3_crf.py` reprend ces constantes en y ajoutant le lr CRF
 1e-3. `config.yaml` reste une **fiche indicative** : aucun script du dépôt ne le
-lit, sa valeur `learning_rate` doit donc être relue dans le code. Le fichier
-`DECISIONS.md` explique chaque choix.
+lit, sa valeur `learning_rate` doit donc être relue dans le code. Les retraits
+et les remplacements du protocole sont écrits dans
+`resultats/protocole_evaluation.txt`, et la date de chaque modification se lit
+dans l'historique Git de la branche.
 
 Réglages retenus du 25/12 pour V2 et V3, lus dans `meilleur_V2/etat.json` et
 `meilleur_V3/etat.json` : batch 16, accumulation 2, lr 3e-5 ; V3 lr CRF 1e-3.
@@ -392,8 +394,10 @@ n'est pas recopié ici : il décrit l'essai du 21/12, pas l'échelle retenue.
 
 ## Rapport écrit
 
-Le rapport est dans `rapport/` : `rapport_NER.tex` (source unique, 568 lignes),
-`img/` (12 images) et `rapport_NER.pdf` (25 pages, compilé depuis cette source).
+Le rapport est dans `rapport/` : `rapport_NER.tex` (source unique, 571 lignes),
+`img/` (12 images) et `rapport_NER.pdf` (412 374 octets, 22 feuilles dont le
+titre « 8 Annexes » sur la feuille 20, donc 19 feuilles hors annexes, compilé
+depuis cette source le 27/12/2026).
 Il se recharge avec XeLaTeX, trois passages, depuis le dossier `rapport/` :
 
 ```bash

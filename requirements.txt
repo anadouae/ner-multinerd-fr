@@ -3,7 +3,7 @@
 # l'installation du carnet echoue.
 # Versions verifiees en local (Python 3.14, CPU) le 16/12/2026. Le releve etait
 # ecrit dans resultats/etape0_env.txt ; ce fichier a ete retire du depot le
-# 25/12/2026 (DECISIONS.md, entree du 25/12). Les notes retenues se lisent dans
+# 25/12/2026. Les notes retenues se lisent dans
 # resultats/eval_v1.txt, eval_v2_corrige.txt et eval_v3_corrige.txt.
 # Ce fichier sert aussi a Streamlit Community Cloud, qui ne lit que le
 # requirements place a la racine : sans l'index CPU, pip installe la roue CUDA de
