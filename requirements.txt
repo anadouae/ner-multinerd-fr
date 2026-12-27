@@ -5,6 +5,9 @@ transformers>=4.44
 sentencepiece>=0.2
 safetensors
 huggingface_hub
+# pytorch-crf sert seulement a la cellule de test d'environnement des notebooks
+# (notebooks/kaggle_run.ipynb, ligne 766). Le V3 du projet est ecrit a la main
+# dans v3_crf.py, qui n'importe que torch.
 pytorch-crf>=0.7
 matplotlib>=3.8
 numpy>=1.26
@@ -12,3 +15,7 @@ datasets>=3.0
 pandas>=2.0
 pypdf
 python-docx
+seqeval
+scikit-learn
+gradio>=6.33
+pytest

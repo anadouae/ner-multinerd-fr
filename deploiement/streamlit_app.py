@@ -174,7 +174,7 @@ A_PROPOS = """
 ### Ce que fait cette application
 
 Elle envoie ton texte au modèle **V3** (CamemBERT affiné + couche CRF,
-110,6 M paramètres) et elle rend les entités nommées avec leur type et
+110,1 M paramètres) et elle rend les entités nommées avec leur type et
 leur position dans le texte. Quatre usages, une par rubrique : surligner un
 texte, chercher un type dans tes documents, compter les entités les plus
 citées, exporter le résultat en JSON.

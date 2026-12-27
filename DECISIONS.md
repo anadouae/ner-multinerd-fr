@@ -306,3 +306,8 @@ Effet : `.gitignore` garde l'exception `!resultats/pred_v1_complet.json`. Les au
 Quoi : suppression des fichiers de `resultats/` dates du 22/12/2026 ou avant, hors `pred_v1_complet.json` restaure ensuite : `.gitkeep`, `chiffres_corpus.txt`, `demo_phrase_plan.txt`, `etape0_env.txt`, `transitions_iob2.txt`, `troncatures.txt`, `v1_journal.txt`, `v1_journal_mise_a_u_point.txt`, `v1_mesure_test.txt`, `v2_journal_mise_au_point.txt`, `v2_mesure_test.txt`, `v3_journal.txt`, `v3_journal_brut_pid199.txt`.
 Pourquoi : le demandeur ne veut plus de fichiers de resultats dates du 22/12 ou avant, sauf le code V1 et les mesures corrigees du 25/12.
 Effet : les mesures du 25/12 restent dans `resultats/`. `pred_v1_complet.json` reste la source V1, micro 0,774.
+
+## 2026-12-26 — Alignement des compteurs de familles d'erreurs
+Quoi : `README.md` (tableau des familles) et `rapport/generer_docx_pptx.py` (tableau docx + puce de slide) portaient V2 = 2 585 / 818 / 1 747 / 919 et V3 = 2 202 / 711 / 2 186 / 791. Remplaces par V2 = 2 278 / 827 / 2 064 / 746 et V3 = 2 266 / 782 / 2 141 / 817.
+Pourquoi : aucun fichier de mesure du depot ne produit l'ancien quatuor. Les valeurs ecrites viennent du recomptage de `resultats/erreurs_v2.csv` et `resultats/erreurs_v3.csv` le 26/12, qui donnent aussi les totaux 5 915 et 6 006 deja cites ailleurs dans le rapport.
+Effet : le rapport LaTeX, le README, le docx et la slide disent desormais la meme chose. Le pptx de soutenance ne contenait aucun de ces compteurs, donc rien a y changer.
