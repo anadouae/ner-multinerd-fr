@@ -317,6 +317,13 @@ header[data-testid="stHeader"] { background: transparent; box-shadow: none; }
 }
 .ner-compteur { color: #8b87ab; font-size: .86rem; text-align: right; }
 .ner-total { color: #6f6b8f; font-size: .9rem; text-align: right; white-space: nowrap; }
+/* Rangées fluides (boutons, pastilles) : les enfants gardent leur largeur. */
+[data-testid="stHorizontalBlock"] > [data-testid="stElementContainer"] { flex: 0 1 auto; }
+[data-testid="stHorizontalBlock"] > [data-testid="stElementContainer"] button { width: auto; }
+/* Le compteur de caracteres est le seul element qui s'etire, il reste a droite. */
+[data-testid="stHorizontalBlock"] > [data-testid="stElementContainer"]:has(.ner-compteur) {
+  flex: 1 1 auto;
+}
 
 /* ---------- Pastilles d'exemple ---------- */
 [class*="st-key-exemple_"] button { background: #ffffff; border: 1px solid #e4e2f2;
@@ -366,6 +373,10 @@ pre.ner-json { background: #f7f6ff; border: 1px solid #e4e2f2; border-radius: 14
 [data-testid="stCard"] hr, .ner-panneau hr { border-color: #ecebf7; }
 
 /* ---------- Mobile ---------- */
+@media (max-width: 1000px) {
+  /* Le rail de droite descend sous la colonne : 15 categories et conseils lisibles. */
+  [data-testid="stColumn"]:has(.ner-puce-droite) { min-width: 100%; }
+}
 @media (max-width: 860px) {
   [data-testid="stMainBlockContainer"] { padding: 1rem .85rem 2.5rem; }
   .ner-titre { font-size: 1.6rem; }
@@ -403,19 +414,16 @@ def choisir(nom):
 
 
 def pastilles(triplets, prefixe, callback):
-    """Rangees de 4 pastilles : (phrase inseree, libelle affiche, bulle d'aide)."""
-    for depart in range(0, len(triplets), 4):
-        rang = triplets[depart:depart + 4]
-        colonnes = st.columns(4, gap="small")
-        for position, (phrase, libelle, aide) in enumerate(rang):
-            with colonnes[position]:
-                st.button(
-                    libelle,
-                    key=f"{prefixe}{depart + position}",
-                    help=aide,
-                    on_click=callback,
-                    args=(phrase,),
-                )
+    """Pastilles alignees dans un rang qui se replie : (phrase, libelle, bulle)."""
+    with st.container(horizontal=True, gap="small"):
+        for position, (phrase, libelle, aide) in enumerate(triplets):
+            st.button(
+                libelle,
+                key=f"{prefixe}{position}",
+                help=aide,
+                on_click=callback,
+                args=(phrase,),
+            )
 
 
 ARTICLES = tuple(sorted((RACINE / "articles").glob("article_*.txt")))
@@ -617,8 +625,11 @@ def html_code(brut):
     return f'<pre class="ner-json">{echapper(brut)}</pre>'
 
 
-def comptes_et_source():
+def comptes_et_source(actif):
     """Compteurs du panneau de droite, pris dans les vrais resultats affiches."""
+    comptes_recherche = st.session_state.get("comptes_types")
+    if actif == "Recherche" and comptes_recherche:
+        return comptes_recherche, "Fichiers chargés, rubrique Recherche."
     extraction = st.session_state.get("extraction")
     if extraction is not None and not extraction[1]["vide"]:
         comptes = {type_: 0 for type_ in TYPES}
@@ -626,9 +637,8 @@ def comptes_et_source():
             if entite["type"] in comptes:
                 comptes[entite["type"]] += 1
         return comptes, "Dernier texte analysé, rubrique Extraction."
-    comptes = st.session_state.get("comptes_types")
-    if comptes:
-        return comptes, "Fichiers chargés, rubrique Recherche."
+    if comptes_recherche:
+        return comptes_recherche, "Fichiers chargés, rubrique Recherche."
     return {type_: 0 for type_ in TYPES}, "Aucune analyse lancée pour l'instant."
 
 
@@ -642,14 +652,12 @@ def section_extraction(poids):
             label_visibility="collapsed",
             placeholder="Marie Curie est née à Varsovie en 1867.",
         )
-        b1, b2, b3, b4 = st.columns([1.3, 1.05, .85, 1.3], vertical_alignment="center")
-        with b1:
+        with st.container(
+            horizontal=True, gap="small", vertical_alignment="center", key="rang_extraction"
+        ):
             clic = st.button("Analyser le texte", type="primary", key="bouton_analyser")
-        with b2:
             clic_anonyme = st.button("Anonymiser", key="bouton_anonymiser")
-        with b3:
             st.button("Effacer", key="bouton_effacer", on_click=effacer_extraction)
-        with b4:
             st.markdown(html_compteur(len(texte or "")), unsafe_allow_html=True)
         auto = st.session_state.pop("lancer_extraction", False)
         if clic or auto:
@@ -990,10 +998,10 @@ def section_json(poids):
             label_visibility="collapsed",
             placeholder="Le modèle rend le texte, chaque entité, son type et ses positions.",
         )
-        b1, b2 = st.columns([1.15, 1.85], vertical_alignment="center")
-        with b1:
+        with st.container(
+            horizontal=True, gap="small", vertical_alignment="center", key="rang_json"
+        ):
             clic = st.button("Exporter JSON", type="primary", key="bouton_exporter")
-        with b2:
             st.markdown(html_compteur(len(texte or "")), unsafe_allow_html=True)
         st.markdown('<div class="ner-rubrique">Essayer un exemple</div>', unsafe_allow_html=True)
         pastilles(EXEMPLES_VITESSE, "exemple_json_", lancer_exemple_json)
@@ -1029,14 +1037,12 @@ def section_json(poids):
                 )
             else:
                 st.markdown(html_code(paquet["brut"]), unsafe_allow_html=True)
-                c1, c2 = st.columns(2)
-                with c1:
+                with st.container(horizontal=True, gap="small", key="rang_telechargement"):
                     st.button(
                         "Aperçu en popup",
                         key="bouton_apercu_json",
                         on_click=apercu_json,
                     )
-                with c2:
                     st.download_button(
                         "Télécharger le JSON",
                         data=paquet["brut"].encode("utf-8"),
@@ -1062,7 +1068,8 @@ def page():
     if "section" not in st.session_state:
         st.session_state["section"] = "Extraction"
     actif = st.session_state["section"]
-    style = "<style>" + CSS.replace("__ACTIF__", dict(SECTIONS)[actif]) + "</style>"
+    cle_actuelle = f"nav_{dict(SECTIONS)[actif]}"
+    style = "<style>" + CSS.replace("__ACTIF__", cle_actuelle) + "</style>"
     st.markdown(style, unsafe_allow_html=True)
     st.markdown("<style>" + CSS_FOND + "</style>", unsafe_allow_html=True)
     st.html(html_fond())
@@ -1089,7 +1096,7 @@ def page():
             section_apropos()
     with droite:
         st.markdown(f'<div class="ner-puce-droite">{html_puce()}</div>', unsafe_allow_html=True)
-        comptes, source = comptes_et_source()
+        comptes, source = comptes_et_source(actif)
         st.markdown(html_categories(comptes, source), unsafe_allow_html=True)
         st.markdown(html_conseils(), unsafe_allow_html=True)
 
