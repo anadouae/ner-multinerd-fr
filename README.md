@@ -203,8 +203,8 @@ Aymane reçoit le zip `A_DONNER_A_AYMANE.zip`. Il n'a pas besoin du Drive.
 
 ## Où sont les réglages
 
-`config.yaml`. Une valeur changée = un essai différent. Le fichier
-`DECISIONS.md` explique chaque choix.
+`config.yaml`. Une valeur changée = un essai différent. La date et la raison de
+chaque choix se lisent dans l'historique Git de la branche.
 
 Réglages retenus du 25/12 pour V2 et V3, lus dans `meilleur_V2/etat.json` et
 `meilleur_V3/etat.json` : batch 16, accumulation 2, lr 3e-5 ; V3 lr CRF 1e-3.
