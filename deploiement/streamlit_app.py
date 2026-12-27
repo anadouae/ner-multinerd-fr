@@ -225,13 +225,51 @@ def page():
     st.markdown(
         """
         <style>
-        .stApp { background: #f4f8fc; color: #16324f; }
+        html { background: #f4f8fc; }
+        .stApp { background: transparent; color: #16324f; }
         .block-container { max-width: 920px; }
         h1, h2, h3, p, label, li { color: #16324f; }
         #MainMenu { visibility: hidden; }
         header[data-testid="stHeader"] { visibility: hidden; height: 0; }
         footer { visibility: hidden; }
         .stDeployButton { display: none; }
+        .ner-entete {
+          background: rgba(255, 255, 255, 0.88);
+          border: 1px solid #dbe6f2;
+          border-radius: 14px;
+          padding: 12px 16px;
+          box-shadow: 0 2px 10px rgba(16, 50, 79, 0.06);
+        }
+        .ner-auteurs {
+          flex: 0 0 auto;
+          text-align: right;
+          color: #5f6b7a;
+          font-size: 0.86rem;
+          line-height: 1.45;
+        }
+        [data-testid="stTabs"] [role="tablist"] {
+          position: sticky;
+          top: 0;
+          z-index: 5;
+          gap: 2px;
+          background: rgba(255, 255, 255, 0.96);
+          border: 1px solid #dbe6f2;
+          border-radius: 12px;
+          padding: 5px;
+          box-shadow: 0 2px 10px rgba(16, 50, 79, 0.07);
+        }
+        [data-testid="stTab"] {
+          border-radius: 8px;
+          padding: 7px 18px;
+          color: #5f6b7a;
+          font-weight: 600;
+        }
+        [data-testid="stTab"][data-selected="true"] {
+          background: #16324f;
+          color: #ffffff;
+        }
+        [data-testid="stTab"] p { color: inherit; font-size: 0.94rem; margin: 0; }
+        .react-aria-SelectionIndicator { display: none; }
         [class*="st-key-exemple_"] button {
           background: #eceff3;
           border: none;
@@ -264,8 +302,8 @@ def page():
     st.markdown(entete_html(), unsafe_allow_html=True)
 
     poids = preparer()
-    onglet1, onglet2, onglet3, onglet4 = st.tabs(
-        ["Extraction", "Recherche", "Comptage", "Export JSON"]
+    onglet1, onglet2, onglet3, onglet4, onglet5 = st.tabs(
+        ["Extraction", "Recherche", "Comptage", "Export JSON", "À propos"]
     )
 
     with onglet1:
@@ -568,6 +606,56 @@ def page():
                     file_name="extraction_entites.json",
                     mime="application/json",
                 )
+
+    with onglet5:
+        st.markdown(
+            """
+            ### Ce que fait cette application
+
+            Elle envoie ton texte au modèle **V3** (CamemBERT affiné + couche CRF,
+            110,6 M paramètres) et elle rend les entités nommées avec leur type et
+            leur position dans le texte. Quatre usages, un par onglet : surligner un
+            texte, chercher un type dans tes documents, compter les entités les plus
+            citées, exporter le résultat en JSON.
+
+            ### Ce qu'il y a derrière
+
+            | Repère | Valeur mesurée |
+            | --- | --- |
+            | Corpus | MultiNERD français : 140 880 phrases d'entraînement, 17 610 de validation, 17 695 de test |
+            | Entités du test | 28 344 |
+            | Types reconnus | 15, codés en 31 étiquettes IOB2 |
+            | F1 micro sur le test | V1 0,774 · V2 0,913 · V3 0,912 |
+            | Transitions IOB2 invalides | V1 3 138 · V2 207 · V3 0 |
+            | Époque retenue | V2 époque 7 (validation 0,9167), V3 époque 5 (validation 0,9187) |
+
+            ### Pourquoi la couche CRF
+
+            V2 choisit chaque étiquette une par une, sans regarder la précédente :
+            il lui arrive de sortir un `I-PER` juste après un `O`, ce que le codage
+            IOB2 interdit. La CRF apprend les transitions autorisées entre les 31
+            étiquettes et le décodage de Viterbi ne rend qu'une séquence légale.
+            C'est ce qui fait passer les transitions invalides de 207 à 0.
+
+            ### Qui a fait quoi
+
+            - Données, exploration, V1 : travail commun, poussé par Douae.
+            - Fine-tuning V2 et V3 : Douae, journaux relus par Aymane.
+            - Évaluation : Aymane avec `eval.py`, Douae compare au contrôle.
+            - Analyse des erreurs : Aymane, Douae relit une famille sur deux.
+            - Application web : Douae, testée par Aymane.
+
+            ### Limites connues
+
+            Le modèle a appris sur des articles de Wikipédia et de Wikinews. Il rate
+            les noms écrits sans majuscule, les dates complètes comme « 14 juillet
+            1789 », et les types rares du corpus. Le test n'a été lu qu'une seule
+            fois, après le gel du protocole.
+
+            **Code** : [github.com/anadouae/ner-multinerd-fr](https://github.com/anadouae/ner-multinerd-fr) ·
+            **Poids V3** : [huggingface.co/douaeelassal/ner-multinerd-fr-v3](https://huggingface.co/douaeelassal/ner-multinerd-fr-v3)
+            """
+        )
 
     st.caption(PIED)
 

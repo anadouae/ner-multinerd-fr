@@ -207,8 +207,11 @@ CSS_FOND = f"""
 }}
 @keyframes ner-glow {{ 0%, 35% {{ opacity: 0 }} 70%, 100% {{ --f: .75 }} }}
 
-.stApp {{ position: relative; z-index: 0 }}
+/* ".stApp" ne doit pas etre positionne ici : stAppViewContainer est en position
+   absolute, sa hauteur se resoudrait contre .stApp, qui retombe a 0 et masque
+   toute la page derriere le calque. */
 /* Sans ces fonds transparents, un conteneur Streamlit repeint par-dessus le calque. */
+.stApp,
 [data-testid="stAppViewContainer"], [data-testid="stMain"],
 [data-testid="stMainBlockContainer"], .block-container,
 [data-testid="stVerticalBlock"] {{ background: transparent }}
