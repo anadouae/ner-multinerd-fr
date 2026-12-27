@@ -39,8 +39,8 @@ sommaire et les renvois. Le contrôle fait ici : trois passages, code de sortie
 `Output written on rapport_NER.pdf (22 pages)`.
 
 Le PDF poussé dans ce dossier a été produit comme ci-dessus le 27/12/2026 à
-21 h 35 (412 374 octets, sha256
-`3e44fdb39f3146c1bdf4c7bb2868eb29596e8f927e9e006566ec84cc9041e8e8`). Il
+21 h 36 (412 367 octets, sha256
+`beebb35fdcd9bd4fb6fd414326946a3ebbed8f9e5ac3fd2a25a3762a56b83dcc`). Il
 remplace le PDF du 26/12 (411 195 octets, 25 pages), dont le texte n'avait pas
 été corrigé. pagination mesurée feuille par feuille avec `pypdf` : 22 feuilles
 au total, le titre « 8 Annexes » tombe sur la feuille 20 (le sommaire l'annonce
@@ -49,10 +49,9 @@ les feuilles 20 à 22 et le corps en occupe 19 — dans la fourchette 15-20 de
 l'exigence 6.1. Quatre réglages purement typographiques ont été
 nécessaires pour y tenir, aucun texte retiré : marges verticales 2,1 cm →
 1,95 cm, interligne 1 → 0,96, hauteur de lignes de tableau 1,25 → 1,06, et
-cinq figures plafonnées à 0,46 `textheight` (deux courbes à 0,5). La ligne
-`DECISIONS.md` a quitté l'inventaire des preuves le 27/12 au soir, le fichier
-n'étant plus dans le dépôt ; les faits qu'il consignait restent dans l'historique
-Git et dans les journaux de `resultats/`.
+cinq figures plafonnées à 0,46 `textheight` (deux courbes à 0,5). Les faits de
+développement se lisent dans l'historique Git et dans les journaux de
+`resultats/`.
 
 Les chemins d'images sont relatifs à ce dossier, donc la compilation se lance
 depuis `rapport/`, pas depuis la racine du dépôt.

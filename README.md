@@ -395,7 +395,7 @@ n'est pas recopié ici : il décrit l'essai du 21/12, pas l'échelle retenue.
 ## Rapport écrit
 
 Le rapport est dans `rapport/` : `rapport_NER.tex` (source unique, 571 lignes),
-`img/` (12 images) et `rapport_NER.pdf` (412 374 octets, 22 feuilles dont le
+`img/` (12 images) et `rapport_NER.pdf` (412 367 octets, 22 feuilles dont le
 titre « 8 Annexes » sur la feuille 20, donc 19 feuilles hors annexes, compilé
 depuis cette source le 27/12/2026).
 Il se recharge avec XeLaTeX, trois passages, depuis le dossier `rapport/` :
