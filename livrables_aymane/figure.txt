@@ -1,0 +1,2 @@
+== Figure : F1 par categorie ==
+   ecrit : figures\f1_par_categorie.png
