@@ -152,6 +152,15 @@ sa fusion. Les images d'entraînement (`courbes_*.png`, `equilibre.png`, `longue
 `types.png`) restent dans `main` : elles exigent le GPU et ne sont reproductibles ni par
 l'une ni par l'autre des deux branches.
 
+Sur les sept images d'entraînement, deux seulement portent le protocole retenu :
+`figures/courbes_v2_completes.png` et `figures/courbes_v3_completes.png`, ajoutées par
+`303f851` du 25/12/2026 (choix du checkpoint sur la validation, V2 époque 7, V3 époque 5).
+Les deux courbes V3 des essais abandonnés sont renommées, pas supprimées :
+`figures/ABANDONNE_2112_courbes_v3.png` (ajoutée par `51a0a7c` du 21/12, l'essai hors
+échelle décrit plus bas) et `figures/ABANDONNE_2212_courbes_v3_echelle_complet.png`
+(ajoutée par `612e652` du 22/12 sous le message « essai retenu », alors que README en
+signale plus loin les poids comme non retenus). Aucun chiffre du rapport ne vient d'elles.
+
 ## Ce qui reste hors Git
 
 | Famille | Pourquoi hors Git |
