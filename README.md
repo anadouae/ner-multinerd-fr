@@ -136,12 +136,21 @@ git clone https://github.com/anadouae/ner-multinerd-fr.git
 | `v2` | fine-tuning corrigé, choix sur la validation, note de test V2 |
 | `v3` | V2 corrigé + CRF, choix sur la validation, note de test V3 |
 | `app` | projet corrigé et démonstration, figé au 22/12/2026 |
+| `eval` | branche d'Aymane : elle produit et signe les CSV et les images de l'analyse d'erreurs |
 
 Les poids ne sont dans aucune branche : ils tiennent sur Hugging Face. Les trois
 fichiers de prédiction `resultats/pred_v1_complet.json`,
-`resultats/pred_v2_corrige.json` et `resultats/pred_v3_corrige.json` et les CSV
-d'erreurs `resultats/erreurs_v*.csv` sont suivis dans `main` depuis le
-27/12/2026, donc une copie fraîche du dépôt suffit pour relancer `eval.py`.
+`resultats/pred_v2_corrige.json` et `resultats/pred_v3_corrige.json` restent suivis
+dans `main`, donc une copie fraîche du dépôt suffit pour lancer `eval.py`. Depuis le
+28/12/2026, les treize CSV de l'évaluation (`erreurs_v*.csv`, `scores_comparatifs.csv`,
+`scores_par_type.csv`, `familles_par_type.csv`, `confusion_v*.csv`, `exemples_v*.csv`,
+`cas_douteux_v3.csv`) et les quatre images de l'analyse d'erreurs
+(`figures/f1_par_categorie.png`, `figures/confusion_v*.png`) ne sont plus suivis dans
+`main` : ce sont les sorties des commandes d'`eval.py` et d'`aymane.py`, donc la
+branche `eval` les recrée, les commite et les pousse, puis ils rentrent dans `main` par
+sa fusion. Les images d'entraînement (`courbes_*.png`, `equilibre.png`, `longueurs.png`,
+`types.png`) restent dans `main` : elles exigent le GPU et ne sont reproductibles ni par
+l'une ni par l'autre des deux branches.
 
 ## Ce qui reste hors Git
 
@@ -151,11 +160,13 @@ d'erreurs `resultats/erreurs_v*.csv` sont suivis dans `main` depuis le
 | `data/**` | le corpus MultiNERD se retélécharge depuis sa source, licence d'origine conservée |
 | `a_envoyer_github*/`, `a_partager_drive/` | dossiers d'échange avec le binôme, remplacés par les fichiers suivis |
 
-Les trois fichiers de prédiction et les CSV d'erreurs ne sont plus dans cette
-liste : ils sont suivis dans `main` (vérification du 27/12/2026,
-`git ls-files resultats/pred_v*.json resultats/erreurs_*.csv` rend les six
-fichiers). `.gitignore` ignore encore `resultats/pred_v*.json` et
-`resultats/erreurs_*.csv` par héritage ; les trois `pred_*.json` y ont été forcés
+Les trois fichiers de prédiction restent suivis dans `main`. Les CSV d'erreurs et les
+images de confusion ne sont plus dans cette liste : ils ne sont plus suivis dans `main`
+depuis le 28/12/2026 (vérification du 28/12 : `git ls-files resultats/*.csv` n'y rend
+plus rien) et ils arrivent par la branche `eval`, qui les a produits. La règle
+`resultats/erreurs_*.csv` a été retirée de `.gitignore` le 28/12/2026, sans quoi
+`git add resultats/erreurs_v1.csv` n'aurait rien ajouté du tout. `.gitignore` ignore
+encore `resultats/pred_v*.json` par héritage ; les trois `pred_*.json` y ont été forcés
 avec `git add -f`, donc un nouveau `pred_v4.json` resterait ignoré.
 
 Le guide d'évaluation du 25/12 est `Guide_Aymane_tout_le_train.docx`.

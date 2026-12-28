@@ -83,8 +83,11 @@ déjà présent sur `main` :
 
 Les 5 915 lignes d'erreurs V2, 6 006 V3 et 16 853 V1 viennent des fichiers
 `erreurs_v1.csv`, `erreurs_v2.csv`, `erreurs_v3.csv` produits par
-`aymane.py`. Ces CSV restent hors Git (livrables de la phase 6, ~185 ko
-chacun) : leur compte de lignes est rejouable depuis les `pred_v*_*.json`.
+`aymane.py`. Depuis le 28/12/2026, ces CSV et les images de confusion ne sont plus
+suivis dans `main` (environ 185 ko chacun) : la branche `eval`, qui lance les
+commandes, les produit, les commite et les pousse, puis ils rentrent dans `main`
+par sa fusion. Leur compte de lignes reste rejouable depuis les
+`pred_v*_*.json`.
 
 Les poids (`model.safetensors`, `crf.pt`) et les `pred_v*.json` ne sont pas
 dans Git, volontairement. Voir la section « Poids corrigés » du README à la
