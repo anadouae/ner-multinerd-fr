@@ -43,7 +43,6 @@ from app import (  # noqa: E402
     surligner,
     tableau,
 )
-from deploiement.fond import CSS_FOND, html_fond  # noqa: E402
 from deploiement.journal import journaliser  # noqa: E402
 
 DEPOT_HF_V3 = "douaeelassal/ner-multinerd-fr-v3"
@@ -1083,8 +1082,6 @@ def page():
     cle_actuelle = f"nav_{dict(SECTIONS)[actif]}"
     style = "<style>" + CSS.replace("__ACTIF__", cle_actuelle) + "</style>"
     st.markdown(style, unsafe_allow_html=True)
-    st.markdown("<style>" + CSS_FOND + "</style>", unsafe_allow_html=True)
-    st.html(html_fond())
 
     with st.sidebar:
         st.markdown(html_marque(), unsafe_allow_html=True)
