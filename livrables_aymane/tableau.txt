@@ -1,0 +1,30 @@
+== Tableau comparatif V1 / V2 / V3 ==
+
+modele  precision  rappel  F1 micro  F1 macro  types  invalides  lignes
+V1          0.802   0.749     0.774     0.479     14       3138   16853
+V2          0.916   0.910     0.913     0.748     14        207    5915
+V3          0.914   0.909     0.912     0.741     15          0    6006
+(types = types predits sur 15 ; invalides = transitions invalides ; lignes = lignes d'erreurs)
+
+F1 par type       V1      V2      V3  entites
+PER            0.947   0.986   0.986     9162
+LOC            0.847   0.972   0.970     9955
+ORG            0.632   0.953   0.955     1674
+TIME           0.510   0.711   0.702     3605
+ANIM           0.320   0.656   0.660      549
+MEDIA          0.463   0.898   0.897      568
+EVE            0.700   0.955   0.959      676
+PLANT          0.347   0.632   0.627      491
+DIS            0.439   0.702   0.718      409
+FOOD           0.225   0.558   0.530      506
+CEL            0.606   0.835   0.840      266
+MYTH           0.551   0.827   0.831      336
+INST           0.284   0.751   0.756       98
+VEHI           0.312   0.785   0.684       44
+BIO            0.000   0.000   0.000        5
+
+   ecrit : resultats\scores_comparatifs.csv  (3 lignes)
+   ecrit : resultats\scores_par_type.csv  (45 lignes)
+
+Compare les colonnes precision, rappel et F1 micro avec la ligne 'micro avg' que eval.py
+t'a affichee pour chaque modele : les nombres doivent etre les memes.
