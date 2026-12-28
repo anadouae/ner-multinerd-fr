@@ -152,14 +152,12 @@ sa fusion. Les images d'entraînement (`courbes_*.png`, `equilibre.png`, `longue
 `types.png`) restent dans `main` : elles exigent le GPU et ne sont reproductibles ni par
 l'une ni par l'autre des deux branches.
 
-Sur les sept images d'entraînement, deux seulement portent le protocole retenu :
+Sur les six images d'entraînement, deux seulement portent le protocole retenu :
 `figures/courbes_v2_completes.png` et `figures/courbes_v3_completes.png`, ajoutées par
 `303f851` du 25/12/2026 (choix du checkpoint sur la validation, V2 époque 7, V3 époque 5).
-Les deux courbes V3 des essais abandonnés sont renommées, pas supprimées :
-`figures/ABANDONNE_2112_courbes_v3.png` (ajoutée par `51a0a7c` du 21/12, l'essai hors
-échelle décrit plus bas) et `figures/ABANDONNE_2212_courbes_v3_echelle_complet.png`
-(ajoutée par `612e652` du 22/12 sous le message « essai retenu », alors que README en
-signale plus loin les poids comme non retenus). Aucun chiffre du rapport ne vient d'elles.
+La troisième courbe V3 est renommée `figures/ABANDONNE_2212_courbes_v3_echelle_complet.png` :
+ajoutée par `612e652` du 22/12 sous le message « essai retenu », alors que README signale plus
+loin les poids de ce jour comme non retenus. Aucun chiffre du rapport ne vient d'elle.
 
 ## Ce qui reste hors Git
 
@@ -220,9 +218,7 @@ sur les fichiers de prédiction.
 | [`douaeelassal/ner-poids-v2-echelle-complet`](https://www.kaggle.com/datasets/douaeelassal/ner-poids-v2-echelle-complet) | `model.safetensors` 440 244 732 o, `config.json` 1 882, `etat.json` 430, `tokenizer.json` 2 421 183, `tokenizer_config.json` 431. Pas de `reprise.pt` |
 | [`douaeelassal/ner-poids-v3-echelle-complet`](https://www.kaggle.com/datasets/douaeelassal/ner-poids-v3-echelle-complet) | les mêmes pièces, plus `crf.pt` 6 013 o ; `etat.json` 488 o. Pas de `reprise.pt` |
 
-L'ancien essai V3 à 0,911 reste dans
-[`douaeelassal/ner-poids-v3-complet`](https://www.kaggle.com/datasets/douaeelassal/ner-poids-v3-complet),
-toujours privé, non remplacé. L'essai V3 à 20 000 phrases reste dans
+L'essai V3 à 20 000 phrases reste dans
 [`douaeelassal/ner-poids-v3`](https://www.kaggle.com/datasets/douaeelassal/ner-poids-v3).
 
 Sur le poste, `modeles/v2/meilleur` contient encore le V2 à 20 000 phrases
@@ -388,7 +384,7 @@ invalide. Pour V3 seul, le code vaut 0.
   0,914. La validation a choisi l'époque. Le test n'a servi qu'à la note.
 - `BIO` reste à 0,000 avec 5 entités. Trop rare pour conclure.
 - C'est une graine, un essai par modèle.
-- Ces notes ne se comparent pas à 0,762 / 0,831 / 0,880, ni à 0,911.
+- Ces notes ne se comparent pas à 0,762 / 0,831 / 0,880.
 
 ## Histoire encore vraie, autre protocole
 
@@ -402,18 +398,8 @@ interdites) est resté dans `v3_crf.py` pour l'échelle sur tout le train.
 
 Fichiers de cette échelle encore sur le poste, hors Git :
 `resultats/pred_v1.json` (13 705 530 o), `pred_v2.json` (13 694 173 o),
-`pred_v3.json` (13 718 371 o), `pred_v3_2112.json` (13 718 432 o).
+`pred_v3.json` (13 718 371 o).
 Ce ne sont **pas** les fichiers de l'échelle à 140 880 phrases.
-
-### Essai V3 à 0,911, hors échelle
-
-Le 21/12, V3 a été entraînée sur 140 880 phrases **en partant du V2 à
-20 000 phrases**. Test : micro **0,911**, macro **0,736**, 0 transition
-invalide, 5 923 lignes d'erreurs. Fichier
-`resultats/pred_v3_complet.json` (13 720 152 o). Ce 0,911 ne remplace pas
-l'échelle du 22/12 : V1 et V2 n'avaient pas vu le même volume, et V3 ne
-partait pas du V2 à 140 880 phrases. Le tableau type par type de cet essai
-n'est pas recopié ici : il décrit l'essai du 21/12, pas l'échelle retenue.
 
 ## Rapport écrit
 
@@ -542,9 +528,7 @@ Le contrôle du 22/12 au soir, sur les anciens poids
 Le bouton Analyser écrit déjà le fichier CSV. Le bouton Exporter CSV le
 réécrit. Les positions sont des indices de caractères, fin exclue.
 
-L'ancien contrôle 4 phrases sur 8 du 21/12 portait sur les poids V3 à
-20 000 phrases. Il ne décrit pas les poids du 22/12. Aucun nouveau 4/8 n'a
-été mesuré.
+Aucun contrôle 4 phrases sur 8 n'a été mesuré sur les poids retenus.
 
 `resultats/demo_phrase_plan.txt` reste la sortie du 19/12 sur les poids V2.
 
