@@ -1,0 +1,181 @@
+﻿modele,famille,type,lignes
+V1,entite manquee,PER,522
+V1,entite manquee,LOC,1755
+V1,entite manquee,ORG,460
+V1,entite manquee,TIME,2028
+V1,entite manquee,ANIM,529
+V1,entite manquee,MEDIA,535
+V1,entite manquee,EVE,186
+V1,entite manquee,PLANT,382
+V1,entite manquee,DIS,326
+V1,entite manquee,FOOD,455
+V1,entite manquee,CEL,182
+V1,entite manquee,MYTH,99
+V1,entite manquee,INST,90
+V1,entite manquee,VEHI,33
+V1,entite manquee,BIO,6
+V1,frontiere,PER,395
+V1,frontiere,LOC,1964
+V1,frontiere,ORG,973
+V1,frontiere,TIME,688
+V1,frontiere,ANIM,74
+V1,frontiere,MEDIA,333
+V1,frontiere,EVE,463
+V1,frontiere,PLANT,53
+V1,frontiere,DIS,124
+V1,frontiere,FOOD,100
+V1,frontiere,CEL,25
+V1,frontiere,MYTH,2
+V1,frontiere,INST,24
+V1,frontiere,VEHI,24
+V1,frontiere,BIO,0
+V1,fausse alerte,PER,60
+V1,fausse alerte,LOC,193
+V1,fausse alerte,ORG,111
+V1,fausse alerte,TIME,1545
+V1,fausse alerte,ANIM,152
+V1,fausse alerte,MEDIA,97
+V1,fausse alerte,EVE,18
+V1,fausse alerte,PLANT,126
+V1,fausse alerte,DIS,160
+V1,fausse alerte,FOOD,323
+V1,fausse alerte,CEL,7
+V1,fausse alerte,MYTH,7
+V1,fausse alerte,INST,2
+V1,fausse alerte,VEHI,6
+V1,fausse alerte,BIO,0
+V1,mauvais type,PER,112
+V1,mauvais type,LOC,165
+V1,mauvais type,ORG,146
+V1,mauvais type,TIME,71
+V1,mauvais type,ANIM,45
+V1,mauvais type,MEDIA,144
+V1,mauvais type,EVE,151
+V1,mauvais type,PLANT,53
+V1,mauvais type,DIS,6
+V1,mauvais type,FOOD,78
+V1,mauvais type,CEL,29
+V1,mauvais type,MYTH,168
+V1,mauvais type,INST,33
+V1,mauvais type,VEHI,15
+V1,mauvais type,BIO,0
+V2,entite manquee,PER,37
+V2,entite manquee,LOC,112
+V2,entite manquee,ORG,29
+V2,entite manquee,TIME,1238
+V2,entite manquee,ANIM,220
+V2,entite manquee,MEDIA,77
+V2,entite manquee,EVE,1
+V2,entite manquee,PLANT,147
+V2,entite manquee,DIS,133
+V2,entite manquee,FOOD,213
+V2,entite manquee,CEL,42
+V2,entite manquee,MYTH,6
+V2,entite manquee,INST,12
+V2,entite manquee,VEHI,7
+V2,entite manquee,BIO,4
+V2,frontiere,PER,51
+V2,frontiere,LOC,368
+V2,frontiere,ORG,22
+V2,frontiere,TIME,127
+V2,frontiere,ANIM,31
+V2,frontiere,MEDIA,29
+V2,frontiere,EVE,27
+V2,frontiere,PLANT,21
+V2,frontiere,DIS,59
+V2,frontiere,FOOD,48
+V2,frontiere,CEL,16
+V2,frontiere,MYTH,15
+V2,frontiere,INST,10
+V2,frontiere,VEHI,3
+V2,frontiere,BIO,0
+V2,fausse alerte,PER,25
+V2,fausse alerte,LOC,46
+V2,fausse alerte,ORG,59
+V2,fausse alerte,TIME,886
+V2,fausse alerte,ANIM,188
+V2,fausse alerte,MEDIA,82
+V2,fausse alerte,EVE,10
+V2,fausse alerte,PLANT,264
+V2,fausse alerte,DIS,180
+V2,fausse alerte,FOOD,286
+V2,fausse alerte,CEL,26
+V2,fausse alerte,MYTH,4
+V2,fausse alerte,INST,7
+V2,fausse alerte,VEHI,1
+V2,fausse alerte,BIO,0
+V2,mauvais type,PER,102
+V2,mauvais type,LOC,107
+V2,mauvais type,ORG,64
+V2,mauvais type,TIME,19
+V2,mauvais type,ANIM,62
+V2,mauvais type,MEDIA,78
+V2,mauvais type,EVE,57
+V2,mauvais type,PLANT,40
+V2,mauvais type,DIS,8
+V2,mauvais type,FOOD,78
+V2,mauvais type,CEL,29
+V2,mauvais type,MYTH,69
+V2,mauvais type,INST,14
+V2,mauvais type,VEHI,17
+V2,mauvais type,BIO,2
+V3,entite manquee,PER,27
+V3,entite manquee,LOC,58
+V3,entite manquee,ORG,16
+V3,entite manquee,TIME,1193
+V3,entite manquee,ANIM,255
+V3,entite manquee,MEDIA,59
+V3,entite manquee,EVE,1
+V3,entite manquee,PLANT,207
+V3,entite manquee,DIS,129
+V3,entite manquee,FOOD,259
+V3,entite manquee,CEL,42
+V3,entite manquee,MYTH,7
+V3,entite manquee,INST,7
+V3,entite manquee,VEHI,3
+V3,entite manquee,BIO,3
+V3,frontiere,PER,62
+V3,frontiere,LOC,373
+V3,frontiere,ORG,27
+V3,frontiere,TIME,139
+V3,frontiere,ANIM,21
+V3,frontiere,MEDIA,9
+V3,frontiere,EVE,13
+V3,frontiere,PLANT,6
+V3,frontiere,DIS,63
+V3,frontiere,FOOD,32
+V3,frontiere,CEL,9
+V3,frontiere,MYTH,14
+V3,frontiere,INST,11
+V3,frontiere,VEHI,3
+V3,frontiere,BIO,0
+V3,fausse alerte,PER,28
+V3,fausse alerte,LOC,42
+V3,fausse alerte,ORG,80
+V3,fausse alerte,TIME,1063
+V3,fausse alerte,ANIM,173
+V3,fausse alerte,MEDIA,128
+V3,fausse alerte,EVE,21
+V3,fausse alerte,PLANT,170
+V3,fausse alerte,DIS,155
+V3,fausse alerte,FOOD,246
+V3,fausse alerte,CEL,23
+V3,fausse alerte,MYTH,2
+V3,fausse alerte,INST,5
+V3,fausse alerte,VEHI,4
+V3,fausse alerte,BIO,1
+V3,mauvais type,PER,121
+V3,mauvais type,LOC,116
+V3,mauvais type,ORG,53
+V3,mauvais type,TIME,32
+V3,mauvais type,ANIM,36
+V3,mauvais type,MEDIA,58
+V3,mauvais type,EVE,60
+V3,mauvais type,PLANT,67
+V3,mauvais type,DIS,12
+V3,mauvais type,FOOD,101
+V3,mauvais type,CEL,29
+V3,mauvais type,MYTH,77
+V3,mauvais type,INST,18
+V3,mauvais type,VEHI,34
+V3,mauvais type,BIO,3

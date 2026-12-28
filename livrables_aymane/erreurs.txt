@@ -1,0 +1,26 @@
+== Erreurs par famille, par type, et confusions ==
+
+V1 : 16853 lignes d'erreurs
+   entite manquee 7588 | frontiere 5242 | fausse alerte 2807 | mauvais type 1216
+   ecrit : resultats\erreurs_v1.csv  (16853 lignes)
+   ecrit : resultats\confusion_v1.csv  (15 lignes)
+   confusions les plus frequentes : MYTH->PER 157, EVE->LOC 107, ORG->LOC 104, LOC->ORG 78, LOC->PER 45
+   ecrit : figures\confusion_v1.png
+
+V2 : 5915 lignes d'erreurs
+   entite manquee 2278 | frontiere 827 | fausse alerte 2064 | mauvais type 746
+   ecrit : resultats\erreurs_v2.csv  (5915 lignes)
+   ecrit : resultats\confusion_v2.csv  (15 lignes)
+   confusions les plus frequentes : MYTH->PER 59, PER->MYTH 58, FOOD->PLANT 43, LOC->PER 33, LOC->ORG 30
+   ecrit : figures\confusion_v2.png
+
+V3 : 6006 lignes d'erreurs
+   entite manquee 2266 | frontiere 782 | fausse alerte 2141 | mauvais type 817
+   ecrit : resultats\erreurs_v3.csv  (6006 lignes)
+   ecrit : resultats\confusion_v3.csv  (15 lignes)
+   confusions les plus frequentes : MYTH->PER 63, FOOD->LOC 50, LOC->ORG 48, PER->MYTH 43, PER->LOC 43
+   ecrit : figures\confusion_v3.png
+
+   ecrit : resultats\familles_par_type.csv  (180 lignes)
+
+Rappel : une ligne est un mot, pas une entite.
