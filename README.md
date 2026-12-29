@@ -405,10 +405,10 @@ Ce ne sont **pas** les fichiers de l'échelle à 140 880 phrases.
 
 Le rapport est dans `rapport/` : `rapport_NER.tex` (source unique, 79 029
 octets, 598 lignes), `img/` (12 images, 10 insérées), `rapport_NER.pdf`
-(459 307 octets, 23 feuilles : la couverture n'est pas numérotée, le titre
+(754 417 octets, 23 feuilles : la couverture n'est pas numérotée, le titre
 « 8 Annexes » porte le numéro 20 sur la feuille 21, donc 19 pages numérotées
 hors annexes) et `CONTENU.txt` (sha256 des fichiers de l'archive). Compilation
-du 29/12/2026 à 09 h 40, trois passages, `Output written on rapport_NER.pdf
+du 29/12/2026 à 11 h 55, trois passages, `Output written on rapport_NER.pdf
 (23 pages)`, 19 tableaux numérotés de 1 à 19 sans trou.
 Il se recharge avec XeLaTeX, trois passages, depuis le dossier `rapport/` :
 
@@ -427,7 +427,13 @@ fichier suivi dans `main`, sauf les quatre sorties
 figures viennent de scripts suivis : `eda.py` (figures 1 à 3), `v2_finetune.py`
 et `v3_crf.py` (6 et 7), `aymane.py` (5, 8, 9), et `tracer_alpha.py` pour la
 courbe d'alpha (figure 4) : ce script relit les neuf points de
-`resultats/v1_journal.txt` et écrit `figures/alpha_v1.png`.
+`resultats/v1_journal.txt` et écrit `figures/alpha_v1.png`. Chaque image insérée
+dans le rapport est la copie octet pour octet du fichier suivi correspondant,
+contrôle fait par sha256 des deux fichiers : `img/p5_0.png` =
+`figures/types.png`, `p6_0` = `longueurs`, `p7_0` = `equilibre`, `p9_0` =
+`alpha_v1`, `p12_0` = `f1_par_categorie`, `p13_0` = `courbes_v2_completes`,
+`p14_0` = `courbes_v3_completes`, `p16_0` = `confusion_v3`, `p17_0` =
+`confusion_v2`.
 
 ## Démo
 
