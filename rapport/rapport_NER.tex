@@ -44,7 +44,21 @@ Image Docker & \url{https://hub.docker.com/r/anadouae1/ner-multinerd-fr}\\
 \end{center}
 \end{titlepage}
 \section*{Résumé}\addcontentsline{toc}{section}{Résumé}
-Ce rapport présente un système de reconnaissance d’entités nommées en français, capable de repérer et de classer quinze types d’entités dans un texte. Il s’appuie sur le sous-ensemble français du corpus MultiNERD. Trois systèmes sont comparés sur le même découpage : une baseline où CamemBERT, gelé, alimente une régression logistique (V1), un fine-tuning complet de CamemBERT (V2) et ce même modèle enrichi d’un champ aléatoire conditionnel (CRF) qui interdit les transitions IOB2 invalides (V3). Sur le test, le F1 micro atteint 0,774 pour V1, 0,913 pour V2 et 0,912 pour V3. V3 est le seul à ne produire aucune transition invalide, contre 207 pour V2 et 3 138 pour V1. Le modèle est mis à disposition à travers une démonstration publique, une API REST et une image Docker.
+
+Ce rapport présente un système de \textbf{reconnaissance d’entités nommées (NER)} en français. À partir d’un texte brut, le modèle identifie quinze catégories d’entités (personnes, organisations, lieux, dates, ainsi que les noms d’événements, d’œuvres et d’animaux) selon le schéma \textbf{IOB2} (31 étiquettes au total) et renvoie leur position exacte. L’étude s’appuie sur le sous-ensemble français du corpus \textbf{MultiNERD}, découpé en \textbf{140 880} phrases d’entraînement, \textbf{17 610} de validation et \textbf{17 695} de test (contenant \textbf{28 344} entités).
+
+\vspace{0.3cm}
+
+Selon un protocole reproductible (graine aléatoire fixée), trois architectures basées sur \textbf{CamemBERT} sont comparées : \textbf{V1 (Baseline)}, où l’encodeur pré-entraîné est gelé pour alimenter une régression logistique ; \textbf{V2 (Fine-tuning complet)}, où l’ensemble des \textbf{110,1 millions} de paramètres est affiné sur la tâche ; et \textbf{V3 (Fine-tuning + CRF masqué)}, qui ajoute à V2 une couche de champ aléatoire conditionnel et un masque rendant interdites \textbf{435} des \textbf{961} transitions ($31 \times 31$) ainsi que \textbf{15} débuts de séquence illégaux au sens de la grammaire IOB2.
+
+\vspace{0.3cm}
+
+Les modèles sont sélectionnés uniquement sur le jeu de validation avant une évaluation unique sur le jeu de test verrouillé. En \textbf{F1 micro strict} (une entité ne comptant que si ses bornes et son type sont exacts), V1 atteint \textbf{0,774}, V2 atteint \textbf{0,913} (soit \textbf{+0,139} grâce à l’affinement), et V3 obtient \textbf{0,912}. Cet écart de 0,001 est volontairement accepté : V3 est retenu car il est le seul à garantir \textbf{zéro transition IOB2 invalide} (contre 207 pour V2 et 3 138 pour V1) tout en couvrant les quinze catégories.
+
+\vspace{0.3cm}
+
+Enfin, le modèle retenu (\textbf{440 Mo} publiés sur Hugging Face) est déployé hors notebook via une application web publique (Streamlit), une API REST (FastAPI) et un conteneur Docker, avec une latence médiane de \textbf{150 ms} pour une phrase courte, sur simple processeur (CPU). L’analyse d’erreurs met toutefois en évidence une limite liée au corpus d’origine : \textbf{32 047 des 49 801 années} (\textbf{64,3 \%}) étant annotées comme hors entité (\texttt{O}) dans MultiNERD, le modèle reproduit ce biais et manque fréquemment les dates complètes.
+
 \newpage
 \tableofcontents
 \newpage
@@ -130,7 +144,7 @@ BIO & 16 & 1 & 5 \\ \hline
 \end{longtable}}
 \textbf{Longueurs.} En mots entiers, le train a une moyenne de 24,2 mots par phrase, 95 \% des phrases en dessous de 47, et un maximum de 266. En sous-mots CamemBERT, la moyenne monte à 33,5, le 95\textsuperscript{e} percentile à 63 et le maximum à 352. Les deux chiffres sont vrais mais ne comptent pas la même unité : le rapport les cite toujours séparément. 21 phrases dépassent 128 \textit{mots}, 147 dépassent 128 \textit{sous-mots}.
 
-\begin{figure}[H]\centering\includegraphics[width=0.69\linewidth,height=.46\textheight,keepaspectratio]{img/p6_0.png}\caption{Distribution des longueurs de phrases dans le train.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.69\linewidth,height=.46\textheight,keepaspectratio]{img/p6_0.png}\caption{Distribution des longueurs de phrases dans le train. L’histogramme est borné à 128 mots : les 21 phrases plus longues ne sont pas dessinées.}\end{figure}
 \textbf{Classe majoritaire.} 87,52 \% des mots du train portent l’étiquette \texttt{O} (89,05 \% en validation, 89,21 \% en test). Seules 21 phrases du train ne contiennent aucune entité. Autrement dit, la quasi-totalité des phrases contient au moins une entité, mais presque tous ses mots sont hors entité : le déséquilibre est d’abord celui de la classe \texttt{O}, pas seulement celui des types entre eux.
 
 \textbf{Limites de l’annotation des entités temporelles.} Deux mesures, faites sur le train et sur la validation seulement, expliquent par avance une grande partie des erreurs du modèle. Sur les 49 801 mots de quatre chiffres compris entre 1000 et 2099 du train, 32 047 sont étiquetés \texttt{O} et 16 557 seulement sont étiquetés TIME. Sur les 2 055 suites « jour + mois + année » du train, 1 738 sont entièrement en \texttt{O}. En validation : 3 632 années sur 6 275 en \texttt{O}, et 102 dates complètes sur 124 entièrement en \texttt{O}. Un modèle fidèle à ce corpus apprendra donc à ignorer la majorité des dates. Ce n’est pas un défaut d’entraînement, c’est la consigne que le corpus donne.
@@ -203,7 +217,7 @@ F1 macro & 0,479 & 0,462 & 0,416 & 0,376 & 0,316 & 0,258 & 0,212 & 0,172 & 0,148
 \textbf{Limite du réglage.} Le meilleur point est le premier de la grille. Le journal écrit lui-même l’alerte : \texttt{[alerte] alpha retenu 1e-\allowbreak{}07 est le plus PETIT de la grille}, l’optimum est donc peut-être en dessous de 1e-07 et la grille ne permet pas de le vérifier. Le rapport ne présente pas ce réglage comme un optimum prouvé, mais comme la meilleure baseline obtenue dans la grille testée. Un contrôle de reproductibilité a été fait : la tête retenue, rechargée depuis son fichier \texttt{.\allowbreak{}npz}, redonne 0,7624 sur la validation, exactement la valeur du réglage initial.
 
 \begin{figure}[H]\centering\includegraphics[width=0.66\linewidth,height=.46\textheight,keepaspectratio]{img/p9_0.png}\caption{Baseline V1 : F1 micro de validation en fonction d’alpha. La courbe est monotone décroissante, ce qui montre que la régularisation par défaut est trop forte pour 768 attributs denses.}\end{figure}
-\textbf{Coût mesuré.} Le même journal découpe l’essai complet, joué sur une Tesla T4, en six lignes \texttt{[phase]} : chargement de l’encodeur 1,4 s, extraction des vecteurs train et validation 0,1 s, réglage des neuf têtes d’\texttt{alpha} sur la validation 3 965,7 s, reprise de la tête retenue 5,2 s, extraction des vecteurs de test 45,6 s, prédiction et écriture du fichier de prédiction 10,7 s. La somme fait 4 028,7 s, pour un total consigné ligne 48 de 4 041,5 s : les 12,8 s restantes ne correspondent à aucune ligne \texttt{[phase]} et le rapport ne les attribue pas. Deux précautions : l’ajustement de la normalisation sur 71 lots, 59,1 s (ligne 15), tombe dans la fenêtre de réglage ouverte ligne 14 et fermée ligne 34, il ne s’ajoute donc pas aux 3 965,7 s ; l’extraction du test est mesurée deux fois (44,9 s interne ligne 43, 45,6 s phase ligne 44) et un seul chiffre entre dans la somme. Le total couvre la préparation des attributs et les neuf entraînements, pas seulement la tête finale.
+\textbf{Coût mesuré.} Le même journal découpe l’essai complet, joué sur une Tesla T4, en six lignes \texttt{[phase]} : chargement de l’encodeur 1,4 s, extraction des vecteurs train et validation 0,1 s, réglage des neuf têtes d’\texttt{alpha} sur la validation 3 965,7 s, reprise de la tête retenue 5,2 s, extraction des vecteurs de test 45,6 s, prédiction et écriture du fichier de prédiction 10,7 s. La somme fait 4 028,7 s, pour un total consigné ligne 48 de 4 041,5 s : les 12,8 s restantes ne correspondent à aucune ligne \texttt{[phase]} et le rapport ne les attribue pas. Deux précautions : dans \texttt{v1\_\allowbreak{}baseline.\allowbreak{}py}, la fonction \texttt{phase} (ligne 129) reprend le chronomètre laissé par la phase précédente, si bien que la fenêtre de réglage s’ouvre sur la ligne qui clôt l’extraction (journal ligne 14) et se ferme ligne 34 ; l’ajustement de la normalisation sur 71 lots, 59,1 s (ligne 15), tombe dans cet intervalle et ne s’ajoute donc pas aux 3 965,7 s ; l’extraction du test est mesurée deux fois (44,9 s interne ligne 43, 45,6 s phase ligne 44) et un seul chiffre entre dans la somme. Le total couvre la préparation des attributs et les neuf entraînements, pas seulement la tête finale.
 
 \subsection{V2 — fine-tuning complet de CamemBERT}
 \textbf{Architecture.} \texttt{CamembertModel} plus une tête linéaire 768 → 31, soit 110,1 M paramètres, tous entraînés. Rien n’est gelé : c’est le fine-tuning complet, pas une adaptation partielle. La perte est l’entropie croisée par token, avec \texttt{ignore\_\allowbreak{}index =\allowbreak{} -\allowbreak{}100}.
@@ -215,7 +229,7 @@ F1 macro & 0,479 & 0,462 & 0,416 & 0,376 & 0,316 & 0,258 & 0,212 & 0,172 & 0,148
 \subsection{V3 — champ aléatoire conditionnel et masque des transitions}
 \textbf{Ce qui change.} Une couche CRF [3] est ajoutée au-dessus de la même tête : matrice de transitions 31×31, vecteur de début et vecteur de fin, soit 1 023 paramètres de plus. La perte n’est plus l’entropie croisée par mot mais la négative log-vraisemblance de la chaîne entière, calculée par l’algorithme avant ; le décodage se fait par Viterbi. Conséquence directe : la prédiction n’est plus un arg max indépendant par mot, mais la recherche de la meilleure séquence \textit{compatible} avec les transitions apprises.
 
-\textbf{Le masque, qui est le critère du projet.} En plus des paramètres appris, la couche ajoute une matrice de pénalités fixes : 435 des 961 transitions sont interdites et 15 départs sont interdits, avec une pénalité de −10 000 ajoutée à la matrice de transitions avant le calcul de \texttt{logZ} et avant Viterbi. Une ligne entièrement masquée reste calculable, ce qui évite un \texttt{NaN}. Ce masque n’est pas appris : il rend \texttt{I-\allowbreak{}X} après \texttt{O} impossible au décodage. Sans lui, l’essai du 20 décembre rendait 77 transitions invalides réparties dans 74 phrases sur les 17 695 du test, relevé par \texttt{controler\_\allowbreak{}iob2.\allowbreak{}py} sur le fichier \texttt{pred\_\allowbreak{}v3.json} de cet essai.
+\textbf{Le masque, qui est le critère du projet.} En plus des paramètres appris, la couche ajoute une matrice de pénalités fixes : 435 des 961 transitions sont interdites et 15 départs sont interdits, avec une pénalité de −10 000 ajoutée à la matrice de transitions avant le calcul de \texttt{logZ} et avant Viterbi. Une ligne entièrement masquée reste calculable, ce qui évite un \texttt{NaN}. Ce masque n’est pas appris : il rend \texttt{I-\allowbreak{}X} après \texttt{O} impossible au décodage. Sans lui, un entraînement du même modèle, limité à 20 000 phrases, laissait 77 transitions invalides sur les 17 695 phrases du test ; le contrôle de l’époque est consigné dans le README du dépôt, section « Échelle à 20 000 phrases ».
 
 \textbf{Initialisation.} V3 ne repart pas de CamemBERT brut : le transformeur est repris depuis le meilleur poids de V2, comme l’écrit le journal \texttt{[depart] transformeur repris depuis .\allowbreak{}.\allowbreak{}.\allowbreak{}/\allowbreak{}meilleur\_\allowbreak{}V2}. Les deux modèles partagent ainsi le même point de départ. L’écart observé entre eux reflète toutefois à la fois la CRF, son masque et la poursuite de l’entraînement du transformeur. Celui-ci continue d’apprendre avec \texttt{lr =\allowbreak{} 3e-\allowbreak{}05} et la CRF avec \texttt{lr\_\allowbreak{}crf =\allowbreak{} 1e-\allowbreak{}03}, dans deux groupes de paramètres distincts.
 
@@ -236,7 +250,7 @@ La métrique est celle de la tâche : \texttt{seqeval} [5] en schéma IOB2 stric
 \item \textbf{F1 macro} : est-ce que le système traite les types rares ? Sensible à BIO, qui n’a que 5 entités dans le test.
 \item \textbf{Transitions IOB2 invalides} : est-ce que la sortie est cohérente ? Critère indépendant de la justesse, compté par \texttt{controler\_\allowbreak{}iob2.\allowbreak{}py} sur les trois fichiers de prédiction.
 \end{itemize}
-Les trois prédictions portent sur le même test, ce qui a été vérifié : \texttt{aymane.\allowbreak{}py} le contrôle à la réception des fichiers et \texttt{verifier.\allowbreak{}txt} consigne, pour chacun d’eux, 17 695 phrases et 28 344 entités.
+Les trois prédictions portent sur le même test, ce qui a été vérifié : \texttt{aymane.\allowbreak{}py} le contrôle à la réception des fichiers et \texttt{resultats/\allowbreak{}aymane\_\allowbreak{}verifier.\allowbreak{}txt} consigne, pour chacun d’eux, 17 695 phrases et 28 344 entités.
 
 Les erreurs sont exportées ligne par ligne, un fichier par modèle (\texttt{resultats/\allowbreak{}erreurs\_\allowbreak{}v1.\allowbreak{}csv}, \texttt{erreurs\_\allowbreak{}v2.\allowbreak{}csv}, \texttt{erreurs\_\allowbreak{}v3.\allowbreak{}csv}) et classées en quatre familles : entité manquée (faux négatif sans recouvrement), fausse alerte (faux positif sans recouvrement), frontière (recouvrement partiel), mauvais type (frontière correcte, type différent).
 
@@ -416,12 +430,12 @@ Les hypothèses ci-dessous s’appuient sur les mesures et les contrôles réali
 
 \section{Déploiement}
 \subsection{Architecture}
-Le modèle est livré avec quatre portes d’entrée, toutes branchées sur le même noyau \texttt{app.\allowbreak{}py} : une page Gradio, une page Streamlit, une API REST FastAPI et une image Docker. Les quatre partagent la même segmentation en phrases, la même inférence et la même construction des entités. Le contrôle strict de \texttt{deploiement/entree.py} — vide, plus de 4 000 caractères, caractères de contrôle — n’est branché que sur l’API ; les deux pages web rejettent la saisie vide (\texttt{app.py}, lignes 361 à 371, repris ligne 683 de \texttt{streamlit\_app.py}) et bornent la longueur par la fenêtre de 128 sous-mots.
+Le modèle est livré avec quatre portes d’entrée, toutes branchées sur le même noyau \texttt{app.\allowbreak{}py} : une page Gradio, une page Streamlit, une API REST FastAPI et une image Docker. Les quatre partagent la même segmentation en phrases, la même inférence et la même construction des entités. Le contrôle strict de \texttt{deploiement/entree.py} — vide, plus de 4 000 caractères, caractères de contrôle — n’est branché que sur l’API ; les deux pages web rejettent la saisie vide (\texttt{app.py}, lignes 361 à 371, repris lignes 716 à 720 de \texttt{streamlit\_app.py}) et bornent la longueur par la fenêtre de 128 sous-mots.
 
-\Needspace{17\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.182\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.818\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}
+\Needspace{17\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.182\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.818\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Les six briques livrées autour du même noyau.}\\
 \hline
 \textbf{Gradio} & app.py, 992 lignes : page locale, quatre onglets, export CSV, anonymisation. \\ \hline
-\textbf{Streamlit} & deploiement/streamlit\_app.py, 1 116 lignes : page publique hébergée, cinq rubriques, les quatre de Gradio plus « À propos ». \\ \hline
+\textbf{Streamlit} & deploiement/streamlit\_app.py, 1 113 lignes : page publique hébergée, cinq rubriques, les quatre de Gradio plus « À propos ». \\ \hline
 \textbf{API REST} & deploiement/api.py : POST /predire, GET /sante, page HTML simple. \\ \hline
 \textbf{Docker} & Dockerfile et docker-compose.yml : une commande, poids montés en lecture seule. \\ \hline
 \textbf{Contrôle d’entrée} & deploiement/entree.py, appelé par l’API seule : texte vide, trop long, caractères inattendus. \\ \hline
@@ -430,7 +444,7 @@ Le modèle est livré avec quatre portes d’entrée, toutes branchées sur le m
 \subsection{Choix techniques et hébergement}
 \textbf{Hébergement de la page publique : Streamlit Community Cloud}
 
-\Needspace{17\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.235\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.765\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}
+\Needspace{17\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.235\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.765\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Critères de choix de l’hébergement de la page publique.}\\
 \hline
 \textbf{Critère} & \textbf{Analyse} \\ \hline
 \textbf{Limites d’un Space Hugging Face} & Un Space Gradio ou Docker dépasse vite le matériel gratuit, et le GPU gratuit ZeroGPU limite un visiteur anonyme à environ deux minutes par jour. \\ \hline
@@ -448,18 +462,18 @@ Le modèle est livré avec quatre portes d’entrée, toutes branchées sur le m
 \end{itemize}
 \textbf{Ce qui est publié}
 
-\Needspace{13\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.154\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.846\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}
+\Needspace{13\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.154\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.846\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Les trois adresses publiques du projet.}\\
 \hline
 \textbf{Élément} & \textbf{Adresse ou nom} \\ \hline
 \textbf{Démonstration} & \url{https://ner-multinerd-fr-douaeelassal-aymaneelouazzanitouhami.streamlit.app/} \\ \hline
 \textbf{Poids du modèle} & \url{https://huggingface.co/douaeelassal/ner-multinerd-fr-v3} \\ \hline
 \textbf{Image Docker} & \url{https://hub.docker.com/r/anadouae1/ner-multinerd-fr} \\ \hline
 \end{longtable}}
-L’image se construit avec \texttt{docker compose up -\allowbreak{}-\allowbreak{}build}. Son nom, son empreinte et sa taille sont relevés dans \texttt{resultats/\allowbreak{}image\_\allowbreak{}docker.\allowbreak{}txt}.
+L’image se construit avec \texttt{docker compose up -\allowbreak{}-\allowbreak{}build}. Son nom, son empreinte et sa taille sont relevés dans \texttt{resultats/\allowbreak{}image\_\allowbreak{}docker.\allowbreak{}txt}. Le README du dépôt, section « Démo », donne la commande de lancement retenue : \texttt{python app.py --\allowbreak{}modele v3}, qui récupère les poids publiés au premier lancement, sans rien télécharger soi-même.
 \subsection{Interfaces livrées}
-L’application met le modèle à la disposition de l’utilisateur : il fournit un texte et obtient les entités reconnues. La page publique comporte cinq rubriques, comptées lignes 52 à 58 de \texttt{streamlit\_app.py} : les quatre de la page Gradio, plus « À propos ».
+L’application met le modèle à la disposition de l’utilisateur : il fournit un texte et obtient les entités reconnues. La page publique comporte cinq rubriques, comptées lignes 51 à 57 de \texttt{streamlit\_app.py} : les quatre de la page Gradio, plus « À propos ».
 
-\Needspace{12\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.125\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.403\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.472\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}
+\Needspace{12\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.125\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.403\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.472\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Les cinq rubriques de la page publique.}\\
 \hline
 \textbf{Rubrique} & \textbf{Ce que fait l’utilisateur} & \textbf{Ce qu’il obtient} \\ \hline
 \textbf{Extraction} & Saisit une phrase & Entités surlignées, tableau entité / type / début / fin, export CSV, anonymisation \\ \hline
@@ -471,6 +485,10 @@ L’application met le modèle à la disposition de l’utilisateur : il fournit
 Sur la page, un encadré « À lire avant de tester » affiche les limites connues : majuscules nécessaires, dates complètes souvent manquées, textes d’apprentissage issus de Wikipédia et Wikinews.
 
 \textbf{Latence mesurée.} \texttt{mesurer\_\allowbreak{}latence.py} envoie cinq phrases au poids V3, trois fois chacune, cache vidé, sur le poste local en CPU (\texttt{i9-13900H}, \texttt{torch 2.14.1+cpu}, \texttt{cuda False}). Médianes de \texttt{resultats/\allowbreak{}latence.txt}, lignes 8 à 16 : 150,1 ms pour 39 caractères, 178,7 ms pour 115, 320,7 ms pour 319, 349,9 ms pour une phrase sans entité, 761,8 ms pour trois phrases de 139 caractères, avec 121,2 ms et 1 117,1 ms aux bornes. Le chargement des poids, une seule fois, coûte 31 641 ms (ligne 7) : c’est le prix de la première requête, pas de chaque analyse.
+
+\textbf{Ressources.} Le conteneur pèse 522 860 996 octets (\texttt{resultats/\allowbreak{}image\_\allowbreak{}docker.\allowbreak{}txt}, relevé Docker Hub du 25/12), et les 440 Mo de poids n’y sont pas couchés : \texttt{docker-compose.yml} les monte en lecture seule depuis la variable \texttt{NER\_\allowbreak{}POIDS}. L’inférence ne demande aucun accélérateur, \texttt{torch.\allowbreak{}cuda.\allowbreak{}is\_\allowbreak{}available()} répondant \texttt{False} sur le poste de l’équipe, qui a 15,64 Go de mémoire physique (\texttt{resultats/\allowbreak{}materiel\_\allowbreak{}local.\allowbreak{}txt}). La page publique, elle, tourne sur l’offre gratuite de Streamlit Community Cloud, sans GPU et sur un seul conteneur : c’est ce qui borne le nombre de visiteurs simultanés, plafond que le projet n’a pas mesuré.
+
+\textbf{Robustesse.} Trois cas d’entrée sont refusés par un message au lieu d’un plantage : saisie vide, saisie de plus de 4 000 caractères (\texttt{LIMITE\_\allowbreak{}CARACTERES} de \texttt{deploiement/\allowbreak{}entree.py}) et caractères de contrôle ; le refus de la saisie vide a aussi été constaté en ligne sur la page publique (\texttt{resultats/\allowbreak{}controle\_\allowbreak{}demo\_\allowbreak{}2512.\allowbreak{}txt}). Sept tests automatisés couvrent l’API (\texttt{resultats/\allowbreak{}pytest\_\allowbreak{}api.txt} : \texttt{7 passed in 49.17 s}). Ces gardes protègent le service, pas la qualité de la sortie : le modèle reste dépendant des majuscules, rate souvent les dates complètes et n’a été mesuré sur aucun texte hors domaine, comme écrit en 5.5 et en 5.7.
 
 \section{Conclusion}
 Le système atteint ce que le mini-projet demandait, et l’écart entre les trois systèmes est établi par des mesures. La baseline CamemBERT gelé plus régression logistique rend un F1 micro de 0,774, avec 3 138 transitions invalides sur le test. Le fine-tuning complet de CamemBERT monte à 0,913, et 0,748 en macro, et ne laisse plus que 207 transitions invalides. Le champ aléatoire conditionnel avec masque IOB2 ne gagne pas de F1, 0,912 et 0,741, mais supprime totalement les transitions invalides, et fait passer le nombre de types prédits de 14 à 15.
@@ -501,6 +519,8 @@ Conformément à l’exigence 5.7 du sujet, l’usage est déclaré.
 
 \textbf{Tâches couvertes par ces outils.} Écriture et correction de scripts Python (prétraitement, entraînement, évaluation, démonstration, tests) et du \texttt{Dockerfile} ; rédaction des journaux de mesure ; reformulation et correction de passages du rapport, dont l’introduction.
 
+\textbf{Ce qui n’est pas délégué.} Les deux autres conditions de l’exigence sont tenues ainsi. Chaque script cité a été exécuté par l’équipe, et les choix qu’il incarne — grille d’\texttt{alpha}, critère d’arrêt sur la validation, masque des transitions, gel avant l’unique lecture du test — sont décidés sur un relevé, pas sur une suggestion d’outil. L’analyse d’erreurs (5.1 à 5.5), la discussion des biais et des risques (5.6), les limites de l’évaluation (5.7) et la conclusion (7) s’appuient uniquement sur les fichiers listés en 8.4 ; la mise en phrase a pu être relue par un outil, le jugement porté sur les chiffres ne l’a pas été. Cette maîtrise se vérifie à la soutenance, où chaque membre explique les lignes de son périmètre.
+
 \subsection{Commandes de reproduction}
 Le protocole final se rejoue dans cet ordre. Aucune commande ne lit le test avant le gel du modèle.
 
@@ -513,11 +533,18 @@ python compter_types.py # controle croise des 51 nombres
 python eda.py # figures types, longueurs, equilibre
 python prepare.py # alignement et troncatures
 python v1_baseline.py # baseline, grille d'alpha
+python tracer_alpha.py # courbe d'alpha de la figure 4
 python v2_finetune.py --epochs 8 --courbes
 python v3_crf.py --epochs 6 --courbes --depart modeles/v2_courbes/meilleur
 python predire_test_corrige.py # le test n'est lu qu'ici, une fois
 python eval.py # seqeval strict IOB2
 python controler_iob2.py # transitions invalides
+python aymane.py verifier   # les trois fichiers a noter
+python aymane.py tableau    # scores_comparatifs, scores_par_type
+python aymane.py erreurs    # erreurs_v*, confusion_v*, familles_par_type
+python aymane.py exemples   # exemples_v*.csv
+python aymane.py douteux    # cas_douteux_v3.csv
+python aymane.py figure     # f1_par_categorie.png
 python mesurer_latence.py --poids DOSSIER_V3 --modele v3
 python -m pytest tests/test_api.py
 \end{verbatim}}
@@ -533,15 +560,14 @@ NER_POIDS=DOSSIER_V3 docker compose up --build
 \hline
 \textbf{Fichier} & \textbf{Contenu} \\ \hline\endhead
 \texttt{resultats/\allowbreak{}chiffres\_\allowbreak{}corpus.\allowbreak{}txt} & compteurs du corpus : types, longueurs, années, dates \\ \hline
-\texttt{resultats/\allowbreak{}recenser\_\allowbreak{}corpus.\allowbreak{}log} & sortie brute du script qui produit ce fichier \\ \hline
 \texttt{resultats/\allowbreak{}troncatures.\allowbreak{}txt} & effet mesuré de la fenêtre de 128 sous-mots \\ \hline
 \texttt{resultats/\allowbreak{}integrite\_\allowbreak{}corpus.\allowbreak{}txt} & empreintes SHA-256, doublons, recouvrements \\ \hline
 \texttt{resultats/\allowbreak{}scores\_\allowbreak{}comparatifs.\allowbreak{}csv} & note officielle des trois modèles \\ \hline
-\texttt{verifier.\allowbreak{}txt (racine)} & les trois fichiers de prédiction comptent le même test \\ \hline
+\texttt{resultats/\allowbreak{}aymane\_\allowbreak{}verifier.\allowbreak{}txt} & les trois fichiers de prédiction comptent le même test \\ \hline
 \texttt{resultats/\allowbreak{}tableau.\allowbreak{}txt} & mêmes nombres en texte, entités par type \\ \hline
 \texttt{resultats/\allowbreak{}scores\_\allowbreak{}par\_\allowbreak{}type.\allowbreak{}csv} & précision, rappel, F1 et support, type par type \\ \hline
-\texttt{eval\_\allowbreak{}v1.\allowbreak{}txt (racine), resultats/\allowbreak{}eval\_\allowbreak{}v2\_\allowbreak{}corrige.\allowbreak{}txt, eval\_\allowbreak{}v3\_\allowbreak{}corrige.\allowbreak{}txt} & rapports seqeval par type \\ \hline
-\texttt{iob2.\allowbreak{}txt (racine), resultats/\allowbreak{}iob2\_\allowbreak{}corrige.\allowbreak{}txt} & transitions invalides, paire par paire \\ \hline
+\texttt{resultats/\allowbreak{}eval\_\allowbreak{}v1.\allowbreak{}txt, eval\_\allowbreak{}v2\_\allowbreak{}corrige.\allowbreak{}txt, eval\_\allowbreak{}v3\_\allowbreak{}corrige.\allowbreak{}txt} & rapports seqeval par type \\ \hline
+\texttt{resultats/\allowbreak{}controle\_\allowbreak{}iob2\_\allowbreak{}v1.\allowbreak{}txt, iob2\_\allowbreak{}corrige.\allowbreak{}txt} & transitions invalides, paire par paire \\ \hline
 \texttt{resultats/\allowbreak{}v1\_\allowbreak{}journal.\allowbreak{}txt} & grille d’alpha, mémoire et découpe du temps de V1 \\ \hline
 \texttt{resultats/\allowbreak{}v2\_\allowbreak{}metriques.\allowbreak{}json, v3\_\allowbreak{}metriques.\allowbreak{}json} & courbes brutes, 8 et 6 époques \\ \hline
 \texttt{resultats/\allowbreak{}v2\_\allowbreak{}journal\_\allowbreak{}courbes.\allowbreak{}txt, v3\_\allowbreak{}journal\_\allowbreak{}courbes.\allowbreak{}txt} & courbes commentées, décision d’arrêt \\ \hline
@@ -551,10 +577,11 @@ NER_POIDS=DOSSIER_V3 docker compose up --build
 \texttt{resultats/\allowbreak{}latence.\allowbreak{}txt} & latences mesurées en CPU local \\ \hline
 \texttt{resultats/\allowbreak{}materiel\_\allowbreak{}local.\allowbreak{}txt} & RAM, CPU, Python et torch du poste local \\ \hline
 \texttt{resultats/\allowbreak{}controle\_\allowbreak{}demo\_\allowbreak{}2512.\allowbreak{}txt} & contrôle de la démo, en local et en ligne \\ \hline
-\texttt{resultats/\allowbreak{}pytest\_\allowbreak{}api.\allowbreak{}log} & sortie des sept tests de l’API \\ \hline
+\texttt{resultats/\allowbreak{}pytest\_\allowbreak{}api.txt} & sortie des sept tests de l’API \\ \hline
 \texttt{resultats/\allowbreak{}image\_\allowbreak{}docker.\allowbreak{}txt} & nom, empreinte et taille de l’image publiée \\ \hline
 \texttt{resultats/\allowbreak{}protocole\_\allowbreak{}evaluation.\allowbreak{}txt} & règle de lecture et interdits \\ \hline
 \end{longtable}}
+Les huit \texttt{.csv} de ce tableau, ainsi que \texttt{resultats/\allowbreak{}cas\_\allowbreak{}douteux\_\allowbreak{}v3.\allowbreak{}csv} cité en 5.3, sont écrits par \texttt{aymane.py} : \texttt{tableau} pour les deux premiers, \texttt{erreurs} pour les six suivants, \texttt{douteux} pour le dernier. \texttt{eval.py} n'écrit qu'un seul \texttt{resultats/\allowbreak{}erreurs.\allowbreak{}csv}, non commité, car le tableau ci-dessus retient la version par modèle. Aymane a produit ces fichiers sur sa branche \texttt{eval}, puis a fusionné celle-ci dans \texttt{main} le 28/12/2026. \texttt{main} suit donc neuf CSV : les huit de ce tableau et \texttt{resultats/\allowbreak{}familles\_\allowbreak{}par\_\allowbreak{}type.csv}, avec les quatre images de l'analyse d'erreurs (\texttt{figures/\allowbreak{}f1\_\allowbreak{}par\_\allowbreak{}categorie.png} et les trois \texttt{figures/\allowbreak{}confusion\_\allowbreak{}v*.\allowbreak{}png}) et les journaux texte de \texttt{livrables\_\allowbreak{}aymane/}. Les quatre sorties restantes d'\texttt{aymane.py} — \texttt{exemples\_\allowbreak{}v1.\allowbreak{}csv}, \texttt{exemples\_\allowbreak{}v2.\allowbreak{}csv}, \texttt{exemples\_\allowbreak{}v3.\allowbreak{}csv} et \texttt{cas\_\allowbreak{}douteux\_\allowbreak{}v3.\allowbreak{}csv} — ne sont suivies que sur la branche \texttt{app}. Chacun se reproduit avec les commandes de la section 8.3.
 \subsection{Références}
 \begin{description}
 \item[{[1]}] S. Tedeschi and R. Navigli, \textit{MultiNERD: A Multilingual, Multi-Genre and Fine-Grained Dataset for Named Entity Recognition (and Disambiguation)}, Findings of NAACL 2022, p. 801–812, \texttt{https:/\allowbreak{}/\allowbreak{}aclanthology.\allowbreak{}org/\allowbreak{}2022.\allowbreak{}findings-\allowbreak{}naacl.\allowbreak{}60/\allowbreak{}}

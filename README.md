@@ -156,12 +156,9 @@ Les images d'entraînement (`courbes_*.png`, `equilibre.png`, `longueurs.png`,
 `types.png`) restent dans `main` : elles exigent le GPU et ne sont reproductibles ni par
 l'une ni par l'autre des deux branches.
 
-Sur les six images d'entraînement, deux seulement portent le protocole retenu :
+Sur les cinq images d'entraînement, deux seulement portent le protocole retenu :
 `figures/courbes_v2_completes.png` et `figures/courbes_v3_completes.png`, ajoutées par
 `303f851` du 25/12/2026 (choix du checkpoint sur la validation, V2 époque 7, V3 époque 5).
-La troisième courbe V3 est renommée `figures/ABANDONNE_2212_courbes_v3_echelle_complet.png` :
-ajoutée par `612e652` du 22/12 sous le message « essai retenu », alors que README signale plus
-loin les poids de ce jour comme non retenus. Aucun chiffre du rapport ne vient d'elle.
 
 ## Ce qui reste hors Git
 
@@ -406,10 +403,13 @@ Ce ne sont **pas** les fichiers de l'échelle à 140 880 phrases.
 
 ## Rapport écrit
 
-Le rapport est dans `rapport/` : `rapport_NER.tex` (source unique, 571 lignes),
-`img/` (12 images) et `rapport_NER.pdf` (412 367 octets, 22 feuilles dont le
-titre « 8 Annexes » sur la feuille 20, donc 19 feuilles hors annexes, compilé
-depuis cette source le 27/12/2026).
+Le rapport est dans `rapport/` : `rapport_NER.tex` (source unique, 79 029
+octets, 598 lignes), `img/` (12 images, 10 insérées), `rapport_NER.pdf`
+(459 307 octets, 23 feuilles : la couverture n'est pas numérotée, le titre
+« 8 Annexes » porte le numéro 20 sur la feuille 21, donc 19 pages numérotées
+hors annexes) et `CONTENU.txt` (sha256 des fichiers de l'archive). Compilation
+du 29/12/2026 à 09 h 40, trois passages, `Output written on rapport_NER.pdf
+(23 pages)`, 19 tableaux numérotés de 1 à 19 sans trou.
 Il se recharge avec XeLaTeX, trois passages, depuis le dossier `rapport/` :
 
 ```bash
@@ -419,9 +419,15 @@ xelatex rapport_NER.tex
 xelatex rapport_NER.tex
 ```
 
-La rédaction continue jusqu'au 04/01/2027 : l'état poussé ici est celui du
-26/12/2026. Chaque nombre cité dans le rapport se relit dans un fichier de
-`resultats/` (table de correspondance dans `rapport/LISEZ-MOI.md`).
+La rédaction continue jusqu'au 04/01/2027 : l'état publié ici sera la
+compilation du 29/12/2026. Chaque nombre cité dans le rapport se relit dans un
+fichier suivi dans `main`, sauf les quatre sorties
+`exemples_v*.csv` et `cas_douteux_v3.csv`, que l'annexe 8.4 situe sur la branche
+`app` (correspondance nombre par nombre : tableau 19 du rapport). Les neuf
+figures viennent de scripts suivis : `eda.py` (figures 1 à 3), `v2_finetune.py`
+et `v3_crf.py` (6 et 7), `aymane.py` (5, 8, 9), et `tracer_alpha.py` pour la
+courbe d'alpha (figure 4) : ce script relit les neuf points de
+`resultats/v1_journal.txt` et écrit `figures/alpha_v1.png`.
 
 ## Démo
 
