@@ -272,6 +272,16 @@ def charger(poids, modele):
     return SRC
 
 
+def analyser_saisie(texte, poids, modele):
+    """Refuse une saisie vide, trop longue ou avec un caractere de controle, puis analyse."""
+    from deploiement.entree import controler_texte
+
+    ok, message, _vide = controler_texte(texte)
+    if not ok:
+        return refus(message)
+    return analyser(texte, poids, modele)
+
+
 def predire_mots(src, mots):
     """Une etiquette par mot. Un mot hors de la fenetre de 128 sous-mots recoit O."""
     import torch
@@ -356,19 +366,24 @@ def entites_phrase(texte, mots, spans, etiquettes):
     return trouvees, alertes
 
 
+def refus(message):
+    """Reponse commune quand une saisie est refusee avant le modele."""
+    return {
+        "vide": True,
+        "message": message,
+        "entites": [],
+        "rognes": 0,
+        "alertes": [],
+        "lignes": [],
+        "phrases": [],
+    }
+
+
 def analyser(texte, poids, modele):
     """Phrases, mots, etiquettes, entites. Le texte vide est refuse poliment."""
     texte = texte or ""
     if not texte.strip():
-        return {
-            "vide": True,
-            "message": "Le texte est vide. Ecris une phrase, puis relance l'analyse.",
-            "entites": [],
-            "rognes": 0,
-            "alertes": [],
-            "lignes": [],
-            "phrases": [],
-        }
+        return refus("Le texte est vide. Ecris une phrase, puis relance l'analyse.")
     src = charger(poids, modele)
     entites, alertes, lignes, rognes, phrases_lues = [], [], [], 0, []
     for decalage, phrase in phrases(texte):
@@ -689,7 +704,7 @@ def construire(poids, modele):
         ) from exc
 
     def extraire(texte):
-        resultat = analyser(texte, poids, modele)
+        resultat = analyser_saisie(texte, poids, modele)
         if resultat["vide"]:
             return (
                 gr.update(visible=False),
@@ -716,13 +731,13 @@ def construire(poids, modele):
         )
 
     def faire_csv(texte):
-        resultat = analyser(texte or "", poids, modele)
+        resultat = analyser_saisie(texte or "", poids, modele)
         if resultat["vide"]:
             return None
         return ecrire_csv(resultat["entites"])
 
     def faire_anonyme(texte):
-        resultat = analyser(texte or "", poids, modele)
+        resultat = analyser_saisie(texte or "", poids, modele)
         if resultat["vide"]:
             return gr.update(value=resultat["message"], visible=True)
         return gr.update(value=anonymiser(texte, resultat["entites"]), visible=True)
@@ -803,7 +818,7 @@ def construire(poids, modele):
         )
 
     def faire_json(texte):
-        resultat = analyser(texte or "", poids, modele)
+        resultat = analyser_saisie(texte or "", poids, modele)
         if resultat["vide"]:
             return (
                 gr.update(value="<p>" + html.escape(resultat["message"]) + "</p>", visible=True),

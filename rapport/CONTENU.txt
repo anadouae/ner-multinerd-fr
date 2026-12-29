@@ -1,10 +1,11 @@
-zip rapport 29/12 version 3 (les neuf figures inserees sont les copies
-octet pour octet des fichiers suivis de figures/ ; 23 feuilles, 19 pages
-hors annexes)
+zip rapport 29/12 version 4 (les neuf figures inserees sont les copies
+octet pour octet des fichiers suivis de figures/ ; les trois options height
+abimees des figures 5, 6 et 7 sont reparees ; 24 feuilles, le titre
+8 Annexes porte le numero 20 sur la feuille 21)
 
-af060c0ab2a9fb9a59a6457af2fe0c073a68cb12d437c531da1a92c05aedf32a  rapport_NER.tex
-9e7b0eac9821ca66ac43102562f059649bd2c243744fb60011b0bf22bb39fa78  rapport_NER.pdf
-920303a16e5ed5dc3e5cda4b7ae64802f8ca2744a5b2aeb3e5b7f455956a1ef1  LISEZ-MOI.md
+35a0a1657952098727e0efc17eec086d990514c5e4634bb791cc846e7b17423f  rapport_NER.tex
+7935134fc01e9af67e3d6104911ebbcf93c21ce5b2ca7ef130207c31bd7e4810  rapport_NER.pdf
+f1503661a583d9b320fc169898146f1570e61d83ac77cdf6f7c78dc3a3e550b8  LISEZ-MOI.md
 aaf04952569d31c04aac0aa9db68c1d41627bf7fb50c32c83a74ecdd922a1b74  img/docker.png
 881e293bcb146be532f31a0e5101f2afe22590529b1f9d5f343f63bd74040e47  img/logo.png
 cc762202ce7af88f4df96546190ae35315636af1145f1f03f2dfa90a6ece3263  img/p12_0.png

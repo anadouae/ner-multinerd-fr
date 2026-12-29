@@ -296,7 +296,7 @@ INST & 98 & 0,284 & 0,751 & \textbf{0,756} \\ \hline
 VEHI & 44 & 0,312 & \textbf{0,785} & 0,684 \\ \hline
 BIO & 5 & 0,000 & 0,000 & 0,000 \\ \hline
 \end{longtable}}
-\begin{figure}[H]\centering\includegraphics[width=0.72\linewidth,height=.44	extheight,keepaspectratio]{img/p12_0.png}\caption{F1 strict par catégorie sur le test. V3 dépasse V2 sur ORG, ANIM, EVE, DIS, CEL, MYTH et INST ; V2 reste devant sur LOC, TIME, MEDIA, PLANT, FOOD et VEHI.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.72\linewidth,height=.44\textheight,keepaspectratio]{img/p12_0.png}\caption{F1 strict par catégorie sur le test. V3 dépasse V2 sur ORG, ANIM, EVE, DIS, CEL, MYTH et INST ; V2 reste devant sur LOC, TIME, MEDIA, PLANT, FOOD et VEHI.}\end{figure}
 
 \subsection{Courbes d’apprentissage de V2}
 Les quatre séries — perte et F1 micro, sur l’entraînement et sur la validation — sont enregistrées à chaque époque par le script d’entraînement dans \texttt{resultats/\allowbreak{}v2\_\allowbreak{}metriques.\allowbreak{}json}, puis rejouées en figure et en journal textuel. La perte affichée est recalculée sur tout le train en mode évaluation en fin d’époque, ce qui la rend comparable d’une époque à l’autre.
@@ -317,7 +317,7 @@ Les quatre séries — perte et F1 micro, sur l’entraînement et sur la valida
 
 Un point méthodologique compte : la perte de validation minimale désigne l’époque 3, la métrique de validation maximale désigne l’époque 7. Les deux ne tombent pas d’accord. Le critère de sélection ayant été annoncé à l’avance — le F1 micro strict, parce que c’est la note du projet — c’est l’époque 7 qui est livrée. Cette divergence est une limite mesurée : elle rappelle qu’une perte moyenne par token et un F1 par entité ne pénalisent pas les mêmes erreurs.
 
-\begin{figure}[H]\centering\includegraphics[width=0.74\linewidth,height=.5	extheight,keepaspectratio]{img/p13_0.png}\caption{V2 : perte et F1 micro sur l’entraînement et sur la validation, huit époques.}\end{figure}\vspace{-1.5em}
+\begin{figure}[H]\centering\includegraphics[width=0.74\linewidth,height=.5\textheight,keepaspectratio]{img/p13_0.png}\caption{V2 : perte et F1 micro sur l’entraînement et sur la validation, huit époques.}\end{figure}\vspace{-1.5em}
 \subsection{Courbes d’apprentissage de V3}
 \Needspace{12\baselineskip}{\footnotesize\begin{longtable}{|l|c|c|c|c|c|}\caption{V3, six époques, départ du meilleur V2.}\\
 \hline
@@ -331,7 +331,7 @@ Un point méthodologique compte : la perte de validation minimale désigne l’�
 \end{longtable}}
 \textbf{Commentaire.} V3 part d’un modèle déjà convergé, ce qui se voit immédiatement : le F1 de validation est à 0,9142 dès la première époque, contre 0,8875 pour V2. La courbe est aussi moins lisse — 0,9142, 0,9126, 0,9143, 0,9101, 0,9187, 0,9159. Une explication possible est la différence de rythme entre les 1 023 paramètres de la CRF (\texttt{lr\_\allowbreak{}crf =\allowbreak{} 1e-\allowbreak{}03}) et ceux du transformeur. Le surapprentissage y est plus marqué que pour V2 : l’écart F1 train / F1 val passe de 6,4 points à l’époque 1 à 8,0 à l’époque 6, et la perte de validation repart à la hausse dès l’époque 3. L’époque 5 est retenue, l’époque 6 est refusée, et l’arrêt est consigné pour le même motif que V2.
 
-\begin{figure}[H]\centering\includegraphics[width=0.74\linewidth,height=.5	extheight,keepaspectratio]{img/p14_0.png}\caption{V3 : perte et F1 micro sur l’entraînement et sur la validation, six époques.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.74\linewidth,height=.5\textheight,keepaspectratio]{img/p14_0.png}\caption{V3 : perte et F1 micro sur l’entraînement et sur la validation, six époques.}\end{figure}
 
 \subsection{Effet des améliorations testées}
 Trois améliorations ont été menées, et chacune a un effet chiffré.
@@ -430,15 +430,15 @@ Les hypothèses ci-dessous s’appuient sur les mesures et les contrôles réali
 
 \section{Déploiement}
 \subsection{Architecture}
-Le modèle est livré avec quatre portes d’entrée, toutes branchées sur le même noyau \texttt{app.\allowbreak{}py} : une page Gradio, une page Streamlit, une API REST FastAPI et une image Docker. Les quatre partagent la même segmentation en phrases, la même inférence et la même construction des entités. Le contrôle strict de \texttt{deploiement/entree.py} — vide, plus de 4 000 caractères, caractères de contrôle — n’est branché que sur l’API ; les deux pages web rejettent la saisie vide (\texttt{app.py}, lignes 361 à 371, repris lignes 716 à 720 de \texttt{streamlit\_app.py}) et bornent la longueur par la fenêtre de 128 sous-mots.
+Le modèle est livré avec quatre portes d’entrée, toutes branchées sur le même noyau \texttt{app.\allowbreak{}py} : une page Gradio, une page Streamlit, une API REST FastAPI et une image Docker. Les quatre partagent la même segmentation en phrases, la même inférence et la même construction des entités. Le contrôle de \texttt{deploiement/entree.py} — vide, plus de 4 000 caractères, caractères de contrôle — est appelé par l’API et par les textes tapés dans Gradio et Streamlit.
 
 \Needspace{17\baselineskip}{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.182\linewidth-2\tabcolsep-1.2\arrayrulewidth}|>{\raggedright\arraybackslash}p{\dimexpr 0.818\linewidth-2\tabcolsep-1.2\arrayrulewidth}|}\caption{Les six briques livrées autour du même noyau.}\\
 \hline
-\textbf{Gradio} & app.py, 992 lignes : page locale, quatre onglets, export CSV, anonymisation. \\ \hline
-\textbf{Streamlit} & deploiement/streamlit\_app.py, 1 113 lignes : page publique hébergée, cinq rubriques, les quatre de Gradio plus « À propos ». \\ \hline
+\textbf{Gradio} & app.py, 1 007 lignes : page locale, quatre onglets, export CSV, anonymisation. \\ \hline
+\textbf{Streamlit} & deploiement/streamlit\_app.py, 1 114 lignes : page publique hébergée, cinq rubriques, les quatre de Gradio plus « À propos ». \\ \hline
 \textbf{API REST} & deploiement/api.py : POST /predire, GET /sante, page HTML simple. \\ \hline
 \textbf{Docker} & Dockerfile et docker-compose.yml : une commande, poids montés en lecture seule. \\ \hline
-\textbf{Contrôle d’entrée} & deploiement/entree.py, appelé par l’API seule : texte vide, trop long, caractères inattendus. \\ \hline
+\textbf{Contrôle d’entrée} & deploiement/entree.py, appelé par l’API et par les saisies des deux pages : texte vide, trop long, caractères inattendus. \\ \hline
 \textbf{Journal} & deploiement/journal.py : une ligne par requête, jamais la phrase. \\ \hline
 \end{longtable}}
 \subsection{Choix techniques et hébergement}
@@ -450,7 +450,7 @@ Le modèle est livré avec quatre portes d’entrée, toutes branchées sur le m
 \textbf{Limites d’un Space Hugging Face} & Un Space Gradio ou Docker dépasse vite le matériel gratuit, et le GPU gratuit ZeroGPU limite un visiteur anonyme à environ deux minutes par jour. \\ \hline
 \textbf{Besoin de la démonstration} & Pas de GPU pour une phrase, mais une adresse (URL) stable. \\ \hline
 \textbf{Motif du choix de Streamlit} & Le service est gratuit et donne une adresse permanente. \\ \hline
-\textbf{Contrainte} & La plateforme lit seulement le fichier requirements.txt à la racine du dépôt, qui doit rester celui de l’entraînement, avec CUDA. \\ \hline
+\textbf{Contrainte} & La plateforme lit seulement le fichier requirements.txt à la racine de la branche déployée. Ce fichier installe la roue CPU de torch, trop lourde en version CUDA pour l’offre gratuite. \\ \hline
 \textbf{Solution retenue} & Une branche dédiée demo, avec son manifeste CPU, son app.py et son dossier deploiement/ à la racine. \\ \hline
 \end{longtable}}
 \textbf{Stockage des poids : Hugging Face}
@@ -488,7 +488,7 @@ Sur la page, un encadré « À lire avant de tester » affiche les limites connu
 
 \textbf{Ressources.} Le conteneur pèse 522 860 996 octets (\texttt{resultats/\allowbreak{}image\_\allowbreak{}docker.\allowbreak{}txt}, relevé Docker Hub du 25/12), et les 440 Mo de poids n’y sont pas couchés : \texttt{docker-compose.yml} les monte en lecture seule depuis la variable \texttt{NER\_\allowbreak{}POIDS}. L’inférence ne demande aucun accélérateur, \texttt{torch.\allowbreak{}cuda.\allowbreak{}is\_\allowbreak{}available()} répondant \texttt{False} sur le poste de l’équipe, qui a 15,64 Go de mémoire physique (\texttt{resultats/\allowbreak{}materiel\_\allowbreak{}local.\allowbreak{}txt}). La page publique, elle, tourne sur l’offre gratuite de Streamlit Community Cloud, sans GPU et sur un seul conteneur : c’est ce qui borne le nombre de visiteurs simultanés, plafond que le projet n’a pas mesuré.
 
-\textbf{Robustesse.} Trois cas d’entrée sont refusés par un message au lieu d’un plantage : saisie vide, saisie de plus de 4 000 caractères (\texttt{LIMITE\_\allowbreak{}CARACTERES} de \texttt{deploiement/\allowbreak{}entree.py}) et caractères de contrôle ; le refus de la saisie vide a aussi été constaté en ligne sur la page publique (\texttt{resultats/\allowbreak{}controle\_\allowbreak{}demo\_\allowbreak{}2512.\allowbreak{}txt}). Sept tests automatisés couvrent l’API (\texttt{resultats/\allowbreak{}pytest\_\allowbreak{}api.txt} : \texttt{7 passed in 49.17 s}). Ces gardes protègent le service, pas la qualité de la sortie : le modèle reste dépendant des majuscules, rate souvent les dates complètes et n’a été mesuré sur aucun texte hors domaine, comme écrit en 5.5 et en 5.7.
+\textbf{Robustesse.} Trois cas d’entrée sont refusés par un message au lieu d’un plantage : saisie vide, saisie de plus de 4 000 caractères (\texttt{LIMITE\_\allowbreak{}CARACTERES} de \texttt{deploiement/\allowbreak{}entree.py}) et caractères de contrôle ; le refus de la saisie vide a été constaté en ligne sur la page publique le 25/12 ; les deux autres refus y sont branchés depuis la correction du 29/12 (\texttt{resultats/\allowbreak{}controle\_\allowbreak{}demo\_\allowbreak{}2512.\allowbreak{}txt}). Sept tests automatisés couvrent l’API (\texttt{resultats/\allowbreak{}pytest\_\allowbreak{}api.txt} : \texttt{7 passed in 49.17 s}). Ces gardes protègent le service, pas la qualité de la sortie : le modèle reste dépendant des majuscules, rate souvent les dates complètes et n’a été mesuré sur aucun texte hors domaine, comme écrit en 5.5 et en 5.7.
 
 \section{Conclusion}
 Le système atteint ce que le mini-projet demandait, et l’écart entre les trois systèmes est établi par des mesures. La baseline CamemBERT gelé plus régression logistique rend un F1 micro de 0,774, avec 3 138 transitions invalides sur le test. Le fine-tuning complet de CamemBERT monte à 0,913, et 0,748 en macro, et ne laisse plus que 207 transitions invalides. Le champ aléatoire conditionnel avec masque IOB2 ne gagne pas de F1, 0,912 et 0,741, mais supprime totalement les transitions invalides, et fait passer le nombre de types prédits de 14 à 15.
@@ -534,11 +534,16 @@ python eda.py # figures types, longueurs, equilibre
 python prepare.py # alignement et troncatures
 python v1_baseline.py # baseline, grille d'alpha
 python tracer_alpha.py # courbe d'alpha de la figure 4
-python v2_finetune.py --epochs 8 --courbes
-python v3_crf.py --epochs 6 --courbes --depart modeles/v2_courbes/meilleur
-python predire_test_corrige.py # le test n'est lu qu'ici, une fois
-python eval.py # seqeval strict IOB2
-python controler_iob2.py # transitions invalides
+python v2_finetune.py --courbes --max-epochs 10
+python v3_crf.py --courbes --max-epochs 10 --depart modeles/v2_courbes/meilleur
+python predire_test_corrige.py --modele v2 --poids CHEMIN_V2 --sortie resultats/pred_v2_corrige.json
+python predire_test_corrige.py --modele v3 --poids CHEMIN_V3 --sortie resultats/pred_v3_corrige.json
+python eval.py resultats/pred_v1_complet.json
+python eval.py resultats/pred_v2_corrige.json
+python eval.py resultats/pred_v3_corrige.json
+python controler_iob2.py resultats/pred_v1_complet.json
+python controler_iob2.py resultats/pred_v2_corrige.json
+python controler_iob2.py resultats/pred_v3_corrige.json
 python aymane.py verifier   # les trois fichiers a noter
 python aymane.py tableau    # scores_comparatifs, scores_par_type
 python aymane.py erreurs    # erreurs_v*, confusion_v*, familles_par_type

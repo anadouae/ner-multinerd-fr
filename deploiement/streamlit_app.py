@@ -33,6 +33,7 @@ from app import (  # noqa: E402
     DEPOT_V3,
     FICHIERS_V3,
     analyser,
+    analyser_saisie,
     anonymiser,
     compter_veille,
     export_json,
@@ -658,7 +659,7 @@ def section_extraction(poids):
         auto = st.session_state.pop("lancer_extraction", False)
         if clic or auto:
             debut = time.perf_counter()
-            resultat = analyser(texte, poids, "v3")
+            resultat = analyser_saisie(texte, poids, "v3")
             duree = int((time.perf_counter() - debut) * 1000)
             journaliser(
                 "extraction",
@@ -670,7 +671,7 @@ def section_extraction(poids):
             st.session_state["extraction"] = (texte, resultat)
         if clic_anonyme:
             debut = time.perf_counter()
-            resultat = analyser(texte, poids, "v3")
+            resultat = analyser_saisie(texte, poids, "v3")
             duree = int((time.perf_counter() - debut) * 1000)
             journaliser(
                 "anonymiser",
@@ -1020,7 +1021,7 @@ def section_json(poids):
         auto = st.session_state.pop("lancer_json", False)
         if clic or auto:
             debut = time.perf_counter()
-            resultat = analyser(texte or "", poids, "v3")
+            resultat = analyser_saisie(texte or "", poids, "v3")
             duree = int((time.perf_counter() - debut) * 1000)
             journaliser(
                 "json",

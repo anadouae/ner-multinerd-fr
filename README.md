@@ -367,24 +367,18 @@ Gold : 0 dans les trois fichiers.
 | Fichier | Transitions invalides | Phrases touchées | Verdict |
 |---|---|---|---|
 | V1 | 3 138 | 2 609 (14,74 %) | critère non atteint, attendu pour V1 |
-| V2 | 292 | 261 (1,47 %) | critère non atteint, attendu pour V2 |
+| V2 | 207 | 193 (1,09 %) | critère non atteint, attendu pour V2 |
 | V3 | 0 | 0 | **CRITERE ATTEINT** |
 
 Le code de retour vaut 1 dès qu'un des trois fichiers a une transition
 invalide. Pour V3 seul, le code vaut 0.
 
-### Ce que cette échelle dit
+### Ce que le résultat corrigé dit
 
-- À volume égal, V2 passe devant V1 (micro 0,774 → 0,906), et V3 passe devant
-  V2 (0,906 → 0,914). L'écart V3 − V2 est petit en micro (+0,008) et plus
-  net en macro (0,709 → 0,742).
-- Le critère du plan tient : V3 a 0 transition invalide. V1 et V2 en ont
-  encore.
-- Validation et test restent proches : V2 0,9115 puis 0,906 ; V3 0,9194 puis
-  0,914. La validation a choisi l'époque. Le test n'a servi qu'à la note.
-- `BIO` reste à 0,000 avec 5 entités. Trop rare pour conclure.
-- C'est une graine, un essai par modèle.
-- Ces notes ne se comparent pas à 0,762 / 0,831 / 0,880.
+Les notes retenues sont celles du 25/12, pas celles du tableau du 22/12
+ci-dessus. V2 époque 7 : F1 micro de test **0,913**. V3 époque 5 :
+**0,912**. V3 reste le seul modèle à 0 transition IOB2 invalide. V2 corrigé
+en laisse 207. Le détail est dans la section « Résultat corrigé du 25/12 ».
 
 ## Histoire encore vraie, autre protocole
 
@@ -403,13 +397,16 @@ Ce ne sont **pas** les fichiers de l'échelle à 140 880 phrases.
 
 ## Rapport écrit
 
-Le rapport est dans `rapport/` : `rapport_NER.tex` (source unique, 79 029
-octets, 598 lignes), `img/` (12 images, 10 insérées), `rapport_NER.pdf`
-(754 417 octets, 23 feuilles : la couverture n'est pas numérotée, le titre
+Le rapport est dans `rapport/` : `rapport_NER.tex` (source unique, 79 399
+octets, 603 lignes), `img/` (12 images, 10 insérées), `rapport_NER.pdf`
+(755 540 octets, 24 feuilles : la couverture n'est pas numérotée, le titre
 « 8 Annexes » porte le numéro 20 sur la feuille 21, donc 19 pages numérotées
-hors annexes) et `CONTENU.txt` (sha256 des fichiers de l'archive). Compilation
-du 29/12/2026 à 11 h 55, trois passages, `Output written on rapport_NER.pdf
-(23 pages)`, 19 tableaux numérotés de 1 à 19 sans trou.
+hors annexes, les annexes occupant les feuilles 21 à 24) et `CONTENU.txt`
+(sha256 des fichiers de l'archive). Compilation du 29/12/2026, trois
+passages, `Output written on rapport_NER.pdf (24 pages)`, 19 tableaux
+numérotés de 1 à 19 sans trou, et les neuf figures dessinées à leur taille
+réelle : la matrice de placement lue dans le PDF donne 11,7 × 7,3 cm pour la
+figure 1 jusqu'à 12,6 × 8,9 cm pour les figures 6 et 7.
 Il se recharge avec XeLaTeX, trois passages, depuis le dossier `rapport/` :
 
 ```bash
@@ -433,7 +430,13 @@ contrôle fait par sha256 des deux fichiers : `img/p5_0.png` =
 `figures/types.png`, `p6_0` = `longueurs`, `p7_0` = `equilibre`, `p9_0` =
 `alpha_v1`, `p12_0` = `f1_par_categorie`, `p13_0` = `courbes_v2_completes`,
 `p14_0` = `courbes_v3_completes`, `p16_0` = `confusion_v3`, `p17_0` =
-`confusion_v2`.
+`confusion_v2`. Reste une leçon de contrôle : les figures 5, 6 et 7 étaient
+dessinées à environ 2 points, donc invisibles, parce que leurs options `height`
+portaient un tabulateur à la place de `\textheight` — XeLaTeX l'avale sans
+écrire une seule ligne d'erreur. Le 29/12 à 15 h 18 les trois options sont
+réparées, et le contrôle ne se limite plus au journal : il lit le rectangle
+passé à l'opérateur `cm` avant chaque `Do` dans le PDF, qui donne maintenant
+12,2 × 5,1 cm pour la figure 5 et 12,6 × 8,9 cm pour les figures 6 et 7.
 
 ## Démo
 
@@ -471,18 +474,19 @@ de démonstration et le même index CPU à la racine ; l'entraînement sur GPU s
 lance avec la version de `torch` installée par la plateforme de carnet, que
 `requirements.txt` laisse volontairement non fixée.
 
-La page Streamlit tient dans `deploiement/streamlit_app.py` (1 116 lignes,
-contrôle du 27/12/2026) et présente cinq rubriques dans cet ordre : Extraction,
-Recherche, Comptage, Export JSON, À propos. Les quatre premières traitent le
-texte, la cinquième donne le modèle, les chiffres mesurés, qui a fait quoi et les
-limites. La page Gradio `app.py` (992 lignes) garde ses quatre onglets, décrits
-plus bas. Les trois fichiers `articles/article_1.txt` à `article_3.txt` sont lus par la
+La page Streamlit tient dans `deploiement/streamlit_app.py` et présente cinq
+rubriques dans cet ordre : Extraction, Recherche, Comptage, Export JSON,
+À propos. Les quatre premières traitent le texte, la cinquième donne le modèle,
+les chiffres mesurés, qui a fait quoi et les limites. La page Gradio `app.py`
+garde ses quatre onglets, décrits plus bas. Les textes tapés passent par
+`analyser_saisie`, qui refuse une saisie vide, plus de 4 000 caractères, ou un
+caractère de contrôle. Les trois fichiers `articles/article_1.txt` à `article_3.txt` sont lus par la
 page (ligne 430) pour l'option « Utiliser les articles fournis, sans rien
 téléverser » des rubriques Recherche et Comptage.
 
 ## API REST
 
-L'API charge le même V3. Elle refuse un texte vide, un texte de plus de 4 000 caractères, et les caractères de contrôle hors tabulation et retour à la ligne. Chaque requête écrit une ligne dans le journal : date, action, longueur, nombre d'entités, durée, statut. La phrase saisie n'est pas conservée.
+L'API charge le même V3. Elle refuse un texte vide, un texte de plus de 4 000 caractères, et les caractères de contrôle hors tabulation et retour à la ligne. Les pages Gradio et Streamlit appliquent le même refus aux textes tapés. Chaque requête écrit une ligne dans le journal : date, action, longueur, nombre d'entités, durée, statut. La phrase saisie n'est pas conservée.
 
 ```powershell
 $env:NER_POIDS = "E:\ner_test_kaggle\modeles\meilleur_V3"
