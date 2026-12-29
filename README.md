@@ -317,24 +317,18 @@ Gold : 0 dans les trois fichiers.
 | Fichier | Transitions invalides | Phrases touchées | Verdict |
 |---|---|---|---|
 | V1 | 3 138 | 2 609 (14,74 %) | critère non atteint, attendu pour V1 |
-| V2 | 292 | 261 (1,47 %) | critère non atteint, attendu pour V2 |
+| V2 | 207 | 193 (1,09 %) | critère non atteint, attendu pour V2 |
 | V3 | 0 | 0 | **CRITERE ATTEINT** |
 
 Le code de retour vaut 1 dès qu'un des trois fichiers a une transition
 invalide. Pour V3 seul, le code vaut 0.
 
-### Ce que cette échelle dit
+### Ce que le résultat corrigé dit
 
-- À volume égal, V2 passe devant V1 (micro 0,774 → 0,906), et V3 passe devant
-  V2 (0,906 → 0,914). L'écart V3 − V2 est petit en micro (+0,008) et plus
-  net en macro (0,709 → 0,742).
-- Le critère du plan tient : V3 a 0 transition invalide. V1 et V2 en ont
-  encore.
-- Validation et test restent proches : V2 0,9115 puis 0,906 ; V3 0,9194 puis
-  0,914. La validation a choisi l'époque. Le test n'a servi qu'à la note.
-- `BIO` reste à 0,000 avec 5 entités. Trop rare pour conclure.
-- C'est une graine, un essai par modèle.
-- Ces notes ne se comparent pas à 0,762 / 0,831 / 0,880, ni à 0,911.
+Les notes retenues sont celles du 25/12, pas celles du tableau du 22/12
+ci-dessus. V2 époque 7 : F1 micro de test **0,913**. V3 époque 5 :
+**0,912**. V3 reste le seul modèle à 0 transition IOB2 invalide. V2 corrigé
+en laisse 207. Le détail est dans la section « Résultat corrigé du 25/12 ».
 
 ## Histoire encore vraie, autre protocole
 
@@ -391,12 +385,12 @@ La même page est publiée sur Streamlit Community Cloud depuis la branche
 `demo` :
 `https://ner-multinerd-fr-douaeelassal-aymaneelouazzanitouhami.streamlit.app/`.
 La branche `demo` porte le `requirements.txt` CPU lu par la plateforme, son
-`app.py` et son dossier `deploiement/` à la racine ; le `requirements.txt` de
-la branche principale reste celui de l'entraînement, avec CUDA.
+`app.py` et son dossier `deploiement/` à la racine. Le `requirements.txt` de
+`main` installe aussi la roue CPU de `torch`.
 
 ## API REST
 
-L'API charge le même V3. Elle refuse un texte vide, un texte de plus de 4 000 caractères, et les caractères de contrôle hors tabulation et retour à la ligne. Chaque requête écrit une ligne dans le journal : date, action, longueur, nombre d'entités, durée, statut. La phrase saisie n'est pas conservée.
+L'API charge le même V3. Elle refuse un texte vide, un texte de plus de 4 000 caractères, et les caractères de contrôle hors tabulation et retour à la ligne. Les pages Gradio et Streamlit appliquent le même refus aux textes tapés. Chaque requête écrit une ligne dans le journal : date, action, longueur, nombre d'entités, durée, statut. La phrase saisie n'est pas conservée.
 
 ```powershell
 $env:NER_POIDS = "E:\ner_test_kaggle\modeles\meilleur_V3"
