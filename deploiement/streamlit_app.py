@@ -33,7 +33,6 @@ from app import (  # noqa: E402
     DEPOT_V3,
     FICHIERS_V3,
     analyser,
-    analyser_saisie,
     anonymiser,
     compter_veille,
     export_json,
@@ -44,7 +43,24 @@ from app import (  # noqa: E402
     surligner,
     tableau,
 )
+from deploiement.entree import controler_texte  # noqa: E402
 from deploiement.journal import journaliser  # noqa: E402
+
+
+def analyser_texte(texte, poids):
+    """Controle la saisie ici : Cloud peut garder un app.py perime, sans analyser_saisie."""
+    ok, message, _vide = controler_texte(texte)
+    if not ok:
+        return {
+            "vide": True,
+            "message": message,
+            "entites": [],
+            "rognes": 0,
+            "alertes": [],
+            "lignes": [],
+            "phrases": [],
+        }
+    return analyser(texte, poids, "v3")
 
 DEPOT_HF_V3 = "douaeelassal/ner-multinerd-fr-v3"
 FICHIER_LOGO = RACINE / "deploiement" / "logo.png"
@@ -659,7 +675,7 @@ def section_extraction(poids):
         auto = st.session_state.pop("lancer_extraction", False)
         if clic or auto:
             debut = time.perf_counter()
-            resultat = analyser_saisie(texte, poids, "v3")
+            resultat = analyser_texte(texte, poids)
             duree = int((time.perf_counter() - debut) * 1000)
             journaliser(
                 "extraction",
@@ -671,7 +687,7 @@ def section_extraction(poids):
             st.session_state["extraction"] = (texte, resultat)
         if clic_anonyme:
             debut = time.perf_counter()
-            resultat = analyser_saisie(texte, poids, "v3")
+            resultat = analyser_texte(texte, poids)
             duree = int((time.perf_counter() - debut) * 1000)
             journaliser(
                 "anonymiser",
@@ -1021,7 +1037,7 @@ def section_json(poids):
         auto = st.session_state.pop("lancer_json", False)
         if clic or auto:
             debut = time.perf_counter()
-            resultat = analyser_saisie(texte or "", poids, "v3")
+            resultat = analyser_texte(texte or "", poids)
             duree = int((time.perf_counter() - debut) * 1000)
             journaliser(
                 "json",
